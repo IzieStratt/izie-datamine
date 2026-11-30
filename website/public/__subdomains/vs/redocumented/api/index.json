@@ -1,11 +1,11 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "counts": {
   "total": 2368,
   "documented": 345,
   "undocumented": 2023,
   "not_in_client": 416,
-  "params_observed": 681,
+  "params_observed": 682,
   "live_verified_undocumented": 114,
   "params_known": 916,
   "response_known": 712,
@@ -13388,7 +13388,7 @@
    "write_shaped": false,
    "purpose": "(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)",
    "not_in_client": false,
-   "params_observed": false
+   "params_observed": true
   },
   {
    "name": "enterpriseSearch.searchFilterResults",

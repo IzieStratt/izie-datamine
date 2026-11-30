@@ -1215,7 +1215,7 @@ enterpriseSearch.getConnectorFilters	undocumented	live-verified	-	-	-	-	(from in
 enterpriseSearch.getConnectors	undocumented	live-verified	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterpriseSearch.getEmailConnectorStatus	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterpriseSearch.getEntity	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-enterpriseSearch.listConnectorActions	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+enterpriseSearch.listConnectorActions	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterpriseSearch.searchFilterResults	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 entities.refs.add	undocumented	existence-only	-	observed	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 entities.refs.list	undocumented	existence-only	-	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
