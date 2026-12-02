@@ -410,6 +410,7 @@ ai.alpha.sidekicks.delete	undocumented	existence-only	-	observed	-	write	(from i
 ai.alpha.sidekicks.draft	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.sidekicks.getOrCreateMemoryCanvas	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.sidekicks.rewritePrompt	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+ai.alpha.sidekicks.setChannelRestriction	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.sidekicks.testPrompt	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.sidekicks.update	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.singer.browsers.control	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
@@ -728,6 +729,8 @@ canvases.create	documented	docs-only	params	-	-	write	Create canvas for a user
 canvases.delete	documented	live-verified	params	-	-	write	Deletes a canvas
 canvases.drafts.get	undocumented	existence-only	-	observed	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 canvases.edit	documented	docs-only	params	-	-	write	Update an existing canvas
+canvases.export	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
+canvases.export.undo	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 canvases.getCannedTemplates	undocumented	live-verified	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 canvases.getContent	documented	docs-only	params	-	-	-	
 canvases.getEmbedToken	undocumented	existence-only	-	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -1702,7 +1705,7 @@ salesHome.admin.setDatasourceId	undocumented	existence-only	-	observed	-	write	(
 salesHome.admin.setObjectMappings	undocumented	existence-only (sample-checked)	params	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 salesHome.admin.setSuggestedListViews	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 salesHome.admin.validateEmails	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-salesHome.auth.list	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+salesHome.auth.list	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 salesHome.dealWinCelebrations.get	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 salesHome.insights.get	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 salesHome.insights.set	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -1761,7 +1764,7 @@ search.modules.external	undocumented	existence-only	-	observed	-	-	(inferred fro
 search.modules.files	undocumented	existence-only	params	-	-	-	Modular file search
 search.modules.messages	undocumented	partial	params	-	not-in-client	-	Modular message search
 search.modules.people	undocumented	existence-only	params	-	-	-	Modular people search
-search.modules.topResults	undocumented	existence-only	-	observed	not-in-client	-	(inferred from name only; see methods/datamine-2026-09.md)
+search.modules.topResults	undocumented	existence-only	-	observed	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 search.modules.triggers	undocumented	not-live-tested (source-only, typed but unverified)	params	-	-	-	params per slack-undoc-client generated types: module?: string; query?: string; page?: number; client_req_id?: string; browse_session_id?: string; extracts?: number; highlight?: number; extra_message_data?: number; no_user_profile?: number; count?: number; file_title_only?: boolean; query_rewrite_disabled?: boolean; include_files_shares?: number; browse?: string; search_context?: string; max_filter_suggestions?: number; sort?: string; sort_dir?: string; search_only_my_apps?: boolean; strict_exposure_rules?: number; trigger_types?: string;
 search.modules.workObjects	undocumented	existence-only	-	observed	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 search.precache	undocumented	existence-only	params	-	not-in-client	-	Pre-warm search caches
@@ -1810,7 +1813,7 @@ sfdc.agentforce.setSlackbotEnabled	undocumented	existence-only	-	observed	-	writ
 sfdc.agentforce.setSlackbotPref	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 sfdc.approvals.getApprovalProgress	undocumented	existence-only	-	observed	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 sfdc.approvals.getOrchestrationStepInstances	undocumented	datamine-only (not oracle-tested)	-	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
-sfdc.autoStarter.integration.admin.addMembers	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+sfdc.autoStarter.integration.admin.addMembers	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 sfdc.autoStarter.integration.admin.getLicensedMembers	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 sfdc.autoStarter.integration.admin.removeMembers	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 sfdc.autoStarter.integration.admin.updateMemberProfile	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -2171,7 +2174,7 @@ users.channelSections.create	undocumented	existence-only	params	-	-	write	(infer
 users.channelSections.createLink	undocumented	existence-only	params	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 users.channelSections.delete	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 users.channelSections.entities.update	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-users.channelSections.linkInfo	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+users.channelSections.linkInfo	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 users.channelSections.list	undocumented	live-verified	params	-	-	-	Sidebar channel-section definitions
 users.channelSections.set	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 users.channelSections.validateShare	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
