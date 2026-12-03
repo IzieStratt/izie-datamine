@@ -2839,6 +2839,10 @@
   "sfdc.admin.configs.get",
   "sfdc.admin.configs.set"
  ],
+ "sfdc.admin.connectRequests": [
+  "sfdc.admin.connectRequests.get",
+  "sfdc.admin.connectRequests.set"
+ ],
  "sfdc.admin.currency": [
   "sfdc.admin.currency.get",
   "sfdc.admin.currency.set"
@@ -3005,6 +3009,7 @@
  "sfdc.salesTracker": [
   "sfdc.salesTracker.convertLead",
   "sfdc.salesTracker.getContent",
+  "sfdc.salesTracker.getPipelineSummary",
   "sfdc.salesTracker.getSchema",
   "sfdc.salesTracker.getStageSettings",
   "sfdc.salesTracker.updateStageSettings"
