@@ -642,6 +642,9 @@
  "ai.alpha.canvases.drafts": [
   "ai.alpha.canvases.drafts.view"
  ],
+ "ai.alpha.crmPulseHeaders": [
+  "ai.alpha.crmPulseHeaders.info"
+ ],
  "ai.alpha.digest": [
   "ai.alpha.digest.addToDigest",
   "ai.alpha.digest.info",
@@ -678,6 +681,7 @@
   "ai.alpha.singer.device",
   "ai.alpha.singer.prepareVoiceCall",
   "ai.alpha.singer.remoteResponse",
+  "ai.alpha.singer.voiceWindow",
   "ai.alpha.singer.window",
   "ai.alpha.singer.windowConversation",
   "ai.alpha.singer.windowThread"
@@ -692,6 +696,7 @@
  ],
  "ai.alpha.slackbot": [
   "ai.alpha.slackbot.createSlackbotInitiatedThread",
+  "ai.alpha.slackbot.googleDocEditPreview",
   "ai.alpha.slackbot.resolveVoiceToolApproval"
  ],
  "ai.alpha.slackbot.automationGroups": [
@@ -811,7 +816,8 @@
   "ai.alpha.surfaces.setSourcesShared",
   "ai.alpha.surfaces.storageGet",
   "ai.alpha.surfaces.storageList",
-  "ai.alpha.surfaces.storageSet"
+  "ai.alpha.surfaces.storageSet",
+  "ai.alpha.surfaces.toolsCall"
  ],
  "ai.alpha.translate": [
   "ai.alpha.translate.fileSummary",
@@ -834,6 +840,9 @@
  ],
  "ai.crm.records": [
   "ai.crm.records.create"
+ ],
+ "ai.crmPulse.header": [
+  "ai.crmPulse.header.info"
  ],
  "ai.evaluation": [
   "ai.evaluation.requestSurveyEvaluation"
@@ -936,6 +945,10 @@
  "apps.channelGrants": [
   "apps.channelGrants.list",
   "apps.channelGrants.remove"
+ ],
+ "apps.channelGrants.v2": [
+  "apps.channelGrants.v2.list",
+  "apps.channelGrants.v2.remove"
  ],
  "apps.connections": [
   "apps.connections.open"
@@ -1473,7 +1486,9 @@
  ],
  "conversations.joinRequests": [
   "conversations.joinRequests.approve",
+  "conversations.joinRequests.approveAll",
   "conversations.joinRequests.deny",
+  "conversations.joinRequests.denyAll",
   "conversations.joinRequests.list"
  ],
  "conversations.leave": [
@@ -2382,6 +2397,7 @@
   "meetings.channel.getOrCreate"
  ],
  "meetings.sharedContent": [
+  "meetings.sharedContent.check",
   "meetings.sharedContent.list"
  ],
  "megaphone": [
@@ -2796,6 +2812,7 @@
   "sessions.checkRecent"
  ],
  "sfdc": [
+  "sfdc.checkListViewStaleness",
   "sfdc.checkUiApiCompatibility",
   "sfdc.getContactAvailableFields",
   "sfdc.getContactCSVSample",
@@ -3630,6 +3647,7 @@
   "workObjects.editEntity",
   "workObjects.getComments",
   "workObjects.getEntity",
+  "workObjects.openEmbedLink",
   "workObjects.performDraftAction",
   "workObjects.postComment",
   "workObjects.publishEntity"

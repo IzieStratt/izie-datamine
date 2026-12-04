@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-04",
  "counts": {
-  "total": 2374,
+  "total": 2386,
   "documented": 345,
-  "undocumented": 2029,
-  "not_in_client": 415,
-  "params_observed": 695,
+  "undocumented": 2041,
+  "not_in_client": 420,
+  "params_observed": 700,
   "live_verified_undocumented": 114,
   "params_known": 916,
   "response_known": 712,
-  "own_miner_sourced": 1616
+  "own_miner_sourced": 1628
  },
  "lookup": "https://vs.izie.top/redocumented/api/methods/{name}.json (or .md) for one method's full entry",
  "safety_note_for_agents": "This catalog documents Slack's UNDOCUMENTED/internal API surface for a specific workspace (Hack Club, Enterprise Grid). Calling an undocumented method with params_known=false means you would be guessing params against a real backend with unknown side effects -- do not do this against a real account/token without a human in the loop, and never call anything shaped like a write (*.delete, *.set, *.remove, *.create, *.update, and similar) without explicit human confirmation and a clear understanding of the blast radius, even when params_known=true. 'existence-only' verified does NOT mean 'safe to call' -- it only means the method name is real.",
@@ -748,7 +748,7 @@
    "response_known": false,
    "write_shaped": false,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -4327,6 +4327,17 @@
    "params_observed": true
   },
   {
+   "name": "ai.alpha.crmPulseHeaders.info",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
+  },
+  {
    "name": "ai.alpha.digest.addToDigest",
    "status": "undocumented",
    "verified": "existence-only",
@@ -4657,6 +4668,17 @@
    "params_observed": false
   },
   {
+   "name": "ai.alpha.singer.voiceWindow",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
+  },
+  {
    "name": "ai.alpha.singer.window",
    "status": "undocumented",
    "verified": "datamine-only (not oracle-tested)",
@@ -4831,6 +4853,17 @@
    "purpose": "(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)",
    "not_in_client": false,
    "params_observed": true
+  },
+  {
+   "name": "ai.alpha.slackbot.googleDocEditPreview",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
   },
   {
    "name": "ai.alpha.slackbot.resolveVoiceToolApproval",
@@ -5647,6 +5680,17 @@
    "params_observed": false
   },
   {
+   "name": "ai.alpha.surfaces.toolsCall",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
+  },
+  {
    "name": "ai.alpha.translate.fileSummary",
    "status": "undocumented",
    "verified": "existence-only",
@@ -5753,6 +5797,17 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(inferred from name only; see methods/datamine-2026-09.md)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
+   "name": "ai.crmPulse.header.info",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
    "not_in_client": false,
    "params_observed": true
   },
@@ -6308,6 +6363,28 @@
   },
   {
    "name": "apps.channelGrants.remove",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": true,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
+   "name": "apps.channelGrants.v2.list",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
+   "name": "apps.channelGrants.v2.remove",
    "status": "undocumented",
    "verified": "datamine-only (not oracle-tested)",
    "params_known": false,
@@ -10135,7 +10212,29 @@
    "params_observed": true
   },
   {
+   "name": "conversations.joinRequests.approveAll",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": true,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
+  },
+  {
    "name": "conversations.joinRequests.deny",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": true,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
+  },
+  {
+   "name": "conversations.joinRequests.denyAll",
    "status": "undocumented",
    "verified": "datamine-only (not oracle-tested)",
    "params_known": false,
@@ -16702,6 +16801,17 @@
    "params_observed": false
   },
   {
+   "name": "meetings.sharedContent.check",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
+  },
+  {
    "name": "meetings.sharedContent.list",
    "status": "undocumented",
    "verified": "datamine-only (not oracle-tested)",
@@ -17061,7 +17171,7 @@
    "response_known": false,
    "write_shaped": false,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -17171,7 +17281,7 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -19085,7 +19195,7 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -20044,6 +20154,17 @@
    "purpose": "(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)",
    "not_in_client": false,
    "params_observed": true
+  },
+  {
+   "name": "sfdc.checkListViewStaleness",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
   },
   {
    "name": "sfdc.checkUiApiCompatibility",
@@ -21770,7 +21891,7 @@
    "write_shaped": false,
    "purpose": "(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)",
    "not_in_client": false,
-   "params_observed": false
+   "params_observed": true
   },
   {
    "name": "slackbot.mcp.listResources",
@@ -25491,6 +25612,17 @@
    "params_observed": true
   },
   {
+   "name": "workObjects.openEmbedLink",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
    "name": "workObjects.performDraftAction",
    "status": "undocumented",
    "verified": "datamine-only (not oracle-tested)",
@@ -25674,7 +25806,7 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
