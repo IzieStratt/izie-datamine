@@ -55,6 +55,7 @@
  ],
  "admin.analytics": [
   "admin.analytics.export",
+  "admin.analytics.exportApiCreditUsageAnalytics",
   "admin.analytics.getAppsAnalytics",
   "admin.analytics.getAvailableDateRange",
   "admin.analytics.getCanvasAnalytics",
@@ -841,6 +842,9 @@
  "ai.crm.records": [
   "ai.crm.records.create"
  ],
+ "ai.crmPulse.feed": [
+  "ai.crmPulse.feed.info"
+ ],
  "ai.crmPulse.header": [
   "ai.crmPulse.header.info"
  ],
@@ -1321,6 +1325,7 @@
   "client.codeChannels.getPullRequestConnection",
   "client.codeChannels.getPullRequestStates",
   "client.codeChannels.getPullRequestSummary",
+  "client.codeChannels.getPullRequestSummaryLite",
   "client.codeChannels.getSummary",
   "client.codeChannels.getView",
   "client.codeChannels.getViewedFiles",
@@ -1487,6 +1492,8 @@
  "conversations.joinRequests": [
   "conversations.joinRequests.approve",
   "conversations.joinRequests.approveAll",
+  "conversations.joinRequests.cancel",
+  "conversations.joinRequests.create",
   "conversations.joinRequests.deny",
   "conversations.joinRequests.denyAll",
   "conversations.joinRequests.list"
