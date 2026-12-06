@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "counts": {
   "total": 2391,
   "documented": 345,
   "undocumented": 2046,
-  "not_in_client": 423,
+  "not_in_client": 437,
   "params_observed": 704,
   "live_verified_undocumented": 114,
   "params_known": 916,
@@ -6820,7 +6820,7 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -6831,7 +6831,7 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -6842,7 +6842,7 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -6853,7 +6853,7 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -6864,7 +6864,7 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -6875,7 +6875,7 @@
    "response_known": false,
    "write_shaped": false,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -6886,7 +6886,7 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -6897,7 +6897,7 @@
    "response_known": false,
    "write_shaped": false,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -6908,7 +6908,7 @@
    "response_known": false,
    "write_shaped": false,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -6919,7 +6919,7 @@
    "response_known": false,
    "write_shaped": false,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -6930,7 +6930,7 @@
    "response_known": false,
    "write_shaped": false,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -6941,7 +6941,7 @@
    "response_known": false,
    "write_shaped": false,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -16016,7 +16016,7 @@
    "response_known": false,
    "write_shaped": false,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
@@ -17380,7 +17380,7 @@
    "response_known": false,
    "write_shaped": false,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {

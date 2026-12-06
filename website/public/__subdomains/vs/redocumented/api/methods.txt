@@ -618,18 +618,18 @@ apps.manifest.export	documented	docs-only	params	-	-	-	Export an app manifest fr
 apps.manifest.update	documented	docs-only	params	-	-	write	Update an app from an app manifest. When called with a manager app token, this method can only update apps that were created by that manager app.
 apps.manifest.validate	documented	docs-only	params	-	-	-	Validate an app manifest
 apps.onboarding.list	undocumented	live-verified	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-apps.permissions.internal.add	undocumented	datamine-only (not oracle-tested)	params	-	-	write	(inferred from name only; webpack string, not oracle-tested)
-apps.permissions.internal.addScope	undocumented	datamine-only (not oracle-tested)	params	-	-	write	(inferred from name only; webpack string, not oracle-tested)
-apps.permissions.internal.addUser	undocumented	datamine-only (not oracle-tested)	params	-	-	write	(inferred from name only; webpack string, not oracle-tested)
-apps.permissions.internal.addWildcard	undocumented	datamine-only (not oracle-tested)	params	-	-	write	(inferred from name only; webpack string, not oracle-tested)
-apps.permissions.internal.denyAdd	undocumented	datamine-only (not oracle-tested)	params	-	-	write	(inferred from name only; webpack string, not oracle-tested)
-apps.permissions.internal.info	undocumented	ambiguous (unknown_method on both token types, 2026-11-03, see methods/read-sweep-2026-11-03.md)	params	-	-	-	(inferred from name only; webpack string, not oracle-tested)
-apps.permissions.internal.removeWildcard	undocumented	datamine-only (not oracle-tested)	params	-	-	write	(inferred from name only; webpack string, not oracle-tested)
-apps.permissions.internal.summary	undocumented	datamine-only (not oracle-tested)	params	-	-	-	(inferred from name only; webpack string, not oracle-tested)
-apps.permissions.internal.uninstallApp	undocumented	datamine-only (not oracle-tested)	params	-	-	-	(inferred from name only; webpack string, not oracle-tested)
-apps.permissions.internal.user	undocumented	datamine-only (not oracle-tested)	params	-	-	-	(inferred from name only; webpack string, not oracle-tested)
-apps.permissions.internal.userRevoke	undocumented	datamine-only (not oracle-tested)	params	-	-	-	(inferred from name only; webpack string, not oracle-tested)
-apps.permissions.internal.userSearch	undocumented	datamine-only (not oracle-tested)	params	-	-	-	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.add	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	write	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.addScope	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	write	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.addUser	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	write	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.addWildcard	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	write	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.denyAdd	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	write	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.info	undocumented	ambiguous (unknown_method on both token types, 2026-11-03, see methods/read-sweep-2026-11-03.md)	params	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.removeWildcard	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	write	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.summary	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.uninstallApp	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.user	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.userRevoke	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
+apps.permissions.internal.userSearch	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
 apps.productivity.list	undocumented	live-verified	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 apps.profile.check	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 apps.profile.get	undocumented	existence-only	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
@@ -1454,7 +1454,7 @@ idpgroups.list	undocumented	existence-only	-	observed	-	-	(from internal-canvas 
 im.history	undocumented	ambiguous (unknown_method on both token types, 2026-11-03, see methods/read-sweep-2026-11-03.md)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 im.list	undocumented	live-verified	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 im.replies	undocumented	ambiguous (unknown_method on both token types, 2026-11-03, see methods/read-sweep-2026-11-03.md)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
-im.resources.ids	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
+im.resources.ids	undocumented	datamine-only (not oracle-tested)	-	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
 imports.listByService	undocumented	not-live-tested (source-only, typed but unverified)	params	-	-	-	params per slack-undoc-client generated types: service_name?: string; limit?: number;
 inprodsurveys.get	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 insights.messageStats	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -1578,7 +1578,7 @@ moderation.removeMessage	undocumented	datamine-only (not oracle-tested)	params	-
 moderation.thread.hide	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 mpim.history	undocumented	ambiguous (unknown_method on both token types, 2026-11-03, see methods/read-sweep-2026-11-03.md)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 mpim.list	undocumented	live-verified	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-mpim.resources.ids	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
+mpim.resources.ids	undocumented	datamine-only (not oracle-tested)	-	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
 oauth.access	documented	docs-only	params	-	-	-	Exchanges a temporary OAuth verifier code for an access token.
 oauth.v2.access	documented	docs-only	params	-	-	-	Exchanges a temporary OAuth verifier code for an access token.
 oauth.v2.beginShortTokenRotation	documented	docs-only	params	-	-	-	Call this to rotate the secret on an old API token with a short secret. Must be paired with a call to oauth.v2.completeShortTokenRotation to confirm the change.
