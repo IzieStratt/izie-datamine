@@ -561,8 +561,12 @@
   "agents.bindings.add",
   "agents.bindings.detect",
   "agents.bindings.draft",
+  "agents.bindings.get",
+  "agents.bindings.list",
+  "agents.bindings.remove",
   "agents.bindings.request",
-  "agents.bindings.test"
+  "agents.bindings.test",
+  "agents.bindings.update"
  ],
  "agents.conversations": [
   "agents.conversations.archive",
@@ -2876,7 +2880,9 @@
   "sfdc.admin.emailCapture.set"
  ],
  "sfdc.admin.slackbotRules": [
+  "sfdc.admin.slackbotRules.dismissKeptNotice",
   "sfdc.admin.slackbotRules.get",
+  "sfdc.admin.slackbotRules.reset",
   "sfdc.admin.slackbotRules.set"
  ],
  "sfdc.agentforce": [
@@ -3112,6 +3118,9 @@
  "slackbot": [
   "slackbot.focus",
   "slackbot.precache"
+ ],
+ "slackbot.artifacts": [
+  "slackbot.artifacts.list"
  ],
  "slackbot.mcp": [
   "slackbot.mcp.callTool",
