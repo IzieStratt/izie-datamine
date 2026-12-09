@@ -847,7 +847,9 @@
   "ai.crm.records.create"
  ],
  "ai.crmPulse.feed": [
-  "ai.crmPulse.feed.info"
+  "ai.crmPulse.feed.info",
+  "ai.crmPulse.feed.markDone",
+  "ai.crmPulse.feed.scan"
  ],
  "ai.crmPulse.header": [
   "ai.crmPulse.header.info"
@@ -1303,6 +1305,9 @@
  ],
  "client.apps": [
   "client.apps.composerSuggestions"
+ ],
+ "client.apps.ui.actions": [
+  "client.apps.ui.actions.invoke"
  ],
  "client.codeChannels": [
   "client.codeChannels.action",
@@ -3025,6 +3030,11 @@
   "sfdc.listViews.recommend",
   "sfdc.listViews.savePreferences"
  ],
+ "sfdc.objectLabels": [
+  "sfdc.objectLabels.list",
+  "sfdc.objectLabels.rename",
+  "sfdc.objectLabels.reset"
+ ],
  "sfdc.objects": [
   "sfdc.objects.list"
  ],
@@ -3137,7 +3147,8 @@
  ],
  "slackbot.mcp.servers": [
   "slackbot.mcp.servers.add",
-  "slackbot.mcp.servers.installOrRequest"
+  "slackbot.mcp.servers.installOrRequest",
+  "slackbot.mcp.servers.lookupOauthConfig"
  ],
  "slackbot.memories": [
   "slackbot.memories.create",

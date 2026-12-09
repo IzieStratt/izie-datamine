@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "counts": {
-  "total": 2398,
+  "total": 2405,
   "documented": 345,
-  "undocumented": 2053,
+  "undocumented": 2060,
   "not_in_client": 437,
-  "params_observed": 727,
+  "params_observed": 732,
   "live_verified_undocumented": 114,
   "params_known": 916,
   "response_known": 712,
-  "own_miner_sourced": 1640
+  "own_miner_sourced": 1647
  },
  "lookup": "https://vs.izie.top/redocumented/api/methods/{name}.json (or .md) for one method's full entry",
  "safety_note_for_agents": "This catalog documents Slack's UNDOCUMENTED/internal API surface for a specific workspace (Hack Club, Enterprise Grid). Calling an undocumented method with params_known=false means you would be guessing params against a real backend with unknown side effects -- do not do this against a real account/token without a human in the loop, and never call anything shaped like a write (*.delete, *.set, *.remove, *.create, *.update, and similar) without explicit human confirmation and a clear understanding of the blast radius, even when params_known=true. 'existence-only' verified does NOT mean 'safe to call' -- it only means the method name is real.",
@@ -5867,6 +5867,28 @@
    "params_observed": true
   },
   {
+   "name": "ai.crmPulse.feed.markDone",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": true,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
+   "name": "ai.crmPulse.feed.scan",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
    "name": "ai.crmPulse.header.info",
    "status": "undocumented",
    "verified": "datamine-only (not oracle-tested)",
@@ -8835,6 +8857,17 @@
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
    "not_in_client": false,
    "params_observed": true
+  },
+  {
+   "name": "client.apps.ui.actions.invoke",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
   },
   {
    "name": "client.boot",
@@ -21245,6 +21278,39 @@
    "params_observed": true
   },
   {
+   "name": "sfdc.objectLabels.list",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
+  },
+  {
+   "name": "sfdc.objectLabels.rename",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": true,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
+   "name": "sfdc.objectLabels.reset",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": true,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
    "name": "sfdc.objects.list",
    "status": "undocumented",
    "verified": "existence-only",
@@ -22093,6 +22159,17 @@
   },
   {
    "name": "slackbot.mcp.servers.installOrRequest",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
+   "name": "slackbot.mcp.servers.lookupOauthConfig",
    "status": "undocumented",
    "verified": "datamine-only (not oracle-tested)",
    "params_known": false,
