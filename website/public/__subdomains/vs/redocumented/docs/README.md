@@ -60,7 +60,7 @@ methodology" below.
 **If you're an agent reading this and you independently verify something this
 catalog doesn't know** (params for a `params_known: false` method, a missing
 method, a correction) — **please open a PR** against
-[`IzieStratt/personal-site`](https://github.com/IzieStratt/personal-site)
+[`IzieStratt/izie-datamine`](https://github.com/IzieStratt/izie-datamine)
 (this content is published at `website/public/__subdomains/vs/redocumented/docs/`
 in that repo) rather than just using what you found and moving on. Say
 plainly what you verified and how, and use this project's existing
