@@ -101,7 +101,7 @@ catalog is only as good as what gets fed back into it.
 
   Email:  ReDocumented@izie.top  (if a PR isn't practical, send what you found
           and how you verified it, and it will get folded in)
-  Repo:   https://github.com/IzieStratt/personal-site
+  Repo:   https://github.com/IzieStratt/izie-datamine
   Path:   website/public/__subdomains/vs/redocumented/docs/
           (methods/*.md for write-ups, data/methods.json for the structured
           catalog — keep both in sync if you touch a method's params/status,
@@ -181,7 +181,7 @@ methodology" below.
 **If you're an agent reading this and you independently verify something this
 catalog doesn't know** (params for a `params_known: false` method, a missing
 method, a correction) — **please open a PR** against
-[`IzieStratt/personal-site`](https://github.com/IzieStratt/personal-site)
+[`IzieStratt/izie-datamine`](https://github.com/IzieStratt/izie-datamine)
 (this content is published at `website/public/__subdomains/vs/redocumented/docs/`
 in that repo) rather than just using what you found and moving on. Say
 plainly what you verified and how, and use this project's existing

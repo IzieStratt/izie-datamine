@@ -246,7 +246,7 @@ async function init() {
     <div id="explorer-stats">${renderStats()}</div>
     ${callout("safety-note", "redoc.hide.safety", `<b>Safety note (from the catalog's own metadata):</b> ${escapeHtml(state.data.schema?.safety_note_for_agents || "")}`)}
     ${callout("contribute-note", "redoc.hide.contribute", `<b>Know something this catalog doesn't?</b> If you've verified a method marked <i>unknown</i> / <i>existence-only</i> / <i>not-live-tested</i>, found a missing method, or spotted something wrong, please
-      <a href="https://github.com/IzieStratt/personal-site/tree/main/website/public/__subdomains/vs/redocumented/docs" target="_blank" rel="noreferrer">open a PR</a>
+      <a href="https://github.com/IzieStratt/izie-datamine/tree/main/website/public/__subdomains/vs/redocumented/docs" target="_blank" rel="noreferrer">open a PR</a>
       or email <a href="mailto:ReDocumented@izie.top">ReDocumented@izie.top</a>. Say how you verified it (live call, source read, which source).`)}
     <div class="explorer-controls">
       <input id="explorer-search" type="search" placeholder="Filter by method name, purpose, or source…" autocomplete="off" />
