@@ -141,3 +141,12 @@ around `conversations.leave`, and no admin token was available in this pass
 - **Existence:** confirmed via oracle.
 - **Live-tested:** no.
 - **Provenance:** reverse-engineering gist.
+
+## Posting restrictions: how a bot can tell (live-verified in a Slack sandbox)
+
+- A bot can always post in a channel, even when posting is restricted to admins. So `chat.postMessage` (or looking for `restricted_action`) does not tell you whether posting is restricted.
+- The bot can read it with a plain bot token and no admin scope: `conversations.info` returns `channel.properties.posting_restricted_to` = `{ "type": ["admin"], "user": ["U..."] }`, or `{}` when unrestricted. Thread restrictions are in `channel.properties.threads_restricted_to` (e.g. `{ "type": ["ra"] }`).
+- `admin.conversations.getConversationPrefs` returns the same as `prefs.who_can_post` / `prefs.can_thread`, but you don't need it.
+- `admin.conversations.setConversationPrefs` returned `internal_error` in the sandbox, so restrict test channels by hand (Channel settings > Permissions > Posting).
+- Bots can only DM people if the app's App Home messages tab is on (`features.app_home.messages_tab_enabled: true` in the manifest). Otherwise `conversations.open` works but `chat.postMessage` fails with `messages_tab_disabled`.
+- Source: mothball repo, github.com/IzieStratt/mothball (`lifecycle.mjs`; it ended up ignoring restrictions, since the bot posts either way).
