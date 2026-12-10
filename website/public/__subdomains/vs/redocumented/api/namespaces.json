@@ -807,6 +807,7 @@
   "ai.alpha.summarize.unreadsSnapshot"
  ],
  "ai.alpha.surfaces": [
+  "ai.alpha.surfaces.addCommentPin",
   "ai.alpha.surfaces.deleteVersion",
   "ai.alpha.surfaces.generateActionDraft",
   "ai.alpha.surfaces.getContent",
@@ -815,6 +816,7 @@
   "ai.alpha.surfaces.getSourcesShared",
   "ai.alpha.surfaces.listVersions",
   "ai.alpha.surfaces.openCardComment",
+  "ai.alpha.surfaces.removeCommentPin",
   "ai.alpha.surfaces.rename",
   "ai.alpha.surfaces.reportDraftRender",
   "ai.alpha.surfaces.restoreVersion",
@@ -1378,6 +1380,8 @@
  "compliance.exports": [
   "compliance.exports.delete",
   "compliance.exports.list",
+  "compliance.exports.listArchiveRanges",
+  "compliance.exports.listParts",
   "compliance.exports.listTokens",
   "compliance.exports.reactivateTokens",
   "compliance.exports.revokeAllTokens",
@@ -1417,6 +1421,7 @@
   "conversations.create",
   "conversations.createChild",
   "conversations.createFromDmMpdm",
+  "conversations.createFromMessage",
   "conversations.declineSharedInvite",
   "conversations.delete",
   "conversations.disconnectShared",
@@ -2046,6 +2051,7 @@
   "files.getMetadata",
   "files.getOverview",
   "files.getProviderPreviewUrlForFileStore",
+  "files.getShareCounts",
   "files.getShares",
   "files.getUploadURL",
   "files.getUploadURLExternal",
@@ -2105,6 +2111,7 @@
   "files.external.getOrCreate",
   "files.external.getProviders",
   "files.external.getReadiness",
+  "files.external.getViewerPreview",
   "files.external.preview",
   "files.external.search",
   "files.external.searchConnector"
@@ -2218,6 +2225,9 @@
  ],
  "graphql": [
   "graphql.resolve"
+ ],
+ "help.fin": [
+  "help.fin.startSession"
  ],
  "help.issues": [
   "help.issues.create",
@@ -3529,6 +3539,7 @@
  ],
  "users.invites": [
   "users.invites.addToChannelBulk",
+  "users.invites.lookup",
   "users.invites.resend"
  ],
  "users.permissions": [

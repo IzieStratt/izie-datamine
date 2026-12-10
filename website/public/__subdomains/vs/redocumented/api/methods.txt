@@ -505,6 +505,7 @@ ai.alpha.summarize.profile	undocumented	datamine-only (not oracle-tested)	-	-	no
 ai.alpha.summarize.profileEnabled	undocumented	datamine-only (not oracle-tested)	-	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.summarize.thread	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.summarize.unreadsSnapshot	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+ai.alpha.surfaces.addCommentPin	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.surfaces.deleteVersion	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.surfaces.generateActionDraft	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.surfaces.getContent	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -513,6 +514,7 @@ ai.alpha.surfaces.getDraft	undocumented	datamine-only (not oracle-tested)	-	-	-	
 ai.alpha.surfaces.getSourcesShared	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.surfaces.listVersions	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.surfaces.openCardComment	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
+ai.alpha.surfaces.removeCommentPin	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.surfaces.rename	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.surfaces.reportDraftRender	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.surfaces.restoreVersion	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
@@ -871,7 +873,9 @@ codeChannels.getView	undocumented	existence-only	-	-	not-in-client	-	Code channe
 codeChannels.listSupportedApps	undocumented	live-verified	-	-	not-in-client	-	Code channels: list the apps/agents that can back a code channel (inferred from name; see methods/code-channels.md).
 commands.list	undocumented	live-verified	params	-	-	-	List slash commands
 compliance.exports.delete	undocumented	existence-only	-	-	not-in-client	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-compliance.exports.list	undocumented	existence-only	-	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+compliance.exports.list	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+compliance.exports.listArchiveRanges	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
+compliance.exports.listParts	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 compliance.exports.listTokens	undocumented	existence-only	-	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 compliance.exports.reactivateTokens	undocumented	existence-only (sample-checked)	-	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 compliance.exports.revokeAllTokens	undocumented	existence-only	-	-	not-in-client	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -908,6 +912,7 @@ conversations.coreProdAIPrototype	undocumented	existence-only	-	-	-	-	(inferred 
 conversations.create	documented	docs-only	params	-	-	write	Initiates a public or private channel-based conversation
 conversations.createChild	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 conversations.createFromDmMpdm	undocumented	existence-only	-	observed	-	write	(inferred from name only; see methods/datamine-2026-09.md)
+conversations.createFromMessage	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 conversations.declineSharedInvite	documented	docs-only	params	-	-	-	Declines a Slack Connect channel invite.
 conversations.delete	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 conversations.disconnectShared	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -1314,6 +1319,7 @@ files.external.checkPermission	undocumented	existence-only	-	observed	-	-	(from 
 files.external.getOrCreate	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 files.external.getProviders	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 files.external.getReadiness	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
+files.external.getViewerPreview	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 files.external.preview	undocumented	existence-only	-	observed	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 files.external.search	undocumented	datamine-only (not oracle-tested)	-	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
 files.external.searchConnector	undocumented	existence-only	-	observed	-	-	(inferred from name only; see methods/datamine-2026-09.md)
@@ -1327,6 +1333,7 @@ files.getContentHtml	undocumented	datamine-only (not oracle-tested)	-	observed	-
 files.getMetadata	undocumented	existence-only (sample-checked)	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 files.getOverview	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 files.getProviderPreviewUrlForFileStore	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+files.getShareCounts	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 files.getShares	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 files.getUploadURL	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 files.getUploadURLExternal	documented	docs + live-tested	params	-	-	-	Gets a URL for an edge external file upload
@@ -1420,6 +1427,7 @@ gif.search	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-
 google.auth.disable	undocumented	existence-only	-	-	not-in-client	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 google.directory.groups.list	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 graphql.resolve	undocumented	datamine-only (not oracle-tested)	-	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
+help.fin.startSession	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 help.issues.create	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 help.issues.ticketStats	undocumented	live-verified	params	-	-	-	Open/unread support ticket counts
 help.productHelpCard.list	undocumented	live-verified	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
@@ -2239,6 +2247,7 @@ users.interactions.list	undocumented	existence-only	params	-	-	-	(inferred from 
 users.interactions.set	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 users.inviteRequests.create	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 users.invites.addToChannelBulk	undocumented	existence-only	-	-	not-in-client	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+users.invites.lookup	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 users.invites.resend	undocumented	existence-only	-	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 users.isEarlyJoiner	undocumented	existence-only	params	-	not-in-client	-	(inferred from name only; see methods/datamine-2026-09.md)
 users.length	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
