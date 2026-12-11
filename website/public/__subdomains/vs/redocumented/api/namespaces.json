@@ -56,6 +56,7 @@
  "admin.analytics": [
   "admin.analytics.export",
   "admin.analytics.exportApiCreditUsageAnalytics",
+  "admin.analytics.exportApiUsageAnalytics",
   "admin.analytics.getAppsAnalytics",
   "admin.analytics.getAvailableDateRange",
   "admin.analytics.getCanvasAnalytics",
@@ -902,6 +903,9 @@
  ],
  "app": [
   "app.app_id"
+ ],
+ "app.github": [
+  "app.github.dev"
  ],
  "app.uninstallTasks": [
   "app.uninstallTasks.list"
