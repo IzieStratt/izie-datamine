@@ -352,6 +352,7 @@ agents.bindings.get	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(infe
 agents.bindings.list	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 agents.bindings.remove	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 agents.bindings.request	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
+agents.bindings.setVisibility	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 agents.bindings.test	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 agents.bindings.update	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 agents.conversations.archive	documented	docs-only	params	-	-	write	
@@ -536,6 +537,7 @@ ai.crm.draftEmail	undocumented	existence-only	-	observed	-	-	(from internal-canv
 ai.crm.records.create	undocumented	existence-only	-	observed	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 ai.crmPulse.feed.info	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.crmPulse.feed.markDone	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
+ai.crmPulse.feed.markUndone	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.crmPulse.feed.scan	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.crmPulse.header.info	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.evaluation.requestSurveyEvaluation	undocumented	existence-only	-	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -673,7 +675,7 @@ auth.enterpriseSignout	undocumented	existence-only	params	-	-	-	(from internal-c
 auth.findTeam	undocumented	existence-only	-	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 auth.gr	undocumented	datamine-only (not oracle-tested)	-	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
 auth.loginMagic	undocumented	existence-only	-	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
-auth.magicLogins.create	undocumented	existence-only	-	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
+auth.magicLogins.create	undocumented	existence-only	-	observed	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 auth.passkeys.auth.begin	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 auth.passkeys.auth.complete	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 auth.passkeys.auth.shouldProceed	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
@@ -837,7 +839,7 @@ client.codeChannels.getPullRequestConnection	undocumented	datamine-only (not ora
 client.codeChannels.getPullRequestStates	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 client.codeChannels.getPullRequestSummary	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 client.codeChannels.getPullRequestSummaryLite	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
-client.codeChannels.getSummary	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
+client.codeChannels.getSummary	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 client.codeChannels.getView	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 client.codeChannels.getViewedFiles	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 client.codeChannels.join	undocumented	existence-only	params	-	-	write	Code channels: join a code channel from an origin the user can see (matches a client string); see methods/code-channels.md.
@@ -1102,7 +1104,7 @@ dotcom.templates.search	undocumented	live-verified	-	observed	-	-	(from internal
 drafts.bulkDelete	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 drafts.create	undocumented	live-verified	params	-	-	write	Create a scheduled draft
 drafts.delete	undocumented	live-verified	params	-	-	write	Delete a draft
-drafts.info	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+drafts.info	undocumented	existence-only	-	observed	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 drafts.list	undocumented	live-verified	params	-	-	-	List scheduled/unsent drafts
 drafts.listActive	undocumented	live-verified	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 drafts.update	undocumented	existence-only	params	-	-	write	Edit an existing draft
@@ -1762,7 +1764,7 @@ saved.list	undocumented	live-verified	params	-	-	-	List Saved-for-later items
 saved.markCompleted	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 saved.update	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 schemaless.getClientLock	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-screenhero.rooms.create	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+screenhero.rooms.create	undocumented	existence-only	-	-	not-in-client	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 screenhero.rooms.info	undocumented	existence-only	params	-	-	-	Read a huddle/room's state by call id (participants, camera/screenshare state, thread, ended). Used to join an invited huddle and to poll room state.
 screenhero.rooms.invite	undocumented	existence-only	-	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 screenhero.rooms.inviteResponse	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	write	(inferred from name only; webpack string, not oracle-tested)
@@ -2384,6 +2386,7 @@ workflows.notificationOptOut.list	undocumented	datamine-only (not oracle-tested)
 workflows.notificationOptOut.set	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 workflows.taskRuns.list	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 workflows.taskRuns.start	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
+workflows.taskToolApprovals.revoke	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 workflows.template_approval_request	undocumented	datamine-only (not oracle-tested)	-	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
 workflows.templates.collaborators.add	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 workflows.templates.collaborators.remove	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)

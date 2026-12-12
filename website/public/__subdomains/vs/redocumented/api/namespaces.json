@@ -566,6 +566,7 @@
   "agents.bindings.list",
   "agents.bindings.remove",
   "agents.bindings.request",
+  "agents.bindings.setVisibility",
   "agents.bindings.test",
   "agents.bindings.update"
  ],
@@ -852,6 +853,7 @@
  "ai.crmPulse.feed": [
   "ai.crmPulse.feed.info",
   "ai.crmPulse.feed.markDone",
+  "ai.crmPulse.feed.markUndone",
   "ai.crmPulse.feed.scan"
  ],
  "ai.crmPulse.header": [
@@ -3737,6 +3739,9 @@
  "workflows.taskRuns": [
   "workflows.taskRuns.list",
   "workflows.taskRuns.start"
+ ],
+ "workflows.taskToolApprovals": [
+  "workflows.taskToolApprovals.revoke"
  ],
  "workflows.templates": [
   "workflows.templates.create",
