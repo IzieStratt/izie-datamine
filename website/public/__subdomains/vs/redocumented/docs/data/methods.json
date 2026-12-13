@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "counts": {
   "total": 2419,
   "documented": 345,
   "undocumented": 2074,
-  "not_in_client": 438,
+  "not_in_client": 440,
   "params_observed": 745,
   "live_verified_undocumented": 115,
   "params_known": 916,
@@ -24523,8 +24523,12 @@
    "response_source": null,
    "datamine": {
     "first_build": "125207",
-    "first_seen": "2026-06-02"
-   }
+    "first_seen": "2026-06-02",
+    "last_build": "5fad30f5db69",
+    "last_seen": "2026-12-11"
+   },
+   "not_in_client": true,
+   "not_in_client_note": "Not found in Slack's web client as of the latest mined build (last seen in build 5fad30f5db69, 2026-12-11). The client no longer references it; that is not proof the API stopped answering."
   },
   {
    "name": "avatars.crop",
@@ -26429,9 +26433,21 @@
      "sites": 1,
      "type": "unknown"
     },
+    "channelId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "delta": {
+     "sites": 1,
+     "type": "unknown"
+    },
     "reason": {
      "sites": 1,
      "type": "string"
+    },
+    "replyToTs": {
+     "sites": 1,
+     "type": "unknown"
     }
    },
    "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
@@ -47400,27 +47416,23 @@
     "first_seen": "2026-06-02"
    },
    "params_observed": {
-    "fileId": {
-     "sites": 3,
+    "accessLevel": {
+     "sites": 1,
      "type": "unknown"
     },
-    "accessLevel": {
-     "sites": 2,
+    "fileId": {
+     "sites": 1,
      "type": "unknown"
     },
     "messageTs": {
-     "sites": 2,
+     "sites": 1,
      "type": "unknown"
     },
     "reason": {
-     "sites": 2,
+     "sites": 1,
      "type": "string"
     },
     "requestorId": {
-     "sites": 2,
-     "type": "unknown"
-    },
-    "lastReadTs": {
      "sites": 1,
      "type": "unknown"
     }
@@ -49979,11 +49991,11 @@
     "first_seen": "2026-06-02"
    },
    "params_observed": {
-    "contactExternalId": {
-     "sites": 2,
+    "fileId": {
+     "sites": 3,
      "type": "unknown"
     },
-    "fileId": {
+    "contactExternalId": {
      "sites": 2,
      "type": "unknown"
     },
@@ -49997,6 +50009,10 @@
     },
     "requestorId": {
      "sites": 2,
+     "type": "unknown"
+    },
+    "lastReadTs": {
+     "sites": 1,
      "type": "unknown"
     }
    },
@@ -62960,6 +62976,14 @@
     "method": "empty-body POST, read-style names only, see methods/read-sweep-2026-11-03.md"
    },
    "params_observed": {
+    "channelId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "file": {
+     "sites": 1,
+     "type": "unknown"
+    },
     "fileId": {
      "sites": 1,
      "type": "unknown"
@@ -62975,6 +62999,10 @@
     "oldestCreatedUsec": {
      "sites": 1,
      "type": "array"
+    },
+    "originChannelId": {
+     "sites": 1,
+     "type": "unknown"
     },
     "reason": {
      "sites": 1,
@@ -63001,35 +63029,19 @@
     "first_seen": "2026-06-02"
    },
    "params_observed": {
-    "listId": {
-     "sites": 2,
+    "fileId": {
+     "sites": 3,
      "type": "unknown"
-    },
-    "on": {
-     "sites": 2,
-     "type": "boolean"
     },
     "browserInstanceId": {
      "sites": 1,
      "type": "unknown"
     },
-    "channelId": {
+    "parsedPermalink": {
      "sites": 1,
      "type": "unknown"
     },
-    "delta": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "fileId": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "fileIds": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "onSend": {
+    "permalink": {
      "sites": 1,
      "type": "unknown"
     },
@@ -63037,23 +63049,7 @@
      "sites": 1,
      "type": "string"
     },
-    "selectedIndex": {
-     "sites": 1,
-     "type": "unknown"
-    },
     "sequence": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "suggestion": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "suggestions": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "userQuery": {
      "sites": 1,
      "type": "unknown"
     },
@@ -63062,7 +63058,7 @@
      "type": "unknown"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in Slack's web client build d0ef2514eb0d (2026-12-12). Later builds no longer show call sites for this method, so these may be out of date. Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
+   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
   },
   {
    "name": "quip.lookupFileId",
@@ -64706,8 +64702,12 @@
    "response_source": "ImShyMike/slack-undoc-client (generated TS types, cross-referenced not independently verified)",
    "datamine": {
     "first_build": "125207",
-    "first_seen": "2026-06-02"
-   }
+    "first_seen": "2026-06-02",
+    "last_build": "5fad30f5db69",
+    "last_seen": "2026-12-11"
+   },
+   "not_in_client": true,
+   "not_in_client_note": "Not found in Slack's web client as of the latest mined build (last seen in build 5fad30f5db69, 2026-12-11). The client no longer references it; that is not proof the API stopped answering."
   },
   {
    "name": "retail.getAvailablePlans",
@@ -72794,7 +72794,7 @@
    },
    "params_observed": {
     "reason": {
-     "sites": 9,
+     "sites": 8,
      "type": "unknown"
     },
     "salesforceOrgId": {
@@ -72829,10 +72829,6 @@
      "sites": 1,
      "type": "unknown"
     },
-    "fileId": {
-     "sites": 1,
-     "type": "unknown"
-    },
     "navigationVisitOrigin": {
      "sites": 1,
      "type": "unknown"
@@ -72853,19 +72849,11 @@
      "sites": 1,
      "type": "string"
     },
-    "sequence": {
-     "sites": 1,
-     "type": "unknown"
-    },
     "shouldOpenInSplitView": {
      "sites": 1,
      "type": "unknown"
     },
     "shouldOpenInTile": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "versionId": {
      "sites": 1,
      "type": "unknown"
     },
@@ -94458,8 +94446,8 @@
   }
  },
  "datamine_latest_build": {
-  "build": "33e78c1e9f44",
-  "captured": "2026-12-12",
+  "build": "78df5cf30f5c",
+  "captured": "2026-12-13",
   "note": "3kh0/slack-datamine mines only the chunks Slack serves to one logged-in client; 12 gantry-v2 chunks fail to download, so the latest build lists far fewer methods than older ones. \"removed\" means absent from that build, not necessarily gone server-side."
  }
 }

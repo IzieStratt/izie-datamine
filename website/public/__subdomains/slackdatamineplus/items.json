@@ -1,5 +1,12 @@
 [
  {
+  "id": "https://slackdatamineplus.izie.top/#2026-12-13",
+  "date": "2026-12-13",
+  "base": "0651dd0be236fb03de592546ecd01f3c0d9ec3d1",
+  "title": "Slack client changes 2026-12-13 (build 78df5cf30f5c)",
+  "html": "<p>9 changes since 0651dd0.</p><details open><summary><strong>ai-features: new (1)</strong></summary><ul><li>+ <code>skill_lookup_failed</code></li></ul></details><details open><summary><strong>api-errors: new (1)</strong></summary><ul><li>+ <code>files.disableCrossWorkspaceLinkSharing: access_degradation_detected, access_denied, file_not_found, filetype_not_supported, invalid_parameters, skill_is_auto_enabled, skill_lookup_failed, team_not_found, unknown_method</code></li></ul></details><details open><summary><strong>api-errors: gone (1)</strong></summary><ul><li>− <code>files.disableCrossWorkspaceLinkSharing: access_degradation_detected, access_denied, file_not_found, filetype_not_supported, invalid_parameters, skill_is_auto_enabled, team_not_found, unknown_method</code></li></ul></details><details open><summary><strong>error-codes: new (1)</strong></summary><ul><li>+ <code>skill_lookup_failed</code></li></ul></details><details open><summary><strong>strings-en-US: new (2)</strong></summary><ul><li>+ <code>canvas.012b352: View comments, {count}</code></li><li>+ <code>files.55f6cc2: From your admin</code></li></ul></details><details open><summary><strong>strings-en-US: gone (1)</strong></summary><ul><li>− <code>agents.98de682: {count, plural, one {Showing # skill} other {Showing # skills}}</code></li></ul></details><details open><summary><strong>ui-strings: new (2)</strong></summary><ul><li>+ <code>Apply a skill set library change to the installed sets and enabled skill sources</code></li><li>+ <code>View comments, {count}</code></li></ul></details>"
+ },
+ {
   "id": "https://slackdatamineplus.izie.top/#2026-12-12",
   "date": "2026-12-12",
   "base": "ccca07eb4fa9b221822e87f9254891ce38c34148",

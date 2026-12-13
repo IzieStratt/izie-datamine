@@ -689,7 +689,7 @@ auth.signout	undocumented	existence-only	params	-	-	-	(from internal-canvas cros
 auth.sso	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 auth.teams.list	documented	docs-only	params	-	-	-	Obtain a full list of workspaces your org-wide app has been approved for.
 auth.test	documented	docs-only	params	-	-	-	Checks authentication & identity.
-auth.twofactor.slackbotMessage	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+auth.twofactor.slackbotMessage	undocumented	existence-only	-	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 avatars.crop	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 avatars.upload	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 bkb.ai.feedback	undocumented	datamine-only (not oracle-tested)	-	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
@@ -1708,7 +1708,7 @@ reminders.complete	documented	docs-only	params	-	-	-	Marks a reminder as complet
 reminders.delete	documented	docs-only	params	-	-	write	Deletes a reminder.
 reminders.info	documented	docs-only	params	-	-	-	Gets information about a reminder.
 reminders.list	documented	live-verified	params	-	-	-	Lists all reminders created by or for a given user.
-retail.cost	undocumented	existence-only	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
+retail.cost	undocumented	existence-only	params	-	not-in-client	-	(inferred from name only; see methods/datamine-2026-09.md)
 retail.getAvailablePlans	undocumented	live-verified	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 retail.plans	undocumented	existence-only	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 rooms.appOptions.list	undocumented	live-verified	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
