@@ -113,28 +113,32 @@ around `conversations.leave`, and no admin token was available in this pass
 Worked out while building [IzieStratt/publicize](https://github.com/IzieStratt/publicize),
 a bot that lets channel managers make their own private channel public.
 
-### `admin.conversations.convertToPublic` — documented, live-tested
+### `admin.conversations.convertToPublic` — documented, live-verified
 
 - **Bot token:** `not_allowed_token_type`. Only a user token works.
 - **User token:** converted the channel when it was an org admin's user token
   (`admin.conversations:write`) from an org-wide install, in izie's sandbox,
   2026-11-22. The `admin.*` methods need the org-wide (Enterprise Grid) install.
+- **Enterprise-level xoxc/xoxd token** (owner + admin, Lesbian sandbox,
+  2026-12-13): `{"ok": true}` on a fresh private channel, and
+  `conversations.info` afterwards showed `is_private: false`.
 
-### `conversations.convertToPublic` — UNDOCUMENTED, ambiguous
+### `conversations.convertToPublic` — UNDOCUMENTED, live-verified
 
-The web client's own convert, outside `admin.*`. Mined arg name: `channel`.
+The web client's own convert, outside `admin.*`. Arg: `channel`.
 
-- **Live 2026-12-13, Lesbian sandbox:** a fresh private channel, a
-  workspace-level xoxc/xoxd token for an owner + admin (not restricted).
-  Response: `{"ok": false, "error": "team_is_restricted"}`, no other fields.
-  `conversations.info` afterwards: still `is_private: true`.
-- **Not tried yet:** the enterprise-level xoxc token, an xoxp user token, a
-  workspace admin who isn't an org admin, and a plain member.
-- **Reading the error:** on this workspace `team_is_restricted` from a
-  workspace-level token often means the method wants the enterprise-level
-  token. In the 2026-11-03 read sweep, 300+ methods gave `team_is_restricted`
-  on the workspace token and got further (`ok`, or an ordinary argument error)
-  on the enterprise token. That's a guess until the enterprise token is tried.
+- **Enterprise-level xoxc/xoxd token** (owner + admin, Lesbian sandbox,
+  2026-12-13): `{"ok": true}` on a fresh private channel; `conversations.info`
+  afterwards showed `is_private: false`.
+- **Workspace-level xoxc/xoxd token** for the same user, same day:
+  `{"ok": false, "error": "team_is_restricted"}`, no other fields. The channel
+  stayed private. So on Grid this one wants the enterprise-level token, like
+  the 300+ methods in the 2026-11-03 read sweep that answer
+  `team_is_restricted` on the workspace token.
+- **Not tried:** an xoxp user token, a workspace admin who isn't an org admin,
+  and a plain member.
+- **Side note:** `conversations.create` with the enterprise-level token gets
+  `cannot_create_channel`, so make test channels with the workspace token.
 
 ### Finding a channel's managers and creator
 

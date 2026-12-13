@@ -6,7 +6,7 @@
   "undocumented": 2074,
   "not_in_client": 438,
   "params_observed": 745,
-  "live_verified_undocumented": 114,
+  "live_verified_undocumented": 115,
   "params_known": 916,
   "response_known": 712,
   "own_miner_sourced": 1663
@@ -1546,7 +1546,7 @@
   {
    "name": "admin.conversations.convertToPublic",
    "status": "documented",
-   "verified": "docs-only (live-tested 2026-11-22 via IzieStratt/publicize: not_allowed_token_type with a bot xoxb; converted with an org admin user token)",
+   "verified": "live-verified",
    "params_known": true,
    "response_known": false,
    "write_shaped": true,
@@ -10038,11 +10038,11 @@
   {
    "name": "conversations.convertToPublic",
    "status": "undocumented",
-   "verified": "ambiguous (live 2026-12-13: team_is_restricted with a workspace-level xoxc owner token; enterprise token untried, see methods/conversations.md)",
+   "verified": "live-verified",
    "params_known": true,
    "response_known": false,
    "write_shaped": true,
-   "purpose": "The web client's own private-to-public convert (the non-admin.* path). See methods/conversations.md.",
+   "purpose": "The web client's own private-to-public convert (the non-admin.* path); needs the enterprise-level token on Grid. See methods/conversations.md.",
    "not_in_client": false,
    "params_observed": false
   },

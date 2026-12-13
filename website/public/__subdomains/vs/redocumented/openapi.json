@@ -4549,11 +4549,11 @@
    "post": {
     "operationId": "admin.conversations.convertToPublic",
     "summary": "Convert a private channel to a public channel.",
-    "description": "status: documented; verified: docs-only (live-tested 2026-11-22 via IzieStratt/publicize: not_allowed_token_type with a bot xoxb; converted with an org admin user token); params source: slack-ruby/slack-api-ref (mirrors official docs.slack.dev args). Details: https://vs.izie.top/redocumented/api/methods/admin.conversations.convertToPublic.md",
+    "description": "status: documented; verified: live-verified; params source: slack-ruby/slack-api-ref (mirrors official docs.slack.dev args). Details: https://vs.izie.top/redocumented/api/methods/admin.conversations.convertToPublic.md",
     "tags": [
      "documented"
     ],
-    "x-verified": "docs-only (live-tested 2026-11-22 via IzieStratt/publicize: not_allowed_token_type with a bot xoxb; converted with an org admin user token)",
+    "x-verified": "live-verified",
     "x-write-shaped": true,
     "requestBody": {
      "content": {
@@ -26641,12 +26641,12 @@
   "/conversations.convertToPublic": {
    "post": {
     "operationId": "conversations.convertToPublic",
-    "summary": "The web client's own private-to-public convert (the non-admin.* path). See methods/conversations.md.",
-    "description": "status: undocumented; verified: ambiguous (live 2026-12-13: team_is_restricted with a workspace-level xoxc owner token; enterprise token untried, see methods/conversations.md); params source: 3kh0/slack-datamine, build 132697 (captured 2026-09-24 -- newer than the build 132396 this catalog was originally built from; re-mined this session, arg NAMES only, not live-verified, no required/type info available). Details: https://vs.izie.top/redocumented/api/methods/conversations.convertToPublic.md",
+    "summary": "The web client's own private-to-public convert (the non-admin.* path); needs the enterprise-level token on Grid. See methods/conversations.md.",
+    "description": "status: undocumented; verified: live-verified; params source: 3kh0/slack-datamine, build 132697 (captured 2026-09-24 -- newer than the build 132396 this catalog was originally built from; re-mined this session, arg NAMES only, not live-verified, no required/type info available). Details: https://vs.izie.top/redocumented/api/methods/conversations.convertToPublic.md",
     "tags": [
      "undocumented"
     ],
-    "x-verified": "ambiguous (live 2026-12-13: team_is_restricted with a workspace-level xoxc owner token; enterprise token untried, see methods/conversations.md)",
+    "x-verified": "live-verified",
     "x-write-shaped": true,
     "requestBody": {
      "content": {

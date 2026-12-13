@@ -139,7 +139,7 @@ admin.conversations.bulkSetExcludeFromSlackAi	documented	docs-only	params	-	-	-	
 admin.conversations.bulkSetProperties	documented	docs-only	params	-	-	-	Set properties on channels in bulk.
 admin.conversations.convertExternalLimited	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 admin.conversations.convertToPrivate	documented	docs-only	params	-	-	write	Convert a public channel to a private channel.
-admin.conversations.convertToPublic	documented	docs-only (live-tested 2026-11-22 via IzieStratt/publicize: not_allowed_token_type with a bot xoxb; converted with an org admin user token)	params	-	-	write	Convert a private channel to a public channel.
+admin.conversations.convertToPublic	documented	live-verified	params	-	-	write	Convert a private channel to a public channel.
 admin.conversations.create	documented	docs-only	params	-	-	write	Create a public or private channel-based conversation.
 admin.conversations.createForObjects	documented	docs-only	params	-	-	write	Create a Salesforce channel for the corresponding object provided.
 admin.conversations.delete	documented	docs-only	params	-	-	write	Delete a public or private channel.
@@ -911,7 +911,7 @@ conversations.channelPrefixes.list	undocumented	live-verified	params	-	-	-	(from
 conversations.close	documented	docs-only	params	-	-	write	Closes a direct message or multi-person direct message.
 conversations.convertExternalLimited	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 conversations.convertToPrivate	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
-conversations.convertToPublic	undocumented	ambiguous (live 2026-12-13: team_is_restricted with a workspace-level xoxc owner token; enterprise token untried, see methods/conversations.md)	params	-	-	write	The web client's own private-to-public convert (the non-admin.* path). See methods/conversations.md.
+conversations.convertToPublic	undocumented	live-verified	params	-	-	write	The web client's own private-to-public convert (the non-admin.* path); needs the enterprise-level token on Grid. See methods/conversations.md.
 conversations.coreProdAIPrototype	undocumented	existence-only	-	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 conversations.create	documented	docs-only	params	-	-	write	Initiates a public or private channel-based conversation
 conversations.createChild	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
