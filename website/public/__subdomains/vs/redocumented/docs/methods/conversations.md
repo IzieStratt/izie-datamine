@@ -108,6 +108,44 @@ around `conversations.leave`, and no admin token was available in this pass
 (`not_an_admin`/`restricted_action` across the board, see
 `methods/admin-write-scope-2026-09.md`). Use self-leave.
 
+## Making a private channel public (tested 2026-11-22 and 2026-12-13)
+
+Worked out while building [IzieStratt/publicize](https://github.com/IzieStratt/publicize),
+a bot that lets channel managers make their own private channel public.
+
+### `admin.conversations.convertToPublic` — documented, live-tested
+
+- **Bot token:** `not_allowed_token_type`. Only a user token works.
+- **User token:** converted the channel when it was an org admin's user token
+  (`admin.conversations:write`) from an org-wide install, in izie's sandbox,
+  2026-11-22. The `admin.*` methods need the org-wide (Enterprise Grid) install.
+
+### `conversations.convertToPublic` — UNDOCUMENTED, ambiguous
+
+The web client's own convert, outside `admin.*`. Mined arg name: `channel`.
+
+- **Live 2026-12-13, Lesbian sandbox:** a fresh private channel, a
+  workspace-level xoxc/xoxd token for an owner + admin (not restricted).
+  Response: `{"ok": false, "error": "team_is_restricted"}`, no other fields.
+  `conversations.info` afterwards: still `is_private: true`.
+- **Not tried yet:** the enterprise-level xoxc token, an xoxp user token, a
+  workspace admin who isn't an org admin, and a plain member.
+- **Reading the error:** on this workspace `team_is_restricted` from a
+  workspace-level token often means the method wants the enterprise-level
+  token. In the 2026-11-03 read sweep, 300+ methods gave `team_is_restricted`
+  on the workspace token and got further (`ok`, or an ordinary argument error)
+  on the enterprise token. That's a guess until the enterprise token is tried.
+
+### Finding a channel's managers and creator
+
+- **`admin.roles.entity.listAssignments`** with `entity_id=<channel>` and
+  `role_id=Rl0A` (the built-in Channel Manager role, not in Slack's public
+  docs) returns the managers in `role_assignments[].users`. `role_id` isn't in
+  the sourced params; this comes from publicize.
+- **`admin.conversations.search`** with `query=<channel id>` finds private
+  channels the admin isn't in, and the result carries `creator_id`. Useful when
+  `conversations.info` can't see the channel. Also from publicize.
+
 ## `conversations.view`
 
 - **Status:** UNDOCUMENTED.

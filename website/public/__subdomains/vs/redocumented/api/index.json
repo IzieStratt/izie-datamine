@@ -1546,7 +1546,7 @@
   {
    "name": "admin.conversations.convertToPublic",
    "status": "documented",
-   "verified": "docs-only",
+   "verified": "docs-only (live-tested 2026-11-22 via IzieStratt/publicize: not_allowed_token_type with a bot xoxb; converted with an org admin user token)",
    "params_known": true,
    "response_known": false,
    "write_shaped": true,
@@ -2749,7 +2749,7 @@
    "params_known": true,
    "response_known": true,
    "write_shaped": false,
-   "purpose": "(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)",
+   "purpose": "Role holders for an entity. With entity_id=<channel> and role_id=Rl0A (the built-in Channel Manager role), returns that channel's managers in role_assignments[].users. role_id is not in the sourced params; it comes from IzieStratt/publicize, see methods/conversations.md.",
    "not_in_client": false,
    "params_observed": false
   },
@@ -10038,11 +10038,11 @@
   {
    "name": "conversations.convertToPublic",
    "status": "undocumented",
-   "verified": "existence-only",
+   "verified": "ambiguous (live 2026-12-13: team_is_restricted with a workspace-level xoxc owner token; enterprise token untried, see methods/conversations.md)",
    "params_known": true,
    "response_known": false,
    "write_shaped": true,
-   "purpose": "(inferred from name only; see methods/datamine-2026-09.md)",
+   "purpose": "The web client's own private-to-public convert (the non-admin.* path). See methods/conversations.md.",
    "not_in_client": false,
    "params_observed": false
   },

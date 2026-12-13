@@ -1453,7 +1453,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `admin.conversations.bulkSetProperties` | documented | docs | 2 required (channel_ids, property) | unknown | docs.slack.dev / slack-ruby/slack-api-ref mirror | Set properties on channels in bulk. |
 | `admin.conversations.convertExternalLimited` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `admin.conversations.convertToPrivate` | documented | docs | 1 required (channel_id); 1 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Convert a public channel to a private channel. |
-| `admin.conversations.convertToPublic` | documented | docs | 1 required (channel_id) | unknown | docs.slack.dev / slack-ruby/slack-api-ref mirror | Convert a private channel to a public channel. |
+| `admin.conversations.convertToPublic` | documented | docs-only (live-tested 2026-11-22) | 1 required (channel_id) | unknown | docs.slack.dev / slack-ruby/slack-api-ref mirror | Convert a private channel to a public channel. Bot xoxb gets `not_allowed_token_type`; works with an org admin's user token from an org-wide install. See methods/conversations.md. |
 | `admin.conversations.create` | documented | docs | 2 required (name, is_private); 3 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Create a public or private channel-based conversation. |
 | `admin.conversations.createForObjects` | documented | docs | 2 required (object_id, salesforce_org_id); 1 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Create a Salesforce channel for the corresponding object provided. |
 | `admin.conversations.delete` | documented | docs | 1 required (channel_id) | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Delete a public or private channel. |
@@ -1561,7 +1561,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `admin.roles.delete` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134380, 2026-10-14) |
 | `admin.roles.edit` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `admin.roles.editUsergroup` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
-| `admin.roles.entity.listAssignments` | undocumented | existence-only | 1 optional | known | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
+| `admin.roles.entity.listAssignments` | undocumented | existence-only | 1 optional | known | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | Role holders for an entity. `role_id=Rl0A` with a channel id gives its channel managers (per IzieStratt/publicize). See methods/conversations.md. _not in current client_ (last seen build 128164, 2026-07-24) |
 | `admin.roles.getMemberAssignments` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134380, 2026-10-14) |
 | `admin.roles.getMembershipInfo` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 134380, 2026-10-14) |
 | `admin.roles.list` | undocumented | existence-only | 2 optional | known | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 134380, 2026-10-14) |
@@ -2064,7 +2064,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `conversations.close` | documented | docs | 1 required (channel) | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Closes a direct message or multi-person direct message. |
 | `conversations.convertExternalLimited` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `conversations.convertToPrivate` | undocumented | existence-only | 3 optional | known | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134791, 2026-10-19) |
-| `conversations.convertToPublic` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134791, 2026-10-19) |
+| `conversations.convertToPublic` | undocumented | ambiguous (live 2026-12-13) | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | The client's own private-to-public convert. A workspace-level xoxc owner token got `team_is_restricted`; enterprise token untried. See methods/conversations.md. _not in current client_ (last seen build 134791, 2026-10-19) |
 | `conversations.coreProdAIPrototype` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134791, 2026-10-19) |
 | `conversations.create` | documented | docs | 1 required (name); 2 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Initiates a public or private channel-based conversation |
 | `conversations.createChild` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134791, 2026-10-19) |
@@ -4206,6 +4206,44 @@ Kicking **yourself** (`channel` + your own `user` id) returns
 around `conversations.leave`, and no admin token was available in this pass
 (`not_an_admin`/`restricted_action` across the board, see
 `methods/admin-write-scope-2026-09.md`). Use self-leave.
+
+## Making a private channel public (tested 2026-11-22 and 2026-12-13)
+
+Worked out while building [IzieStratt/publicize](https://github.com/IzieStratt/publicize),
+a bot that lets channel managers make their own private channel public.
+
+### `admin.conversations.convertToPublic` — documented, live-tested
+
+- **Bot token:** `not_allowed_token_type`. Only a user token works.
+- **User token:** converted the channel when it was an org admin's user token
+  (`admin.conversations:write`) from an org-wide install, in izie's sandbox,
+  2026-11-22. The `admin.*` methods need the org-wide (Enterprise Grid) install.
+
+### `conversations.convertToPublic` — UNDOCUMENTED, ambiguous
+
+The web client's own convert, outside `admin.*`. Mined arg name: `channel`.
+
+- **Live 2026-12-13, Lesbian sandbox:** a fresh private channel, a
+  workspace-level xoxc/xoxd token for an owner + admin (not restricted).
+  Response: `{"ok": false, "error": "team_is_restricted"}`, no other fields.
+  `conversations.info` afterwards: still `is_private: true`.
+- **Not tried yet:** the enterprise-level xoxc token, an xoxp user token, a
+  workspace admin who isn't an org admin, and a plain member.
+- **Reading the error:** on this workspace `team_is_restricted` from a
+  workspace-level token often means the method wants the enterprise-level
+  token. In the 2026-11-03 read sweep, 300+ methods gave `team_is_restricted`
+  on the workspace token and got further (`ok`, or an ordinary argument error)
+  on the enterprise token. That's a guess until the enterprise token is tried.
+
+### Finding a channel's managers and creator
+
+- **`admin.roles.entity.listAssignments`** with `entity_id=<channel>` and
+  `role_id=Rl0A` (the built-in Channel Manager role, not in Slack's public
+  docs) returns the managers in `role_assignments[].users`. `role_id` isn't in
+  the sourced params; this comes from publicize.
+- **`admin.conversations.search`** with `query=<channel id>` finds private
+  channels the admin isn't in, and the result carries `creator_id`. Useful when
+  `conversations.info` can't see the channel. Also from publicize.
 
 ## `conversations.view`
 
