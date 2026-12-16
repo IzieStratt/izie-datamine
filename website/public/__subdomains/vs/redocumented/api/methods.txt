@@ -155,7 +155,7 @@ admin.conversations.kick	undocumented	existence-only	-	observed	-	write	(from in
 admin.conversations.linkObjects	documented	docs-only	params	-	-	-	Link a Salesforce record to a channel
 admin.conversations.listOrgWide	undocumented	existence-only	-	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 admin.conversations.lookup	documented	docs-only	params	-	-	-	Returns channels on the given team using the filters.
-admin.conversations.remove	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+admin.conversations.remove	undocumented	existence-only	-	observed	not-in-client	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 admin.conversations.removeCustomRetention	documented	docs-only	params	-	-	write	This API endpoint can be used by any admin to remove a conversation's retention policy.
 admin.conversations.rename	documented	docs-only	params	-	-	write	Rename a public or private channel.
 admin.conversations.restrictAccess.addGroup	documented	docs-only	params	-	-	write	Add an allowlist of IDP groups for accessing a channel
@@ -304,19 +304,19 @@ admin.usergroups.uploadUsers	undocumented	existence-only	-	-	not-in-client	write
 admin.users.access.pause	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 admin.users.access.resume	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 admin.users.assign	documented	docs-only	params	-	-	write	Add an Enterprise user to a workspace.
-admin.users.conversations.counts	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-admin.users.conversations.search	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+admin.users.conversations.counts	undocumented	existence-only	-	observed	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+admin.users.conversations.search	undocumented	existence-only	-	observed	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 admin.users.deactivate	documented	docs-only	params	-	-	-	
-admin.users.externalUsers.disconnect	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-admin.users.externalUsers.removeFromAllConversations	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+admin.users.externalUsers.disconnect	undocumented	existence-only	-	observed	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+admin.users.externalUsers.removeFromAllConversations	undocumented	existence-only	-	observed	not-in-client	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 admin.users.getExpiration	documented	docs-only	params	-	-	-	Fetches the expiration timestamp for a guest
 admin.users.invite	documented	docs-only	params	-	-	write	Invite a user to a workspace.
 admin.users.list	documented	docs-only	params	-	-	-	List users on a workspace
 admin.users.passkeys.removeAll	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 admin.users.remove	documented	docs-only	params	-	-	write	Remove a user from a workspace.
-admin.users.removeFromAllExternalLimitedConversations	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+admin.users.removeFromAllExternalLimitedConversations	undocumented	existence-only	-	observed	not-in-client	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 admin.users.resetPassword	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
-admin.users.search	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+admin.users.search	undocumented	existence-only	-	observed	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 admin.users.sendEmailToPending	undocumented	existence-only	params	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 admin.users.session.clearSettings	documented	docs-only	params	-	-	write	Clear user-specific session settings—the session duration and what happens when the client closes—for a list of users.
 admin.users.session.getSettings	documented	docs-only	params	-	-	-	Get user-specific session settings—the session duration and what happens when the client closes—given a list of users.
@@ -470,6 +470,7 @@ ai.alpha.slackbot.skills.browse	undocumented	datamine-only (not oracle-tested)	-
 ai.alpha.slackbot.skills.canGrantAdminEditAccess	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.slackbot.skills.createShareLink	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.slackbot.skills.deactivate	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
+ai.alpha.slackbot.skills.files.list	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.slackbot.skills.files.update	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.slackbot.skills.getAggregateMetrics	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.slackbot.skills.getBuiltinInfo	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -514,6 +515,7 @@ ai.alpha.summarize.thread	undocumented	existence-only	-	observed	-	-	(from inter
 ai.alpha.summarize.unreadsSnapshot	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.surfaces.addCommentPin	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.surfaces.deleteVersion	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
+ai.alpha.surfaces.editText	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.surfaces.generateActionDraft	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.surfaces.getContent	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.surfaces.getData	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -539,6 +541,8 @@ ai.channelKnowledge.disable	undocumented	existence-only (sample-checked)	-	-	-	w
 ai.channelKnowledge.refresh	undocumented	existence-only	params	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.composer.invoke	undocumented	existence-only	-	-	not-in-client	-	(inferred from name only; see methods/datamine-2026-09.md)
 ai.crm.draftEmail	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+ai.crm.drafts.get	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
+ai.crm.drafts.save	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.crm.records.create	undocumented	existence-only	-	observed	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 ai.crmPulse.feed.info	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.crmPulse.feed.markDone	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
@@ -563,7 +567,7 @@ aiApps.history	undocumented	existence-only	-	observed	-	-	(from internal-canvas 
 aiApps.list	undocumented	live-verified	params	-	-	-	List AI apps/agents in workspace
 aiApps.setPhoto	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 analytics.clogData	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-api.benchmark	undocumented	datamine-only (not oracle-tested)	params	-	-	-	(inferred from name only; webpack string, not oracle-tested)
+api.benchmark	undocumented	datamine-only (not oracle-tested)	params	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
 api.call	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 api.callExpedited	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 api.features	undocumented	live-verified	params	-	-	-	Feature-gate flags for calling client
@@ -849,6 +853,7 @@ client.codeChannels.getView	undocumented	datamine-only (not oracle-tested)	-	-	-
 client.codeChannels.getViewedFiles	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 client.codeChannels.join	undocumented	existence-only	params	-	-	write	Code channels: join a code channel from an origin the user can see (matches a client string); see methods/code-channels.md.
 client.codeChannels.listPullRequestComments	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
+client.codeChannels.listPullRequestEvents	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 client.codeChannels.listPullRequests	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 client.codeChannels.listSupportedApps	undocumented	live-verified	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 client.codeChannels.mergePullRequest	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
@@ -907,6 +912,7 @@ conversations.bulkJoin	undocumented	existence-only	-	observed	-	-	(inferred from
 conversations.bulkLeave	undocumented	live-verified	params	-	-	-	Leaves the calling account from the conversation(s) named in `channels` (the client's bulk 'leave channels' flow). Live 2026-09-28: a plain channel id in `channels` really leaves; a JSON-array value returns ok:true and silently does nothing; on this workspace's #general it returns ok:true and silently does NOT leave. Do not trust its ok as proof of a leave.
 conversations.bulkReacjiTriggers	undocumented	not-live-tested	params	-	-	-	Bulk reacji trigger config
 conversations.bulkRejoin	undocumented	existence-only	-	observed	-	-	(inferred from name only; see methods/datamine-2026-09.md)
+conversations.canCreateFromMessage	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 conversations.canCreateSharedInvite	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 conversations.canSetProperties	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 conversations.canvases.create	documented	live-verified	params	-	-	write	Create a channel canvas for a channel
@@ -1239,7 +1245,7 @@ enterprise.usergroups.teams.setProvisioning	undocumented	existence-only	params	-
 enterprise.users.admin.addUser	undocumented	existence-only	params	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterprise.users.admin.bulkInviteOwners	undocumented	existence-only	-	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterprise.users.admin.fetchPendingInvites	undocumented	existence-only	-	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-enterprise.users.admin.reactivateUsers	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+enterprise.users.admin.reactivateUsers	undocumented	existence-only	params	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterprise.users.admin.removeUser	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterprise.users.admin.setAdmin	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterprise.users.admin.setOwner	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -1259,7 +1265,7 @@ entities.refs.add	undocumented	existence-only	-	observed	-	write	(inferred from 
 entities.refs.list	undocumented	existence-only	-	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 entities.refs.remove	undocumented	existence-only	-	observed	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 entity.acknowledgeCommentAction	documented	docs-only	params	-	-	-	Acknowledge a comment mutation (edit, delete, or post) on a work object entity. Apps call this endpoint to confirm they have processed a comment action, and the backend emits a dedicated RTM event to the user.
-entity.id	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
+entity.id	undocumented	datamine-only (not oracle-tested)	-	-	not-in-client	-	(inferred from name only; webpack string, not oracle-tested)
 entity.presentComments	documented	docs-only	params	-	-	-	Provide comments for work objects. Apps call this endpoint to send per-user flexpane comment data to the client.
 entity.presentDetails	documented	docs-only	params	-	-	-	Provide custom flexpane behavior for Work Objects. Apps call this endpoint to send per-user flexpane metadata to the client.
 entity.runPendingUpdates	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
@@ -1484,7 +1490,7 @@ inprodsurveys.get	undocumented	existence-only	params	-	-	-	(from internal-canvas
 insights.messageStats	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 insights.messageStats.export	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 instantSlack.moveSession	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-lab.features	undocumented	existence-only	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
+lab.features	undocumented	existence-only	params	-	not-in-client	-	(inferred from name only; see methods/datamine-2026-09.md)
 links.disconnectApps	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 links.getDomains	undocumented	live-verified	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 links.getInterstitialFields	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -2037,8 +2043,9 @@ slackbot.mcp.updateModelContext	undocumented	datamine-only (not oracle-tested)	p
 slackbot.memories.create	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 slackbot.memories.delete	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 slackbot.memories.import	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-slackbot.memories.list	undocumented	existence-only (sample-checked)	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+slackbot.memories.list	undocumented	existence-only (sample-checked)	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 slackbot.memories.update	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
+slackbot.memories.updateProfileSection	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 slackbot.memories.updateSettings	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 slackbot.precache	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 slackbot.projects.canvases.add	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)

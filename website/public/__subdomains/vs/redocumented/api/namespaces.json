@@ -782,6 +782,7 @@
   "ai.alpha.slackbot.skills.updateMetadata"
  ],
  "ai.alpha.slackbot.skills.files": [
+  "ai.alpha.slackbot.skills.files.list",
   "ai.alpha.slackbot.skills.files.update"
  ],
  "ai.alpha.slackbot.tasks": [
@@ -818,6 +819,7 @@
  "ai.alpha.surfaces": [
   "ai.alpha.surfaces.addCommentPin",
   "ai.alpha.surfaces.deleteVersion",
+  "ai.alpha.surfaces.editText",
   "ai.alpha.surfaces.generateActionDraft",
   "ai.alpha.surfaces.getContent",
   "ai.alpha.surfaces.getData",
@@ -853,6 +855,10 @@
  ],
  "ai.crm": [
   "ai.crm.draftEmail"
+ ],
+ "ai.crm.drafts": [
+  "ai.crm.drafts.get",
+  "ai.crm.drafts.save"
  ],
  "ai.crm.records": [
   "ai.crm.records.create"
@@ -1355,6 +1361,7 @@
   "client.codeChannels.getViewedFiles",
   "client.codeChannels.join",
   "client.codeChannels.listPullRequestComments",
+  "client.codeChannels.listPullRequestEvents",
   "client.codeChannels.listPullRequests",
   "client.codeChannels.listSupportedApps",
   "client.codeChannels.mergePullRequest",
@@ -1424,6 +1431,7 @@
   "conversations.bulkLeave",
   "conversations.bulkReacjiTriggers",
   "conversations.bulkRejoin",
+  "conversations.canCreateFromMessage",
   "conversations.canCreateSharedInvite",
   "conversations.canSetProperties",
   "conversations.close",
@@ -3183,6 +3191,7 @@
   "slackbot.memories.import",
   "slackbot.memories.list",
   "slackbot.memories.update",
+  "slackbot.memories.updateProfileSection",
   "slackbot.memories.updateSettings"
  ],
  "slackbot.projects": [
