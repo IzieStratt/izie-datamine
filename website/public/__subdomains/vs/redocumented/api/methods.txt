@@ -430,6 +430,7 @@ ai.alpha.singer.browsers.viewer	undocumented	datamine-only (not oracle-tested)	-
 ai.alpha.singer.device	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.singer.prepareVoiceCall	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.singer.remoteResponse	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
+ai.alpha.singer.speakMessage	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.singer.voiceWindow	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.singer.window	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.singer.windowConversation	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
@@ -456,8 +457,11 @@ ai.alpha.slackbot.skillCategories.list	undocumented	datamine-only (not oracle-te
 ai.alpha.slackbot.skillCategories.setBuiltinActive	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.slackbot.skillCategories.update	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.slackbot.skillSets.addToLibrary	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+ai.alpha.slackbot.skillSets.infoForAdmin	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.slackbot.skillSets.listEnabled	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.slackbot.skillSets.removeFromLibrary	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+ai.alpha.slackbot.skillSets.unverify	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
+ai.alpha.slackbot.skillSets.verify	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.slackbot.skills.activate	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.slackbot.skills.addToLibrary	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.slackbot.skills.adminDeactivate	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
@@ -466,6 +470,7 @@ ai.alpha.slackbot.skills.browse	undocumented	datamine-only (not oracle-tested)	-
 ai.alpha.slackbot.skills.canGrantAdminEditAccess	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.slackbot.skills.createShareLink	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.slackbot.skills.deactivate	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
+ai.alpha.slackbot.skills.files.update	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.slackbot.skills.getAggregateMetrics	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.slackbot.skills.getBuiltinInfo	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.slackbot.skills.getBuiltinUsageCounts	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
@@ -1236,9 +1241,9 @@ enterprise.users.admin.bulkInviteOwners	undocumented	existence-only	-	-	not-in-c
 enterprise.users.admin.fetchPendingInvites	undocumented	existence-only	-	-	not-in-client	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterprise.users.admin.reactivateUsers	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterprise.users.admin.removeUser	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-enterprise.users.admin.setAdmin	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-enterprise.users.admin.setOwner	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-enterprise.users.admin.setRegular	undocumented	existence-only	-	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+enterprise.users.admin.setAdmin	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+enterprise.users.admin.setOwner	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+enterprise.users.admin.setRegular	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterprise.users.admin.setRestricted	undocumented	existence-only	params	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterprise.users.admin.setStatus	undocumented	existence-only (sample-checked)	params	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 enterprise.users.admin.setUltraRestricted	undocumented	existence-only	params	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -1605,6 +1610,7 @@ oauth.v2.completeShortTokenRotation	documented	docs-only	params	-	-	-	Call this 
 oauth.v2.exchange	documented	docs-only	params	-	-	-	Exchanges a legacy access token for a new expiring access token and refresh token
 oauth.v2.user.access	documented	docs-only	params	-	-	-	Exchanges a temporary OAuth verifier code for a user access token.
 onboarding.fetch	undocumented	live-verified	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
+onboarding.studentStarterChannels.apply	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 onboarding.updateTeam	undocumented	existence-only	params	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 onboarding.updateUser	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 openid.connect.token	documented	docs-only	params	-	-	-	Exchanges a temporary OAuth verifier code for an access token for Sign in with Slack.
@@ -2056,6 +2062,7 @@ slackbot.projects.threads.list	undocumented	datamine-only (not oracle-tested)	-	
 slackbot.projects.threads.remove	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 slackbot.projects.threads.update	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 slackbot.projects.update	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
+slackbot.prompt	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 slackbot.responses.add	undocumented	not-live-tested (source-only, typed but unverified)	params	-	-	write	params per slack-undoc-client generated types: triggers?: string; responses?: string;
 slackbot.responses.delete	undocumented	not-live-tested (source-only, typed but unverified)	params	-	-	write	params per slack-undoc-client generated types: response?: string;
 slackbot.responses.edit	undocumented	not-live-tested (source-only, typed but unverified)	params	-	-	write	params per slack-undoc-client generated types: response?: string; triggers?: string; responses?: string;

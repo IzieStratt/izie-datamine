@@ -688,6 +688,7 @@
   "ai.alpha.singer.device",
   "ai.alpha.singer.prepareVoiceCall",
   "ai.alpha.singer.remoteResponse",
+  "ai.alpha.singer.speakMessage",
   "ai.alpha.singer.voiceWindow",
   "ai.alpha.singer.window",
   "ai.alpha.singer.windowConversation",
@@ -740,8 +741,11 @@
  ],
  "ai.alpha.slackbot.skillSets": [
   "ai.alpha.slackbot.skillSets.addToLibrary",
+  "ai.alpha.slackbot.skillSets.infoForAdmin",
   "ai.alpha.slackbot.skillSets.listEnabled",
-  "ai.alpha.slackbot.skillSets.removeFromLibrary"
+  "ai.alpha.slackbot.skillSets.removeFromLibrary",
+  "ai.alpha.slackbot.skillSets.unverify",
+  "ai.alpha.slackbot.skillSets.verify"
  ],
  "ai.alpha.slackbot.skills": [
   "ai.alpha.slackbot.skills.activate",
@@ -776,6 +780,9 @@
   "ai.alpha.slackbot.skills.unpublishFromCatalog",
   "ai.alpha.slackbot.skills.unsetCanvasAsSkill",
   "ai.alpha.slackbot.skills.updateMetadata"
+ ],
+ "ai.alpha.slackbot.skills.files": [
+  "ai.alpha.slackbot.skills.files.update"
  ],
  "ai.alpha.slackbot.tasks": [
   "ai.alpha.slackbot.tasks.getColleagueAdoption"
@@ -2528,6 +2535,9 @@
   "onboarding.updateTeam",
   "onboarding.updateUser"
  ],
+ "onboarding.studentStarterChannels": [
+  "onboarding.studentStarterChannels.apply"
+ ],
  "openid.connect": [
   "openid.connect.token",
   "openid.connect.userInfo"
@@ -3143,7 +3153,8 @@
  ],
  "slackbot": [
   "slackbot.focus",
-  "slackbot.precache"
+  "slackbot.precache",
+  "slackbot.prompt"
  ],
  "slackbot.artifacts": [
   "slackbot.artifacts.list"
