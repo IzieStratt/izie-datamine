@@ -109,6 +109,9 @@ CLAIMS = [
     # entry pages
     _claim('index.html', r'~(?P<n>[\d,]+) documented methods plus [\d,]+\+ undocumented', 'documented'),
     _claim('index.html', r'documented methods plus (?P<n>[\d,]+\+) undocumented', 'undocumented', 'floor100plus'),
+    _claim('index.html', r'covering documented and (?P<n>[\d,]+\+) undocumented methods', 'undocumented', 'floor100plus'),
+    _claim('index.html', r'the ~(?P<n>[\d,]+) methods in Slack\'s official docs', 'documented'),
+    _claim('index.html', r'official docs and (?P<n>[\d,]+\+) more that', 'undocumented', 'floor100plus'),
     _claim('llms.txt', r'covering ~(?P<n>[\d,]+) documented methods and', 'documented', root='vs'),
     _claim('llms.txt', r'documented methods and ~(?P<n>[\d,]+) undocumented', 'undocumented', root='vs'),
     _claim('index.html', r'documented \+ (?P<n>[\d,]+\+) undocumented methods\)', 'undocumented', 'floor100plus', root='vs'),

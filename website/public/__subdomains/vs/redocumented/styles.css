@@ -1,42 +1,53 @@
+/* the same paper colours and handwriting font as izie.top and the blog; code stays monospace */
+@font-face {
+  font-family: "xkcd Script";
+  src: url("/cdn/fonts/xkcd-script-latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --bg: #fdfcfa;
-  --bg-alt: #f4f1ea;
-  --fg: #201d17;
-  --fg-dim: #66604f;
-  --accent: #a6532b;
-  --accent-soft: #f0e2d4;
-  --border: #e4ddcd;
-  --code-bg: #f4f1ea;
-  --link: #8a4423;
+  color-scheme: light;
+  --bg: #fffdf7;
+  --bg-alt: #ede6d6;
+  --fg: #222;
+  --fg-dim: #5c5346;
+  --accent: #a8442a;
+  --accent-soft: #f2e1d6;
+  --border: #e4dccb;
+  --code-bg: #eee9dc;
+  --link: #a8442a;
   --shadow: 0 1px 2px rgba(30, 22, 10, 0.06);
   --mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --sans: "xkcd Script", "Comic Neue", cursive;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #16140f;
-    --bg-alt: #1e1b14;
-    --fg: #ece7da;
-    --fg-dim: #a79d85;
-    --accent: #e0975a;
-    --accent-soft: #35291b;
-    --border: #332c1f;
-    --code-bg: #1e1b14;
-    --link: #f0a869;
+    color-scheme: dark;
+    --bg: #1b1a17;
+    --bg-alt: #2a2722;
+    --fg: #ece6d8;
+    --fg-dim: #b5ab99;
+    --accent: #f0a083;
+    --accent-soft: #3a2a22;
+    --border: #3b372f;
+    --code-bg: #2e2b25;
+    --link: #f0a083;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #16140f;
-  --bg-alt: #1e1b14;
-  --fg: #ece7da;
-  --fg-dim: #a79d85;
-  --accent: #e0975a;
-  --accent-soft: #35291b;
-  --border: #332c1f;
-  --code-bg: #1e1b14;
-  --link: #f0a869;
+  color-scheme: dark;
+  --bg: #1b1a17;
+  --bg-alt: #2a2722;
+  --fg: #ece6d8;
+  --fg-dim: #b5ab99;
+  --accent: #f0a083;
+  --accent-soft: #3a2a22;
+  --border: #3b372f;
+  --code-bg: #2e2b25;
+  --link: #f0a083;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
@@ -47,7 +58,7 @@ html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
 body {
   background: var(--bg);
   color: var(--fg);
-  font: 16px/1.6 var(--sans);
+  font: 18px/1.5 var(--sans);
   overflow-wrap: anywhere;
 }
 
@@ -540,3 +551,7 @@ input:focus-visible {
 .doc .table-scroll { overflow-x: auto; margin: 0 0 1.5rem; border: 1px solid var(--border); border-radius: 0.5rem; }
 .doc .table-scroll table { margin: 0; }
 .doc .table-scroll th, .doc .table-scroll td { border-top: none; }
+
+/* front page */
+.doc .lede { font-size: 1.25rem; }
+.doc .agent-note { margin-top: 2rem; font-size: 0.9rem; color: var(--fg-dim); }
