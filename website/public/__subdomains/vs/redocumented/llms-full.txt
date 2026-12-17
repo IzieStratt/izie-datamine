@@ -3,7 +3,7 @@
 > Personal reference cataloging Slack's official Web API (~345 methods) plus
 > internal/undocumented methods discovered by source-mining (~2,096 more; 462 of them flagged `not_in_client: true`,
 > meaning Slack's current web client no longer references them, not that they are gone), for the Hack Club Slack workspace (Enterprise Grid).
-> Kept current by the open-source miner https://github.com/IzieStratt/sdmp. 759 methods carry `params_observed` (real argument names seen
+> Kept current by the open-source miner https://github.com/IzieStratt/sdmp. 776 methods carry `params_observed` (real argument names seen
 > in Slack's client code; partial, NOT a schema).
 
 ## Quick start for agents (pick the smallest thing that answers your question)
@@ -250,6 +250,9 @@ field or the published `llms.txt` for the same note in agent-facing form.
   slack-datamine-plus: canvas endpoints and handler ids with their request
   fields, `quip.*` methods, outgoing socket frames, socket URL params, and the
   Agents Tasks tab's methods, errors and experiments.
+- `methods/local-client-static-2026-12.md` — static pass over the locally
+  installed Slack 4.53.304 (asar shell + Service Worker-cached gantry chunks):
+  no new method names, 64 new observed param names on 27 methods.
 
 ## Methodology
 
@@ -614,6 +617,18 @@ Cross-checked against [`jollyroger182/slack.ts`](https://github.com/jollyroger18
   block-type list in [`block-kit.md`](block-kit.md).
 - **Events.** Six events it types that the web client doesn't handle are appended to
   [`methods/gateway-events-2026-10.md`](methods/gateway-events-2026-10.md).
+
+## Local-client static pass (2026-12-15)
+
+Static analysis of the locally installed Slack 4.53.304 (see
+[`methods/local-client-static-2026-12.md`](methods/local-client-static-2026-12.md)):
+the `app.asar` shell contains no Web API methods, and the Service Worker-cached
+gantry-v2 chunks contain no method names missing from this catalog. Every
+fetcher-defined method was already known, and a naive dotted-string sweep's
+172 new candidates were all design tokens, codec/DRM strings and syntax scopes.
+The yield was param names: module-resolved call-site tracing added 64 new
+`params_observed` keys across 27 methods (17 recorded for the first time),
+merged into `data/methods.json`. No live calls were made.
 
 
 ==============================================================================
@@ -1332,7 +1347,7 @@ def delete_draft(draft_id):
 
 # Master method index (alphabetical)
 
-345 documented methods + 2,096 undocumented methods = 2,441 total. 462 are not found in Slack's current web client (hidden by default in the explorer, see `datamine-2026-10.md`) and 759 undocumented methods have observed, partial parameter names (see the same page). **916/2,441 (37.5%) have real, sourced, structured params** (not guessed) -- 712/2,441 (29.2%) also have a known response shape/example. Every row's params/response status is explicit (`known` vs `unknown`) so an agent can check before calling rather than assume. Full structured data (JSON Schema-ish param/response field maps) is in `../data/methods.json` -- this table is the human-scannable summary of the same data.
+345 documented methods + 2,096 undocumented methods = 2,441 total. 462 are not found in Slack's current web client (hidden by default in the explorer, see `datamine-2026-10.md`) and 776 undocumented methods have observed, partial parameter names (see the same page). **916/2,441 (37.5%) have real, sourced, structured params** (not guessed) -- 712/2,441 (29.2%) also have a known response shape/example. Every row's params/response status is explicit (`known` vs `unknown`) so an agent can check before calling rather than assume. Full structured data (JSON Schema-ish param/response field maps) is in `../data/methods.json` -- this table is the human-scannable summary of the same data.
 
 **Where the structured params/responses come from:** official methods -- `slack-ruby/slack-api-ref`, a mirror of `docs.slack.dev`'s own args (330 methods). Undocumented methods -- `ImShyMike/slack-undoc-client`'s generated TypeScript types, generated from real observed API responses per that repo's own README (468 methods, cross-referenced, not independently re-verified by us). A handful of first-pass methods have hand-written params from this project's own live testing. **Everything else (1,197 methods, mostly from the webpack-mining and internal-Canvas passes) has no known params or response shape anywhere in this project -- marked `unknown`, never guessed.**
 
@@ -1525,10 +1540,10 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `admin.emoji.list` | documented | docs | 2 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | List emoji for an Enterprise organization. |
 | `admin.emoji.remove` | documented | docs | 1 required (name) | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Remove an emoji across an Enterprise organization |
 | `admin.emoji.rename` | documented | docs | 2 required (name, new_name) | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Rename an emoji. |
-| `admin.enterpriseSearch.connectors.deleteConfig` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
+| `admin.enterpriseSearch.connectors.deleteConfig` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `admin.enterpriseSearch.connectors.email.setRenderDomains` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `admin.enterpriseSearch.connectors.list` | undocumented | existence-only (sample-checked) | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
-| `admin.enterpriseSearch.connectors.setConfig` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
+| `admin.enterpriseSearch.connectors.setConfig` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `admin.enterpriseSearch.connectors.setEnabled` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `admin.enterpriseSearch.searchApps.list` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `admin.enterpriseSearch.searchApps.setEnabled` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
@@ -1740,14 +1755,14 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `ai.alpha.slackbot.skills.listSkillEnablementDetails` | undocumented | existence-only (sample-checked) | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `ai.alpha.slackbot.skills.previewShareLink` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `ai.alpha.slackbot.skills.publishToCatalog` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
-| `ai.alpha.slackbot.skills.recordView` | undocumented | datamine-only (not oracle-tested) | unknown | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
+| `ai.alpha.slackbot.skills.recordView` | undocumented | datamine-only (not oracle-tested) | observed (partial) | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
 | `ai.alpha.slackbot.skills.redeemShareLink` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `ai.alpha.slackbot.skills.removeFromLibrary` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `ai.alpha.slackbot.skills.resolveBuiltinReferences` | undocumented | datamine-only (not oracle-tested) | unknown | unknown | 3kh0/slack-datamine, build history through 134791 (all committed builds) | (inferred from name only; webpack string, not oracle-tested) _not in current client_ (last seen build 133442, 2026-10-02) |
 | `ai.alpha.slackbot.skills.revokeShareLinks` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `ai.alpha.slackbot.skills.search` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `ai.alpha.slackbot.skills.setAutoEnabled` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
-| `ai.alpha.slackbot.skills.setCanvasAsSkill` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
+| `ai.alpha.slackbot.skills.setCanvasAsSkill` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `ai.alpha.slackbot.skills.setDisabled` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `ai.alpha.slackbot.skills.unpublishFromCatalog` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `ai.alpha.slackbot.skills.unsetCanvasAsSkill` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
@@ -1800,7 +1815,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `api.getFlannelHttpUrl` | undocumented | existence-only | 1 optional | known | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 133442, 2026-10-02) |
 | `api.test` | documented | docs | 1 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Checks API calling code. |
 | `app.uninstallTasks.list` | undocumented | not-live-tested (source-only, typed but unverified) | none | known | ImShyMike/slack-undoc-client (generated types); see methods/slack-undoc-client-2026.md | params per slack-undoc-client generated types: (void / no params) |
-| `apps.about.info` | undocumented | datamine-only (not oracle-tested) | unknown | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
+| `apps.about.info` | undocumented | datamine-only (not oracle-tested) | observed (partial) | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
 | `apps.actions.listForResource` | undocumented | existence-only | 2 optional | known | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134791, 2026-10-19) |
 | `apps.actions.run` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134791, 2026-10-19) |
 | `apps.actions.v2.execute` | undocumented | existence-only | 5 optional | known | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
@@ -1811,7 +1826,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `apps.auth.external.delete` | documented | docs | 3 optional | unknown | docs.slack.dev / slack-ruby/slack-api-ref mirror | Delete external auth tokens only on the Slack side |
 | `apps.auth.external.get` | documented | docs | 1 required (external_token_id); 1 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Get the access token for the provided token ID |
 | `apps.auth.external.getFunctionAuth` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134380, 2026-10-14) |
-| `apps.auth.external.list` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
+| `apps.auth.external.list` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `apps.auth.external.start` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `apps.auth.external.userAuths.get` | undocumented | existence-only | none | known | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `apps.certified.install` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134380, 2026-10-14) |
@@ -1819,13 +1834,13 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `apps.connections.open` | documented | docs | none | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive events and interactive payloads over. |
 | `apps.context.changed` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134791, 2026-10-19) |
 | `apps.datasources.external.add` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
-| `apps.datasources.external.delete` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
+| `apps.datasources.external.delete` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `apps.datasources.external.fieldreferences.list` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `apps.datasources.external.info` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `apps.datasources.external.list` | undocumented | existence-only (sample-checked) | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `apps.datasources.external.schema.info` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `apps.datasources.external.schema.objects.list` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
-| `apps.datasources.external.schema.resync` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
+| `apps.datasources.external.schema.resync` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `apps.datasources.external.update` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `apps.datastore.bulkDelete` | documented | docs | 2 required (datastore, ids); 1 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Delete items from a datastore in bulk |
 | `apps.datastore.bulkGet` | documented | docs | 2 required (datastore, ids); 1 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Get items from a datastore in bulk |
@@ -2029,7 +2044,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `client.codeChannels.getDiff` | undocumented | datamine-only (not oracle-tested) | unknown | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
 | `client.codeChannels.getMergeStatus` | undocumented | datamine-only (not oracle-tested) | unknown | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
 | `client.codeChannels.getPrWorkObject` | undocumented | datamine-only (not oracle-tested) | observed (partial) | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
-| `client.codeChannels.getPullRequestConnection` | undocumented | datamine-only (not oracle-tested) | unknown | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
+| `client.codeChannels.getPullRequestConnection` | undocumented | datamine-only (not oracle-tested) | observed (partial) | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
 | `client.codeChannels.getSummary` | undocumented | datamine-only (not oracle-tested) | unknown | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
 | `client.codeChannels.join` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | Code channels: join a code channel from an origin the user can see (matches a client string); see methods/code-channels.md. |
 | `client.codeChannels.listSupportedApps` | undocumented | datamine-only (not oracle-tested) | observed (partial) | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
@@ -2272,7 +2287,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `email.domains.updateExternalAccess` | undocumented | existence-only (sample-checked) | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `email.domains.verify` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `email.threads.share` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 133442, 2026-10-02) |
-| `emailConnectorSelfServe.disable` | undocumented | datamine-only (not oracle-tested) | unknown | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
+| `emailConnectorSelfServe.disable` | undocumented | datamine-only (not oracle-tested) | observed (partial) | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
 | `emailConnectorSelfServe.disconnect` | undocumented | datamine-only (not oracle-tested) | observed (partial) | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
 | `emailConnectorSelfServe.emails.list` | undocumented | datamine-only (not oracle-tested) | observed (partial) | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
 | `emailConnectorSelfServe.enable` | undocumented | datamine-only (not oracle-tested) | observed (partial) | unknown | sdmp (own miner), first seen in client build 54e9692853f0 | (inferred from name only; webpack string, not oracle-tested) |
@@ -2520,7 +2535,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `files.upload` | documented | docs | 8 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Uploads or creates a file. |
 | `files.uploadExternal` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134791, 2026-10-19) |
 | `folders.create` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
-| `folders.items.add` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
+| `folders.items.add` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `folders.items.remove` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `folders.items.reorder` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `folders.update` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
@@ -2672,7 +2687,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `meetings.resolve` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `meetings.sharedContent.list` | undocumented | datamine-only (not oracle-tested) | unknown | unknown | 3kh0/slack-datamine, build history through 134791 (all committed builds) | (inferred from name only; webpack string, not oracle-tested) _not in current client_ (last seen build 133442, 2026-10-02) |
 | `meetings.transcribeChunk` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
-| `meetings.update` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
+| `meetings.update` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `meetings.usersetdata` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `megaphone.executeEvent` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `megaphone.notifications.list` | undocumented | partial | 3 optional | known | first pass -- see methods/*.md and undocumented/INDEX.md for per-method citation | "What's new" announcement notifications _not in current client_ (last seen build 133442, 2026-10-02) |
@@ -2833,7 +2848,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `salesHome.admin.addMembers` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `salesHome.admin.addOrg` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `salesHome.admin.addValidatedMembers` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
-| `salesHome.admin.disconnectOrg` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
+| `salesHome.admin.disconnectOrg` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `salesHome.admin.exportMembers` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `salesHome.admin.getAccessInfo` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `salesHome.admin.getConfig` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
@@ -2859,8 +2874,8 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `salesHome.salesforceOrgs.getAdminConfig` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 133442, 2026-10-02) |
 | `salesHome.salesforceOrgs.setDefault` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 133442, 2026-10-02) |
 | `salesHome.workflows.get` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
-| `salesHome.workflows.list` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
-| `salesHome.workflows.update` | undocumented | existence-only (sample-checked) | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
+| `salesHome.workflows.list` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
+| `salesHome.workflows.update` | undocumented | existence-only (sample-checked) | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `saved.add` | undocumented | existence-only | 4 optional | known | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134791, 2026-10-19) |
 | `saved.bulkDelete` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `saved.bulkUpdate` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134380, 2026-10-14) |
@@ -3233,7 +3248,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `unread.collapse` | undocumented | existence-only (sample-checked) | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `unread.expand` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
 | `unread.markRead` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 133569, 2026-10-04) |
-| `userAlerts.ack` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
+| `userAlerts.ack` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `usergroups.create` | documented | docs | 1 required (name); 7 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Create a User Group. |
 | `usergroups.disable` | documented | docs | 1 required (usergroup); 2 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Disable an existing User Group. |
 | `usergroups.enable` | documented | docs | 1 required (usergroup); 2 optional | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Enable a User Group. |
@@ -3445,7 +3460,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `workflows.templates.listForUser` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134791, 2026-10-19) |
 | `workflows.templates.localize` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `workflows.templates.setStatus` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) _not in current client_ (last seen build 128164, 2026-07-24) |
-| `workflows.templates.update` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
+| `workflows.templates.update` | undocumented | existence-only | observed (partial) | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `workflows.templates.validate` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `workflows.triggers.auth.external.list` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `workflows.triggers.create` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) + IzieStratt/sdmp (own miner) | (inferred from name only; see methods/datamine-2026-09.md) |
@@ -4810,7 +4825,7 @@ The old field names `removed` / `removed_note` no longer exist.
 
 Slack's client declares its API calls as "fetchers", for example `(0,S.r)("slackbotProjectsCreateFetcher","slackbot.projects.create")`, and passes the arguments where the fetcher is called. The miner collects those argument names per method.
 
-- **759** undocumented methods now have `params_observed` (name, a type hint if the value is a literal, and how many call sites pass it). Example: `client.codeChannels.mergePullRequest` -> `channelId`, `headSha`, `prUrl`, `reason`.
+- **776** undocumented methods now have `params_observed` (name, a type hint if the value is a literal, and how many call sites pass it). Example: `client.codeChannels.mergePullRequest` -> `channelId`, `headSha`, `prUrl`, `reason`.
 - It is **not a schema**: it is stored separately and `params_known` stays `false`. The names are real (taken from Slack's own code) but the set is partial (spread arguments and values built elsewhere are invisible), nothing says which are required, types are mostly unknown, and camelCase names in the client may be snake_case on the wire. The explorer shows these as "observed (N)".
 - Methods the client calls through another mechanism, or from a chunk where the fetcher is imported under a different name, have none yet.
 
@@ -11364,6 +11379,150 @@ and `undocumented/INDEX.md` for the summary counts.
 
 
 ==============================================================================
+# FILE: https://vs.izie.top/redocumented/docs/methods/local-client-static-2026-12.md
+==============================================================================
+
+# Locally installed Slack, statically analysed (2026-12-15)
+
+A static-only pass over this Mac's installed Slack (`/Applications/Slack.app`,
+version 4.53.304). No live calls, no existence oracle, no credentials touched.
+Goal: fill gaps in `../data/methods.json` -- chiefly `params_observed` -- and
+check for method names the remote miners (`sdmp`, `3kh0/slack-datamine`) have
+not catalogued.
+
+## What was analysed
+
+- **`app.asar` extracted** (927 files): Electron shell only -- `dist/*.bundle.js`
+  preload/main-process code, locales, fonts, sounds. It contains no Web API
+  method strings at all, as expected: the desktop shell loads the web client
+  remotely and this archive is just the native/Electron wrapper.
+- **Service Worker `CacheStorage`**
+  (`~/Library/Application Support/Slack/Service Worker/CacheStorage`): 2,522
+  cache records. Each record stores the request URL followed by the response
+  body in plain text, so the bodies carve out directly: 1,644 unique `.js`
+  chunk URLs, all on `a.slack-edge.com` (bv1 / gantry-v2 rspack chunks,
+  ~52 MB carved). This is the web client exactly as this logged-in client has
+  loaded it -- including gantry-v2 chunks (Quip/Canvas, slackbot, generated
+  API types) that the public chunk miners may not reach.
+- **Native executable** (`Contents/MacOS/Slack`) through
+  `kuna strings` with a method-name filter: no method-shaped strings (the
+  executable is a launcher; the shell logic is the JS above). `kuna` cannot
+  parse `app.asar` or bare JS files ("Unknown file magic"); wrapping JS in a
+  minimal ELF for `kuna strings` works but buys nothing here, so the mining
+  below is direct chunk parsing. `kuna` was useful as a quick negative check
+  on the native binary, not as the main tool.
+
+## How the params were mined
+
+The same fetcher mechanism `sdmp` uses (see `datamine-2026-10.md`): a shared
+helper registers fetchers as `("usergroupsCreateFetcher","usergroups.create")`,
+the fetcher is exported from its module under a minified property name, and
+other modules import that module and call the property with an object literal,
+e.g. `(0,E.Qz)({reason:"folder_detail_add_file",folderId:e,fileIds:[i]})`.
+
+Attribution has to be module-resolved: export property names (`Qz`, `NM`,
+`p6`, ...) are minified per module and collide freely across modules, so a
+call is only attributed when the importer's module alias resolves to the
+module id that exports that property for that fetcher. Top-level keys of the
+first object-literal argument at each call site were recorded as
+`params_observed` (name, literal-value type hint, site count), exactly the
+existing `sdmp` fields' semantics. Spread/computed arguments are invisible,
+as before.
+
+## Results
+
+### No new method names
+
+- Every fetcher-defined method in the local chunks (~190) is already in the
+  catalog. The local client is the same surface `sdmp` mines remotely.
+- 172 new quoted dotted-string candidates turned up in a naive
+  `"namespace.method"` sweep; every one is a false positive, in a handful
+  of obvious classes: design-token names (`color.plt.flamingo.60`,
+  `space.150`, `transition.duration.long`), media codec strings
+  (`avc1.42e01e`, `mp4a.40.2`, `com.widevine.alpha`), DRM/HLS identifiers
+  (`com.apple.fps`, `org.w3.clearkey`), syntax-highlight scopes
+  (`source.json`, `meta.structure.dictionary.value.json`), and misc library
+  strings (`react.element`, `sqlite3.wasm`, `v3.32.0`). None is a Slack API
+  method. They are recorded here so the same dead end isn't re-walked.
+
+### 64 new `params_observed` keys on 27 methods
+
+Merged into `../data/methods.json` (and reflected in the `Params` column of
+`INDEX.md` for the 17 methods that had none). Sites in parentheses; "first" =
+the method had no `params_observed` at all before this pass. (This pass was
+first applied on the 2026-12-14 catalog, then stashed, pulled onto the
+2026-12-16 sync -- 2,433 methods, catalog `params_observed` 756 -- and
+reapplied cleanly: all 27 methods still gained the same keys, 17 of them for
+the first time, taking the count to 773.)
+
+| Method | Newly observed argument names |
+|---|---|
+| `admin.enterpriseSearch.connectors.deleteConfig` (first) | `appId` (2), `name` (2), `reason` (2), `token` (2) |
+| `admin.enterpriseSearch.connectors.setConfig` (first) | `appId` (2), `configValue` (2), `name` (2), `reason` (2), `token` (2) |
+| `ai.alpha.digest.markUnread` | `markAllChannelDigests` (2) |
+| `ai.alpha.slackbot.skills.recordView` (first) | `fileId` (4), `reason` (4) |
+| `ai.alpha.slackbot.skills.setCanvasAsSkill` (first) | `canvasFileId` (4), `reason` (4), `setBoilerplate` (2) |
+| `apps.about.info` (first) | `appId` (1), `reason` (1) |
+| `apps.auth.external.list` (first) | `appId` (2), `reason` (2) |
+| `apps.datasources.external.delete` (first) | `datasourceId` (3), `reason` (3) |
+| `apps.datasources.external.fieldreferences.list` | `asIntegrationUser` (1) |
+| `apps.datasources.external.schema.resync` (first) | `datasourceId` (2), `reason` (2) |
+| `client.codeChannels.getPullRequestConnection` (first) | `fileId` (2), `source` (2) |
+| `client.codeChannels.submitReview` | `channelId` (2) |
+| `connectableContacts.lookup` | `interactions` (2) |
+| `emailConnectorSelfServe.disable` (first) | `reason` (2) |
+| `folders.items.add` (first) | `fileIds` (6), `folderId` (6), `reason` (6) |
+| `meetings.update` (first) | `channelId` (2), `eventLinkId` (2), `files` (6), `meetingId` (6), `reason` (8) |
+| `salesHome.admin.disconnectOrg` (first) | `reason` (3), `salesforceOrgId` (3) |
+| `salesHome.admin.setConfig` | `activityGlobalAction` (2), `activityTrackedObjects` (2) |
+| `salesHome.workflows.list` (first) | `reason` (2) |
+| `salesHome.workflows.update` (first) | `payload` (3), `reason` (3), `workflowId` (3) |
+| `share.prompts.listInvokedSkills` | `abortSignal` (1) |
+| `slackbot.projects.context.list` | `projectContextId` (2) |
+| `slackbot.projects.threads.list` | `cursor` (4), `limit` (4), `projectId` (2), `reason` (6) |
+| `slackbot.suggestions.listForDesktop` | `abortSignal` (2) |
+| `userAlerts.ack` (first) | `alertType` (4), `reason` (4) |
+| `users.channelSections.validateShare` | `abortSignal` (1) |
+| `workflows.templates.update` (first) | `categories` (2), `description` (2), `icon` (2), `madlibsConfig` (2), `name` (2), `reason` (6), `stepsConfiguration` (4), `templateId` (6), `triggerConfiguration` (4) |
+
+`params_known` stays `false` for all 27 -- observed names are not a schema,
+and nothing here was upgraded to any stronger verified level.
+
+### `not_in_client` discrepancies (recorded, not changed)
+
+Five methods are present in the local chunks via fetcher definitions --
+`ai.alpha.canvas.getTopicSuggestions`,
+`ai.alpha.slackbot.automationGroups.delete`,
+`ai.alpha.slackbot.automationGroups.list`,
+`ai.alpha.slackbot.automationGroups.setActive`, and
+`client.codeChannels.getPrWorkObject` -- yet carry `not_in_client: true` in
+the catalog. The locally cached gantry-v2 build is not the same chunk set
+`sdmp` mines from the public manifest, so the flag is left to the `sdmp`
+pipeline rather than flipped from one local snapshot. The converse also
+holds: `client.codeChannels.mergePullRequest` (catalogued from `sdmp`) does
+not appear in the local chunks. Neither direction is evidence that a method
+was added or removed server-side.
+
+## Caveats
+
+- One snapshot taken from a live profile on 2026-12-15; the cache spans
+  multiple client builds, so "sites" counts duplicate cached copies of the
+  same call site (typically 2, up to 8). Treat it as relative frequency.
+- Keys are client-side argument names exactly as written in the JavaScript:
+  the set is partial (spread and computed arguments are invisible), says
+  nothing about which are required, camelCase names may be snake_case on the
+  wire, and fetcher options that are not wire params can appear -- e.g.
+  `abortSignal` on `share.prompts.listInvokedSkills` /
+  `slackbot.suggestions.listForDesktop` /
+  `users.channelSections.validateShare`, and `token` on the two
+  `admin.enterpriseSearch.connectors.*config` methods. (Existing
+  `sdmp`-sourced entries carry the same caveat, e.g.
+  `skipSimpleArraySerializationInGetFormData` on `salesHome.admin.setConfig`.)
+- No method was called, oracle-tested, or live-verified in this pass; the
+  only databases read were the local files above.
+
+
+==============================================================================
 # FILE: https://vs.izie.top/redocumented/docs/methods/mined-canvas-gateway-tasks.md
 ==============================================================================
 
@@ -13190,6 +13349,15 @@ files:
   `../auth-and-tokens.md`): a single `d` cookie alone, no token needed, can
   enumerate every workspace/team you're logged into and its pre-issued xoxc
   token, via an unauthenticated fetch of `app.slack.com/auth?app=client`.
+
+- **`../methods/local-client-static-2026-12.md`** -- a static-only pass over the
+  locally installed Slack 4.53.304 (extracted `app.asar` shell plus the Service
+  Worker-cached gantry-v2 web-client chunks on this Mac). **No new method names**
+  -- every fetcher-defined method locally was already catalogued, and the naive
+  dotted-string sweep's candidates were all design tokens / codec strings /
+  syntax scopes. The yield was `params_observed`: 64 new observed argument
+  names merged across 27 already-catalogued methods (17 for the first time).
+  No live calls, no oracle testing, no verification-level changes.
 
 All of the above are also in `../data/methods.json` and rolled into the totals
 in `../methods/INDEX.md` and `../README.md`.
