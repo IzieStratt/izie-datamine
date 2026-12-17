@@ -47,6 +47,15 @@ files:
   enumerate every workspace/team you're logged into and its pre-issued xoxc
   token, via an unauthenticated fetch of `app.slack.com/auth?app=client`.
 
+- **`../methods/local-client-static-2026-12.md`** -- a static-only pass over the
+  locally installed Slack 4.53.304 (extracted `app.asar` shell plus the Service
+  Worker-cached gantry-v2 web-client chunks on this Mac). **No new method names**
+  -- every fetcher-defined method locally was already catalogued, and the naive
+  dotted-string sweep's candidates were all design tokens / codec strings /
+  syntax scopes. The yield was `params_observed`: 64 new observed argument
+  names merged across 27 already-catalogued methods (17 for the first time).
+  No live calls, no oracle testing, no verification-level changes.
+
 All of the above are also in `../data/methods.json` and rolled into the totals
 in `../methods/INDEX.md` and `../README.md`.
 

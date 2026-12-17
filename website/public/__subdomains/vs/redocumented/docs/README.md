@@ -112,6 +112,9 @@ field or the published `llms.txt` for the same note in agent-facing form.
   `admin.apps.uninstall`/`approve`/`approved.list`/`requests.cancel` and
   `team.integrationLogs`/`bots.info` for real against this account, and the
   new `permission_denied`/`not_an_admin` distinction that came out of it.
+- `methods/local-client-static-2026-12.md` — static pass over the locally
+  installed Slack 4.53.304 (asar shell + Service Worker-cached gantry chunks):
+  no new method names, 64 new observed param names on 27 methods.
 
 ## Methodology
 
@@ -476,3 +479,15 @@ Cross-checked against [`jollyroger182/slack.ts`](https://github.com/jollyroger18
   block-type list in [`block-kit.md`](block-kit.md).
 - **Events.** Six events it types that the web client doesn't handle are appended to
   [`methods/gateway-events-2026-10.md`](methods/gateway-events-2026-10.md).
+
+## Local-client static pass (2026-12-15)
+
+Static analysis of the locally installed Slack 4.53.304 (see
+[`methods/local-client-static-2026-12.md`](methods/local-client-static-2026-12.md)):
+the `app.asar` shell contains no Web API methods, and the Service Worker-cached
+gantry-v2 chunks contain no method names missing from this catalog — every
+fetcher-defined method was already known, and a naive dotted-string sweep's
+172 new candidates were all design tokens, codec/DRM strings and syntax scopes.
+The yield was param names: module-resolved call-site tracing added 64 new
+`params_observed` keys across 27 methods (17 recorded for the first time),
+merged into `data/methods.json`. No live calls were made.

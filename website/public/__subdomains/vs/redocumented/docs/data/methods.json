@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "counts": {
   "total": 2433,
   "documented": 345,
   "undocumented": 2088,
   "not_in_client": 451,
-  "params_observed": 756,
+  "params_observed": 773,
   "live_verified_undocumented": 115,
   "params_known": 916,
   "response_known": 712,
@@ -6682,7 +6682,26 @@
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"
-   }
+   },
+   "params_observed": {
+    "appId": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "name": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 2,
+     "type": "string"
+    },
+    "token": {
+     "sites": 2,
+     "type": "unknown"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "admin.enterpriseSearch.connectors.email.setRenderDomains",
@@ -6767,7 +6786,30 @@
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"
-   }
+   },
+   "params_observed": {
+    "appId": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "configValue": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "name": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 2,
+     "type": "string"
+    },
+    "token": {
+     "sites": 2,
+     "type": "unknown"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "admin.enterpriseSearch.connectors.setEnabled",
@@ -13835,9 +13877,13 @@
     "digestId": {
      "sites": 1,
      "type": "unknown"
+    },
+    "markAllChannelDigests": {
+     "sites": 2,
+     "type": "unknown"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
+   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key. Additional argument names from the same local-client static pass (2026-12-15): see methods/local-client-static-2026-12.md."
   },
   {
    "name": "ai.alpha.digest.removeFromDigest",
@@ -16417,7 +16463,18 @@
    "datamine": {
     "first_build": "54e9692853f0",
     "first_seen": "2026-10-19"
-   }
+   },
+   "params_observed": {
+    "fileId": {
+     "sites": 4,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 4,
+     "type": "string"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "ai.alpha.slackbot.skills.redeemShareLink",
@@ -16735,7 +16792,22 @@
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"
-   }
+   },
+   "params_observed": {
+    "canvasFileId": {
+     "sites": 4,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 4,
+     "type": "string"
+    },
+    "setBoilerplate": {
+     "sites": 2,
+     "type": "unknown"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "ai.alpha.slackbot.skills.setDisabled",
@@ -20189,6 +20261,17 @@
     "first_build": "54e9692853f0",
     "first_seen": "2026-10-19"
    },
+   "params_observed": {
+    "appId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 1,
+     "type": "string"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md.",
    "read_sweep_2026-11-03": {
     "workspace_token": "invalid_arguments",
     "enterprise_token": "invalid_arguments",
@@ -20850,6 +20933,17 @@
     "first_build": "125207",
     "first_seen": "2026-06-02"
    },
+   "params_observed": {
+    "appId": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 2,
+     "type": "string"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md.",
    "read_sweep_2026-11-03": {
     "workspace_token": "invalid_arguments",
     "enterprise_token": "invalid_arguments",
@@ -21311,7 +21405,18 @@
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"
-   }
+   },
+   "params_observed": {
+    "datasourceId": {
+     "sites": 3,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 3,
+     "type": "string"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "apps.datasources.external.fieldreferences.list",
@@ -21358,9 +21463,13 @@
     "schemaObjectId": {
      "sites": 1,
      "type": "unknown"
+    },
+    "asIntegrationUser": {
+     "sites": 1,
+     "type": "unknown"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
+   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key. Additional argument names from the same local-client static pass (2026-12-15): see methods/local-client-static-2026-12.md."
   },
   {
    "name": "apps.datasources.external.info",
@@ -21538,7 +21647,18 @@
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"
-   }
+   },
+   "params_observed": {
+    "datasourceId": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 2,
+     "type": "string"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "apps.datasources.external.update",
@@ -30489,6 +30609,17 @@
     "first_build": "54e9692853f0",
     "first_seen": "2026-10-19"
    },
+   "params_observed": {
+    "fileId": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "source": {
+     "sites": 2,
+     "type": "unknown"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md.",
    "read_sweep_2026-11-03": {
     "workspace_token": "team_is_restricted",
     "enterprise_token": "invalid_arguments",
@@ -31247,9 +31378,13 @@
     "text": {
      "sites": 1,
      "type": "unknown"
+    },
+    "channelId": {
+     "sites": 2,
+     "type": "unknown"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
+   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key. Additional argument names from the same local-client static pass (2026-12-15): see methods/local-client-static-2026-12.md."
   },
   {
    "name": "client.counts",
@@ -32955,9 +33090,13 @@
     "reason": {
      "sites": 1,
      "type": "unknown"
+    },
+    "interactions": {
+     "sites": 2,
+     "type": "array"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key.",
+   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key. Additional argument names from the same local-client static pass (2026-12-15): see methods/local-client-static-2026-12.md.",
    "read_sweep_2026-11-03": {
     "workspace_token": "team_is_restricted",
     "enterprise_token": "invalid_arguments",
@@ -41599,7 +41738,14 @@
    "datamine": {
     "first_build": "54e9692853f0",
     "first_seen": "2026-10-19"
-   }
+   },
+   "params_observed": {
+    "reason": {
+     "sites": 2,
+     "type": "string"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "emailConnectorSelfServe.disconnect",
@@ -51751,7 +51897,22 @@
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"
-   }
+   },
+   "params_observed": {
+    "fileIds": {
+     "sites": 6,
+     "type": "array"
+    },
+    "folderId": {
+     "sites": 6,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 6,
+     "type": "string"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "folders.items.remove",
@@ -59117,7 +59278,30 @@
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"
-   }
+   },
+   "params_observed": {
+    "channelId": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "eventLinkId": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "files": {
+     "sites": 6,
+     "type": "unknown"
+    },
+    "meetingId": {
+     "sites": 6,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 8,
+     "type": "string"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "meetings.usersetdata",
@@ -65544,7 +65728,18 @@
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"
-   }
+   },
+   "params_observed": {
+    "reason": {
+     "sites": 3,
+     "type": "string"
+    },
+    "salesforceOrgId": {
+     "sites": 3,
+     "type": "unknown"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "salesHome.admin.exportMembers",
@@ -65838,9 +66033,17 @@
     "skipSimpleArraySerializationInGetFormData": {
      "sites": 1,
      "type": "boolean"
+    },
+    "activityGlobalAction": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "activityTrackedObjects": {
+     "sites": 2,
+     "type": "unknown"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
+   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key. Additional argument names from the same local-client static pass (2026-12-15): see methods/local-client-static-2026-12.md."
   },
   {
    "name": "salesHome.admin.setDatasourceId",
@@ -66444,6 +66647,13 @@
     "first_build": "125207",
     "first_seen": "2026-06-02"
    },
+   "params_observed": {
+    "reason": {
+     "sites": 2,
+     "type": "string"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md.",
    "read_sweep_2026-11-03": {
     "workspace_token": "team_is_restricted",
     "enterprise_token": "unknown_method",
@@ -66466,7 +66676,22 @@
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"
-   }
+   },
+   "params_observed": {
+    "payload": {
+     "sites": 3,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 3,
+     "type": "string"
+    },
+    "workflowId": {
+     "sites": 3,
+     "type": "unknown"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "saved.add",
@@ -77635,9 +77860,13 @@
     "reason": {
      "sites": 2,
      "type": "string"
+    },
+    "abortSignal": {
+     "sites": 1,
+     "type": "unknown"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key.",
+   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key. Additional argument names from the same local-client static pass (2026-12-15): see methods/local-client-static-2026-12.md.",
    "read_sweep_2026-11-03": {
     "workspace_token": "team_is_restricted",
     "enterprise_token": "invalid_arguments",
@@ -79385,9 +79614,13 @@
     "reason": {
      "sites": 1,
      "type": "string"
+    },
+    "projectContextId": {
+     "sites": 2,
+     "type": "unknown"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key.",
+   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key. Additional argument names from the same local-client static pass (2026-12-15): see methods/local-client-static-2026-12.md.",
    "read_sweep_2026-11-03": {
     "workspace_token": "team_is_restricted",
     "enterprise_token": "invalid_arguments",
@@ -79800,9 +80033,25 @@
     "debounce": {
      "sites": 1,
      "type": "boolean"
+    },
+    "cursor": {
+     "sites": 4,
+     "type": "unknown"
+    },
+    "limit": {
+     "sites": 4,
+     "type": "number"
+    },
+    "projectId": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 6,
+     "type": "string"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in Slack's web client build f8c9a4481197 (2026-10-29). Later builds no longer show call sites for this method, so these may be out of date. Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key.",
+   "params_observed_source": "Argument names seen at call sites in Slack's web client build f8c9a4481197 (2026-10-29). Later builds no longer show call sites for this method, so these may be out of date. Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key. Additional argument names from the same local-client static pass (2026-12-15): see methods/local-client-static-2026-12.md.",
    "read_sweep_2026-11-03": {
     "workspace_token": "team_is_restricted",
     "enterprise_token": "access_denied",
@@ -80434,9 +80683,13 @@
     "reason": {
      "sites": 2,
      "type": "string"
+    },
+    "abortSignal": {
+     "sites": 2,
+     "type": "unknown"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in Slack's web client build 5fad30f5db69 (2026-12-11). Later builds no longer show call sites for this method, so these may be out of date. Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key.",
+   "params_observed_source": "Argument names seen at call sites in Slack's web client build 5fad30f5db69 (2026-12-11). Later builds no longer show call sites for this method, so these may be out of date. Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key. Additional argument names from the same local-client static pass (2026-12-15): see methods/local-client-static-2026-12.md.",
    "read_sweep_2026-11-03": {
     "workspace_token": "team_is_restricted",
     "enterprise_token": "invalid_arguments",
@@ -85314,7 +85567,18 @@
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"
-   }
+   },
+   "params_observed": {
+    "alertType": {
+     "sites": 4,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 4,
+     "type": "string"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "usergroups.create",
@@ -87089,9 +87353,13 @@
     "targetChannel": {
      "sites": 2,
      "type": "unknown"
+    },
+    "abortSignal": {
+     "sites": 1,
+     "type": "unknown"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
+   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key. Additional argument names from the same local-client static pass (2026-12-15): see methods/local-client-static-2026-12.md."
   },
   {
    "name": "users.channelSuggestions.dismiss",
@@ -92796,7 +93064,46 @@
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"
-   }
+   },
+   "params_observed": {
+    "categories": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "description": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "icon": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "madlibsConfig": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "name": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "reason": {
+     "sites": 6,
+     "type": "string"
+    },
+    "stepsConfiguration": {
+     "sites": 4,
+     "type": "unknown"
+    },
+    "templateId": {
+     "sites": 6,
+     "type": "unknown"
+    },
+    "triggerConfiguration": {
+     "sites": 4,
+     "type": "object"
+    }
+   },
+   "params_observed_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
   },
   {
    "name": "workflows.templates.validate",
