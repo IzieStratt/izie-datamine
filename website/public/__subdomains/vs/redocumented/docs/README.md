@@ -485,7 +485,7 @@ Cross-checked against [`jollyroger182/slack.ts`](https://github.com/jollyroger18
 Static analysis of the locally installed Slack 4.53.304 (see
 [`methods/local-client-static-2026-12.md`](methods/local-client-static-2026-12.md)):
 the `app.asar` shell contains no Web API methods, and the Service Worker-cached
-gantry-v2 chunks contain no method names missing from this catalog — every
+gantry-v2 chunks contain no method names missing from this catalog. Every
 fetcher-defined method was already known, and a naive dotted-string sweep's
 172 new candidates were all design tokens, codec/DRM strings and syntax scopes.
 The yield was param names: module-resolved call-site tracing added 64 new

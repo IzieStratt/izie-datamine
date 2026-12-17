@@ -9,14 +9,14 @@ not catalogued.
 ## What was analysed
 
 - **`app.asar` extracted** (927 files): Electron shell only -- `dist/*.bundle.js`
-  preload/main-process code, locales, fonts, sounds. It contains **no Web API
-  method strings at all**, as expected: the desktop shell loads the web client
+  preload/main-process code, locales, fonts, sounds. It contains no Web API
+  method strings at all, as expected: the desktop shell loads the web client
   remotely and this archive is just the native/Electron wrapper.
 - **Service Worker `CacheStorage`**
   (`~/Library/Application Support/Slack/Service Worker/CacheStorage`): 2,522
   cache records. Each record stores the request URL followed by the response
-  body in plain text, so the bodies carve out directly: **1,644 unique `.js`
-  chunk URLs, all on `a.slack-edge.com`** (bv1 / gantry-v2 rspack chunks,
+  body in plain text, so the bodies carve out directly: 1,644 unique `.js`
+  chunk URLs, all on `a.slack-edge.com` (bv1 / gantry-v2 rspack chunks,
   ~52 MB carved). This is the web client exactly as this logged-in client has
   loaded it -- including gantry-v2 chunks (Quip/Canvas, slackbot, generated
   API types) that the public chunk miners may not reach.
@@ -52,7 +52,7 @@ as before.
 - Every fetcher-defined method in the local chunks (~190) is already in the
   catalog. The local client is the same surface `sdmp` mines remotely.
 - 172 new quoted dotted-string candidates turned up in a naive
-  `"namespace.method"` sweep; **every one is a false positive**, in a handful
+  `"namespace.method"` sweep; every one is a false positive, in a handful
   of obvious classes: design-token names (`color.plt.flamingo.60`,
   `space.150`, `transition.duration.long`), media codec strings
   (`avc1.42e01e`, `mp4a.40.2`, `com.widevine.alpha`), DRM/HLS identifiers
