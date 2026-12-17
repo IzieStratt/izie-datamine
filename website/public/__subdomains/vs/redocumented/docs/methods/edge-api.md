@@ -84,6 +84,8 @@ complete inventory.
 | `users/counts` | `{}`-style (ok with `channels`) | `counts` | |
 | `users/search` | `{"query":str,"count":N}` | `results` | |
 | `channels/info` | `{"ids":[channel_id]}` | `results` | `channel`/`channel_ids` → `invalid_request` |
+
+slock (Felix Gao's client) calls `channels/info` with `{"updated_ids":{"C...":0}}` instead, and `channels/search` with `{check_membership:true, count:40, default_workspace:"T...", filter:"xws", fuzz:1, include_record_channels:false, query}`. Both are source-read from slock, not probed here; see [`slock-client-2026-12.md`](slock-client-2026-12.md).
 | `channels/list` | `{"count":N}` | `results`, `next_marker` | |
 | `channels/search` | `{"query":str,"count":N}` | `results` | |
 | `channels/membership` | `{"channel":id,"user":id}` | `channel` | Single pair only; `channels:[…]` → `invalid_request` |

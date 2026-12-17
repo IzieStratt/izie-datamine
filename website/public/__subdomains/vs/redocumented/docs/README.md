@@ -112,6 +112,14 @@ field or the published `llms.txt` for the same note in agent-facing form.
   `admin.apps.uninstall`/`approve`/`approved.list`/`requests.cancel` and
   `team.integrationLogs`/`bots.info` for real against this account, and the
   new `permission_denied`/`not_an_admin` distinction that came out of it.
+- `methods/slock-client-2026-12.md` — what Felix Gao's slock client shows
+  (source-read, not live-called): the canvas/Quip document protocol under
+  `/canvas/-/` (load, edit, versions, section records, mentions, comments), the
+  direct gateway URL it uses on Grid and the subscribe-after-`hello` rule, the
+  outgoing `typing` frame, multipart-only methods and request shapes.
+- `methods/agent-tasks-tab-2026-12.md` — the Agents "Tasks" tab (Slackbot,
+  third-party agent and channel tasks): how tasks are listed, created, run,
+  paused and deleted, read from the web client build (not live-called).
 
 ## Methodology
 

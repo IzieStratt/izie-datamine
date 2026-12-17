@@ -87,6 +87,10 @@ and each per-method JSON carries `safety_note_for_agents`. In short:
 - Pressing an app's Block Kit button and submitting its modal from a session token (blocks.actions, RTM view_opened, views.submit): /redocumented/docs/methods/block-actions-and-modals-2026-09.md
   (live-tested)
 - Block Kit, including undocumented blocks (fallback_canary, callout, condition, data_visualization, event, timeline, ...) with schemas: /redocumented/docs/block-kit.md
+- Canvases over the Quip document protocol, the realtime gateway URL on Enterprise Grid, and the outgoing typing frame, from Felix Gao's slock client: /redocumented/docs/methods/slock-client-2026-12.md
+  (source-read from itsfelix5/slock, not live-called)
+- The Agents Tasks tab (Slackbot, third-party agent and channel tasks: listing, creating, running, pausing): /redocumented/docs/methods/agent-tasks-tab-2026-12.md
+  (read from the web client build, not live-called)
 - Community-reported web client experiment query parameters (not API methods, not live-tested): /redocumented/docs/guides/client-experiments-2026-10.md
 - Provenance of every source used: /redocumented/docs/README.md
 
@@ -233,6 +237,14 @@ field or the published `llms.txt` for the same note in agent-facing form.
   `admin.apps.uninstall`/`approve`/`approved.list`/`requests.cancel` and
   `team.integrationLogs`/`bots.info` for real against this account, and the
   new `permission_denied`/`not_an_admin` distinction that came out of it.
+- `methods/slock-client-2026-12.md` — what Felix Gao's slock client shows
+  (source-read, not live-called): the canvas/Quip document protocol under
+  `/canvas/-/` (load, edit, versions, section records, mentions, comments), the
+  direct gateway URL it uses on Grid and the subscribe-after-`hello` rule, the
+  outgoing `typing` frame, multipart-only methods and request shapes.
+- `methods/agent-tasks-tab-2026-12.md` — the Agents "Tasks" tab (Slackbot,
+  third-party agent and channel tasks): how tasks are listed, created, run,
+  paused and deleted, read from the web client build (not live-called).
 
 ## Methodology
 
@@ -3562,6 +3574,174 @@ mix of rights.
 
 
 ==============================================================================
+# FILE: https://vs.izie.top/redocumented/docs/methods/agent-tasks-tab-2026-12.md
+==============================================================================
+
+# The agents "Tasks" tab (Slackbot tasks, agent DM tasks, channel tasks)
+
+**Source:** Slack's own web client, build `5fa0293407af` (captured 2026-12-17),
+read from the public CDN (`a.slack-edge.com/bv1-13-br/`). The chunks read were
+`shared-js_modern_components_slackbot-ai_views_agent-tasks-tab-view_tsx`,
+`client-agent-task-details-view`,
+`shared-js_modern_redux_stores_workflows-store_thunks_slackbot-tasks_handle-create_ts`,
+`create-task-modal` and `client-boot-shared` / `client-boot-vendors`, found by
+listing the gantry client page's async chunk map (the same way
+[`IzieStratt/sdmp`](https://github.com/IzieStratt/sdmp) mines builds). UI strings
+come from sdmp's `build/strings-en-US.txt` for the same build.
+
+**Verification level:** read from client code only. **Nothing on this page was
+live-called.** Request args are the camelCase names the client passes to its
+fetchers; the client's API layer sends them snake_case (sdmp's `api-args.txt`
+shows `workflows.taskRuns.start: workflow_id`). Asked for by Devansh in
+`#izie-noms` (2026-12-17).
+
+## What the tab is
+
+A **task** is a Workflow Builder workflow whose only step sends a prompt to an
+agent, plus one trigger (a schedule or an event). "Tasks run a prompt on a
+schedule or trigger, so the work is done before you ask." The client says
+"Tasks start within 15 minutes of your scheduled time", and a workspace has a
+daily run quota ("Slackbot can only do {totalRuns} task runs per day"),
+shown as a `{usedRuns}/{totalRuns} daily runs` meter in the tab header.
+
+One component, `AgentTasksTabView`, renders three tab types (the channel-tab
+enum, `case Xy.SlackbotAiTasks: case Xy.App3pAgentTasks: case Xy.ChannelTasks:`
+all return it; all three are labelled **Tasks** with the `ai-workflow` icon):
+
+| Tab type | Where it shows | Whose tasks | Step function the task runs |
+|---|---|---|---|
+| `SlackbotAiTasks` | Slackbot DM ("My tasks") | the viewer's own Slackbot tasks | `send_prompt_to_agent` (`inputs.prompt`) |
+| `App3pAgentTasks` | a third-party agent's DM | the viewer's tasks for that agent | `send_prompt_to_3p_agent` (`inputs.prompt`, `inputs.agent_id` = the agent) |
+| `ChannelTasks` | a channel's tab bar | every task registered to the channel, read-only unless you own it | `run_channel_agent` (`inputs.prompt`, `inputs.channel` locked to the channel) |
+
+Gating names from the same build (sdmp `experiments.txt` / `ai-features.txt`):
+`agent_tasks`, `agent_tasks__write`, `wfb_3p_agent_tasks_tab`,
+`wfb_3p_agent_tasks_run_history`, `wfb_3p_agent_tasks_dev_controls`,
+`wfb_3p_agent_tasks_access_copy`, `wfb_agent_tasks_recent_prompts`,
+`wfb_agent_tasks_tab_nux`, `wfb_agent_tasks_limits_m1`,
+`wfb_agent_tasks_higher_quota_limits`, `wfb_agent_tasks_power_user_quota_limits`,
+`wfb_agent_tasks_modal_simple_event_triggers`, `slackbot_tasks`,
+`slackbot_tasks_modal`, `slackbot_tasks_colleague_adoption`. Coachmark
+megaphone: `hermes_workflows_agent_tasks_tab_coachmark`. Analytics `ui_page` is
+`slackbot_tasks`; task clogs carry
+`contexts.slackbotai.slackbotai_task_creation_source_id` and
+`slackbotai_workflow_id`.
+
+## Listing tasks
+
+**Slackbot and agent-DM tabs** use the client's search "browser" (the
+`AGENT_TASKS` explorer), not a dedicated list method. Its searcher options:
+
+```js
+{
+  allowEmptyQuery: true,
+  tiered: true,
+  entities: {
+    workflowTriggers: {
+      runaway: true,
+      includeAutomated: true,
+      includeSalesHome: false,
+      includeSlackbotTasksOnly: true
+    }
+  },
+  limit: 30,
+  returnMetadata: true,
+  sort: { preferExactMatch: true },
+  searchViewContext: "autocomplete:slackbot-automations-browser"
+}
+```
+
+The browser is filtered by `filters.creationSourceId` (Slackbot's own creation
+source id for the Slackbot tab, the agent's id for an agent DM), sorted `desc`,
+and paged with a cursor. Rows are workflow results; empty ones (`is_empty`) are
+dropped, then unpublished (paused) tasks sort after published ones, then by
+title. Free-text search filters by title. The ordinary Workflow Builder picker
+does the opposite (`excludeSlackbotTasks: true`).
+
+Elsewhere the client finds "the viewer's Slackbot task" with a workflows list
+fetcher and these options (args as passed):
+
+```js
+{ filterOptions: { creationSourceType: "AGENT", creationSourceId: <Slackbot's id> },
+  sortOptions: { column: "date_updated", direction: "desc" },
+  limit: 200, triggerLimit: 1 }
+// response read: { workflows: [...], workflow_triggers: { [workflow_id]: [{ id }] } }
+```
+
+`functions.workflows.list` takes `filter_options`, `sort_options` and `limit`
+(sdmp `api-args.txt`), which fits, but the method name behind this fetcher was
+not read directly.
+
+**Channel tab** reads no API at all: the list comes from the channel object,
+`channel.properties.channel_tasks[]`, each `{ workflow_trigger_id, title }`.
+The client then looks up each trigger for its workflow id, name and owner
+(`workflow_details.collaborators[0]`). A channel task is listed there only after
+`functions.workflows.channelTasks.register` (below).
+
+## Creating a task
+
+`handleCreateTask` (the create-task modal) makes four or five calls in order:
+
+1. **Create the workflow:** `{ title, description: "", creationSourceType: "AGENT",
+   creationSourceId, reason: "create-task-modal" }`. `functions.workflows.create`
+   lists `creation_source_id`, `creation_source_type`, `description`, `team_id`,
+   `title` in sdmp's arg list.
+2. **Add the one step:** `functions.workflows.steps.add` with
+   `{ workflowId, step: { id: <uuid>, functionId, inputs }, inputParameters }`.
+   `functionId`/`inputs` are one of the three rows in the table above. The prompt
+   is stored as plain text unless it holds rich-text blocks with a skill
+   reference or a `workflowtoken` variable, in which case the blocks are stored.
+3. **Publish:** the client's publish fetcher (publish and unpublish are a pair).
+4. **Create the trigger:** `workflows.triggers.create` with the trigger config
+   (`type` scheduled or event, `name`, `workflow`, `workflowAppId`, `inputs: {}`).
+   Event triggers with prompt variables (`{{inputs.x}}`) are created first, then
+   the step is added, then the trigger is updated with
+   `workflows.triggers.update` to map its inputs.
+5. **Channel tasks only:** `functions.workflows.channelTasks.register` with
+   `{ triggerId, reason }` (sdmp also observed `triggerId`).
+
+On any failure the client deletes the half-made workflow (and trigger), and logs
+"orphaned task" if that fails too. The UI enforces "Task names can't support
+special characters (i.e. !#$%&)" and no emoji.
+
+## Running, pausing and history
+
+| Action | Method | Args (as passed) | Notes |
+|---|---|---|---|
+| Run now | `workflows.taskRuns.start` | `{ workflowId, reason }` (`reason` e.g. `task-run-now`) | Errors: `invalid_workflow_id`, `workflow_not_found`, `task_paused`, `not_task_owner`, `unsupported_task`, `unsupported_trigger_type`, `channel_not_found`, `trip_failed`, `task_run_cooldown`, `unknown_method`. `task_run_cooldown` shows "This task just started. Try again in a minute." |
+| Run history | `workflows.taskRuns.list` | `{ workflowId, reason: "task-details-run-history" }` | Response read: `runs[].message_ts`, `date_next_run`, `pending_run.{date_queued,date_start}`, `has_task_tool_auto_approvals`. Each run is a Slackbot (or agent) DM thread; opening one jumps to `message_ts`. The detail view refetches with 30 s, 60 s, 120 s backoff while a run is pending. |
+| Revoke auto-approval | `workflows.taskToolApprovals.revoke` | `{ workflowId, reason: "task-details-revoke-auto-approve" }` | Turns off "always allow" for the task's write tools: "Slackbot will ask before taking write actions. You can approve again the next time this task runs." |
+| Pause / restart | publish / unpublish the workflow | `{ workflowId, reason: "task-detail-panel-pause" \| "...-restart" }` | A paused task is `is_published: false`. |
+| Delete | delete the workflow | `{ workflowId }` | |
+| Colleague adoption | `ai.alpha.slackbot.tasks.getColleagueAdoption` | `{ reason }` | Feeds "{name} and {count} others you work with use Slackbot tasks". |
+
+## Related, but a different list: agent sessions
+
+The `agent_tasks.*` string group (Working, Needs your input, Needs attention,
+Idle, Done, Inactive, Pin/Mute/Rename session, Private/Public code channel) is
+the **agent sessions** list in Activity (`client-activity-agent-sessions`),
+not the Tasks tab. Its calls are `agents.threads.pin`/`unpin`/`archive`/`rename`
+and `agents.sessions.stop`. Error enums read from the client:
+
+- `agents.threads.archive`: `method_not_found`, `channel_not_found`,
+  `agent_session_not_found`, `already_archived`
+- `agents.threads.rename`: `method_not_found`, `channel_not_found`,
+  `invalid_timestamp`, `agent_session_not_found`, `not_thread_agent_session`,
+  `invalid_name`, `invalid_name_specials`, `invalid_name_punctuation`,
+  `name_too_long`
+- `agents.socialProof.info`: `method_not_found`, `user_not_found`,
+  `not_bot_user`, `not_agent_app`, `agent_disabled`
+
+## Not found or not checked
+
+- The exact creation-source id string Slackbot's tasks use (the client imports
+  it as a constant from a module that is in an entry script, not an async chunk).
+- Which method the `AGENT_TASKS` search browser finally calls on the server.
+- Whether third-party agents can be given tasks outside the
+  `wfb_3p_agent_tasks_*` experiments.
+
+
+==============================================================================
 # FILE: https://vs.izie.top/redocumented/docs/methods/block-actions-and-modals-2026-09.md
 ==============================================================================
 
@@ -4851,6 +5031,8 @@ complete inventory.
 | `users/counts` | `{}`-style (ok with `channels`) | `counts` | |
 | `users/search` | `{"query":str,"count":N}` | `results` | |
 | `channels/info` | `{"ids":[channel_id]}` | `results` | `channel`/`channel_ids` → `invalid_request` |
+
+slock (Felix Gao's client) calls `channels/info` with `{"updated_ids":{"C...":0}}` instead, and `channels/search` with `{check_membership:true, count:40, default_workspace:"T...", filter:"xws", fuzz:1, include_record_channels:false, query}`. Both are source-read from slock, not probed here; see [`slock-client-2026-12.md`](slock-client-2026-12.md).
 | `channels/list` | `{"count":N}` | `results`, `next_marker` | |
 | `channels/search` | `{"query":str,"count":N}` | `results` | |
 | `channels/membership` | `{"channel":id,"user":id}` | `channel` | Single pair only; `channels:[…]` → `invalid_request` |
@@ -11604,6 +11786,8 @@ Every outgoing frame is JSON. slack.ts's `send()` adds an incrementing integer `
 
 With slack.ts that is `await rtm.send({ type: 'typing', channel })`. Sources: Slack's classic RTM documentation (from memory, not re-checked this session). Treat it as **unverified for the current web client**: I searched Slack's client bundle (build 128106, `client-boot` plus ~400 async chunks, the last build for which the full chunk set could be fetched) for a `type:"typing"` frame or a `user_typing` send and found only UI-status uses of the word, no send. The chunk that likely holds the socket-send code (`gantry-v2.<hash>`) returns 403 from the CDN, so it could not be read. Best way to confirm: open the web client, DevTools -> Network -> WS, type in a channel, and read the outgoing frame. The web client may also send thread info (`thread_ts`) on thread replies; unknown.
 
+**Update 2026-12:** Felix Gao's own client, slock, sends `{"channel":"C...","id":<ms timestamp>,"thread_ts":"...","type":"typing"}` on the gateway socket (with `thread_ts` only for thread replies), at most once every 3 s, from a client he uses daily on the Hack Club Grid org. That is good evidence the frame works, but this project still has not sent it. See [`slock-client-2026-12.md`](slock-client-2026-12.md), which also has slock's direct gateway URL for Grid orgs where `rtm.connect` returns `enterprise_is_restricted`.
+
 Send it at most every few seconds per channel; the real client throttles it.
 
 ## Verified vs not
@@ -11612,7 +11796,7 @@ Send it at most every few seconds per channel; the real client throttles it.
 |---|---|
 | `getWebSocketURL` -> `primary_websocket_url`, token query param, `d` cookie header | read in slack.ts source |
 | ping ~44 s, `reconnect_url`, `hello`, `presence_sub`/`presence_query` | read in slack.ts source; `presence_sub` string also found in client bundle build 128106 |
-| `{"type":"typing"}` outgoing frame | classic RTM docs (memory); **not** found in the web client bundle |
+| `{"type":"typing"}` outgoing frame | classic RTM docs (memory); **not** found in the web client bundle; sent by slock with optional `thread_ts` (source-read, see `slock-client-2026-12.md`) |
 | Whether Slack still accepts it on the user gateway | not tested |
 
 
@@ -11736,6 +11920,233 @@ autocomplete, saved searches).
 ## Auth-model finding (see `auth-and-tokens.md` for the full writeup)
 
 This repo's `SlackClient.fetchAvailableWorkspaces()` does an unauthenticated (cookie-only, no bearer token) `GET https://app.slack.com/auth?app=client` and scrapes an embedded JSON payload listing every workspace/team the `d` cookie's session is logged into, each with its own pre-issued `token` (and `enterprise_api_token` for Grid orgs). This means **a single `d` cookie is sufficient to enumerate and obtain a working xoxc for every team you're signed into, with zero prior token** -- a new, cross-referenced (not independently live-verified here) fact about this project's auth model, added to `auth-and-tokens.md`.
+
+
+==============================================================================
+# FILE: https://vs.izie.top/redocumented/docs/methods/slock-client-2026-12.md
+==============================================================================
+
+# slock as a working client: canvases, the gateway on Grid, and request quirks (2026-12)
+
+**Source:** [itsfelix5/slock](https://github.com/itsfelix5/slock) at commit
+`ee37e78` (2026-11-28), Felix Gao's own Slack client (SolidJS + Bun, one plugin
+per feature). This pass came from Felix's `#felixs-den` thread on 2026-12-17,
+where he pointed at slock's "quip protocol" work and re-shared his
+`GATEWAY_EVENTS.md`.
+
+**What was already here:** that `GATEWAY_EVENTS.md` is the same file as
+[`gateway-events-2026-10.md`](gateway-events-2026-10.md) (diffed line by line;
+this repo's copy only adds its appendix), and the September method catalog he
+linked is [`slock-debundle-2026-09.md`](slock-debundle-2026-09.md). Every Slack
+method slock calls is already in `data/methods.json`, and all 38 gateway event
+types slock handles are already in the gateway doc (its only extra, `_status`,
+is slock's own frame to its browser, not a Slack event).
+
+**What is new here:** how slock actually reads and edits canvases (the Quip
+document protocol under `/canvas/-/`), how it opens the realtime socket on an
+Enterprise Grid org where `rtm.connect` is refused, and the small request
+details it had to copy from the real web client.
+
+**Verification level:** read from slock's source. slock is a client Felix uses
+against the Hack Club Grid org, so these are request shapes that work for him;
+**this project did not live-call any of them.** Field numbers below are
+protobuf field numbers as slock decodes them (slock uses a raw decoder, not a
+`.proto`).
+
+## Credentials and the API call
+
+slock keeps `{ domain, token, route, slackSession }`: `domain` is
+`*.slack.com` or `*.enterprise.slack.com`, `token` is the `xoxc-` session token,
+`slackSession` is the `d` cookie (`xoxd-`), and `route` is `"E…:T…"` (the
+enterprise id first, the team id last). Every Web API call is:
+
+```
+POST https://{domain}/api/{method}?slack_route={route}
+Cookie: d={xoxd}
+Content-Type: application/x-www-form-urlencoded
+
+token=xoxc-…&<params>
+```
+
+with a 15 s timeout (60 s for uploads). Array params are sent as repeated keys.
+
+**Multipart only:** `activity.archive`, `activity.markRead`, `conversations.view`,
+`saved.get`, and `messages.list` when it carries `message_ids` are sent as
+`multipart/form-data` instead of urlencoded. slock's own guide says why this
+matters: "Internal Slack endpoints return `{"ok":true}` even when they ignore
+your params. Copy the real web client's request instead of guessing."
+
+**Edge API:** `POST https://edgeapi.slack.com/cache/{enterpriseId}/{path}` with a
+JSON body that carries `token` and `enterprise_token` (both the xoxc token) and
+the `d` cookie. slock calls `channels/info` with
+`{"updated_ids": {"C…": 0}}`, a second accepted shape beside the
+`{"ids": [...]}` form in [`edge-api.md`](edge-api.md) (not compared live here),
+and `channels/search` with
+`{ check_membership: true, count: 40, default_workspace: "T…", filter: "xws",
+fuzz: 1, include_record_channels: false, query }`.
+
+## Request shapes for methods the catalog has no params for
+
+| Method | Args slock sends | Reply fields it reads |
+|---|---|---|
+| `conversations.searchLinks` | `channel_id`, `page`, `query`, `sort: "timestamp"`, `sort_dir: "desc"` | `items`, `pagination.total_count` |
+| `saved.get` (multipart) | `items`: JSON `[{ item_id, item_detail: "", item_type, ts }]` | |
+| `usergroups.search` | `count`, `query` | `usergroups[].{id, handle, name, user_count}` |
+| `quip.getControllerInitData` | none | `quip_user_id` (needed as the comment author id, below) |
+| `quip.history.getVersions` | `file_id`, `limit: "300"`, `reason: "quip-history"` | `versions[].{author, created_ms, is_comment_only, sequence, version_id}` |
+| `quip.history.restoreVersion` | `file_id`, `reason: "quip-history-restore"`, `sequence`, `version_id` | `created_version_id` |
+| `quip.thread.synchronize` | `channel_id`, `thread_ts` | Grid answers `team_is_restricted` for a workspace token; slock ignores it because the reply is already posted |
+| `quip.thread.archive` / `unarchive` | `channel_id`, `thread_ts` | resolves / reopens a canvas comment thread |
+
+Others it uses with known shapes: `activity.feed` with
+`{ archive_only, automations_only, exclude_automations: "false",
+is_activity_inbox: "true", limit, mode: "chrono_v1",
+only_salesforce_channels: "false", priority_only: "false", types,
+unread_only, cursor? }`; completing a reminder with `saved.update
+{ date_due: "0", item_id, item_type: "reminder", mark: "completed",
+todo_state: "completed" }`; `saved.list { limit: "40" }`;
+`users.prefs.setNotifications { channel_id, global: "false", name, value }`;
+`apps.home.dispatchOpenEvent { id, service_team_id, type: "home" }`.
+
+## Canvases: the Quip document protocol
+
+A canvas is a file (`F…`) backed by a Quip thread. The steps:
+
+1. `files.info { file }` gives `file.quip_thread_id` and access. slock maps
+   `access` `write`/`owner` to edit (comment-only if `is_locked`), `comment` to
+   comment, anything else to view.
+2. **Load** the document:
+
+   ```
+   POST https://{domain}/canvas/-/load-data/editor/1
+   Cookie: d={xoxd}
+   Content-Type: application/x-www-form-urlencoded
+
+   request_binary=<base64 protobuf>&token=xoxc-…
+   ```
+
+   `request_binary` is `{1: threadId, 3: {1: 1, 2: threadId}, 5: "editor", 6: page}`
+   (`page` = 1). The reply is binary protobuf. Errors are HTTP errors whose JSON
+   body has `error_description`.
+3. **Decode:** root field 2 → field 2 is the document. In it, `3.1` is the
+   thread id, `6.1` the document id, `6.42` the "shard chars" (fall back to the
+   first 3 characters of the document id), and repeated field `7` is the list
+   of section records.
+4. **Edit:**
+
+   ```
+   POST https://{domain}/canvas/-/edit-document
+   data_binary=<base64>&document={documentId}&retry_count=0&sequence=1
+   &session=<12 hex chars>&thread={threadId}[&title=…]&token=xoxc-…
+   ```
+
+   `data_binary` is repeated field 1, one section record per change. HTTP 400
+   means the content was rejected.
+5. **Old versions:**
+   `POST /canvas/-/call-handler/load-document-version` with `handler=114`,
+   `secret_paths={}` and `request_binary` = `{1: threadId, 2: documentId,
+   3: versionId, 5: sequence}`. The records sit at path 1 → 1 → 1.
+
+### Section records
+
+| Field | Meaning |
+|---|---|
+| 1 | section id (`temp:C:{shardChars}{25 hex}` for new ones) |
+| 2 | sequence |
+| 3 | deleted (bool) |
+| 8 | position (a sort key, below) |
+| 9 | type |
+| 10 | style |
+| 11 | section class (`1` = control record: embeds, mentions, comments) |
+| 12 | content: `12.1.1` HTML text, `12.58.1` the title, `12.30` a table |
+| 13 | parents: `13.1` parent id, `13.4` container style |
+| 14 | label |
+| 16 | attrs: `16.1` indent, `16.2` checked, `16.4` = 0 |
+| 19 | `true` on writes |
+| 21 | path / anchor (records sort by `21`, else `8`, else `1`) |
+| 25 | `1` on writes |
+| 29 | layout parent |
+
+Types: text 0, list 1, image 2, divider 16, columns 26, table 33, file 56,
+title 64, callout 69, quote 71. Styles: paragraph 0, h1–h6 = 1, 2, 3, 39, 40, 41,
+code 4, bullet 5, ordered 6, checklist 7, image 11, divider 18, columns 21,
+table 28, file 44, title 48, callout 49, quote 50. Text is HTML with `&`, `<`, `>`
+escaped. Quote and callout wrapping is a layout attribute string such as
+`quote` or `callout:{color}`, joined with `/`.
+
+Tables (`12.30`): rows in `1` (`{1: id, 2: key}`), columns in `2`
+(`{1: id, 2: key, 3: width as double}`), cells in `3`
+(`{1: cellId, 2: rowId, 3: colId, 4: contentId}`). slock repairs a corrupt
+`r?w:` row-key prefix to `row:` when reading.
+
+**Positions** are strings that sort lexicographically. To insert between two
+neighbours slock increments the left one's last character (`Z` rolls to `a`,
+`z` carries), else decrements the right one, else appends `aaaa` to the left,
+else uses the right with its last character dropped plus `Aaaaaaa`; `aaa` is
+the default for an empty document.
+
+**Control records** (class 1, path `aaaaaaa:temp`):
+
+| Embed | Type | Payload field | Value |
+|---|---|---|---|
+| comment annotation | 9 | 7 | author = `quip_user_id` from `quip.getControllerInitData` |
+| user mention | 50 | 44 | `su:U…`, label `<a  href="https://{domain}/team/U…">@name</a>` |
+| channel mention | 49 | 42 | `sc:C…` |
+| custom emoji | 54 | 48 | `{2: name, 3: "se:name/E…", 4: url, 5: 18, 6: slack-imgs proxy url}` |
+| date | 68 | 62 | `{1: epoch ms}` |
+| file | — | 54 | `54.2` = file id |
+| link card | — | 56 | `56.3` url, `56.4` title |
+
+### Comments
+
+Each canvas has a hosted channel whose id is the file id with `F` swapped for
+`C`. A comment annotation `temp:C:X` is the message thread `Qpc:t:C:X` in that
+channel. slock finds comment roots with `conversations.history` (messages that
+have `document_comment.thread_id`), reads a thread with
+`conversations.replies { channel, inclusive: "true", limit: "1", ts,
+content_snippet: <JSON quote of the annotated text> }`, then calls
+`quip.thread.synchronize` after replying and `quip.thread.archive`/`unarchive`
+to resolve.
+
+## The realtime socket on Enterprise Grid
+
+slock's comment: "`rtm.connect` fails with `enterprise_is_restricted` on
+Enterprise Grid, so we mirror the web client's gateway URL." It connects
+straight to:
+
+```
+wss://wss-primary.slack.com/?batch_presence_aware=1&enterprise_id={E…}&flannel=3
+  &gateway_server={teamId}-{1|2|3}&lazy_channels=1&no_query_on_subscribe=1
+  &slack_client=desktop
+  &start_args=?agent=client&org_wide_aware=true&agent_version={now ms}&eac_cache_ts=true
+    &cache_ts=0&name_tagging=true&only_self_subteams=true&connect_only=true&ms_latest=true
+  &sync_desync=1&token=xoxc-…
+Cookie: d={xoxd}
+```
+
+(`start_args` is one URL-encoded value; `teamId` falls back to the enterprise
+id.) Keep-alive: `{"id": <now>, "type": "ping"}` every 30 s; treat 90 s of
+silence as a dead socket; reconnect with 2 s backoff, 60 s max, 30% jitter.
+
+**Wait for `hello` before subscribing.** slock: "Slack silently drops
+subscriptions sent before its hello, even on an open socket." After `hello` it
+sends:
+
+- `{"type": "presence_sub", "ids": [U…]}`
+- `{"type": "subscription_update", "subtype": "user_change_subscribe_request", "ids": [...]}`
+  and the same for `dnd_invalidated_subscribe_request` (and `…_unsubscribe_request`),
+  at most 100 ids per frame
+- `{"type": "temp_channel_sub", "channel_id": "F…"}` per open file (canvas)
+  to get its live events, `temp_channel_unsub` to stop
+
+Other frames it sends: `{"type": "presence_query", "ids": [...]}`,
+`{"type": "tickle", "reason": "focus"}`, and typing (below).
+
+**Typing:** `{"channel": "C…", "id": <now>, "thread_ts": "…"?, "type": "typing"}`,
+at most once every 3 s per composer, only when the user changes non-empty text.
+This is the outgoing frame [`realtime-websocket.md`](realtime-websocket.md)
+could not find in the web client bundle; slock sends it, with `thread_ts` for
+thread replies, from a client Felix uses daily.
 
 
 ==============================================================================

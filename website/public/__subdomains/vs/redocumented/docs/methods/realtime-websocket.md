@@ -43,6 +43,8 @@ Every outgoing frame is JSON. slack.ts's `send()` adds an incrementing integer `
 
 With slack.ts that is `await rtm.send({ type: 'typing', channel })`. Sources: Slack's classic RTM documentation (from memory, not re-checked this session). Treat it as **unverified for the current web client**: I searched Slack's client bundle (build 128106, `client-boot` plus ~400 async chunks, the last build for which the full chunk set could be fetched) for a `type:"typing"` frame or a `user_typing` send and found only UI-status uses of the word, no send. The chunk that likely holds the socket-send code (`gantry-v2.<hash>`) returns 403 from the CDN, so it could not be read. Best way to confirm: open the web client, DevTools -> Network -> WS, type in a channel, and read the outgoing frame. The web client may also send thread info (`thread_ts`) on thread replies; unknown.
 
+**Update 2026-12:** Felix Gao's own client, slock, sends `{"channel":"C...","id":<ms timestamp>,"thread_ts":"...","type":"typing"}` on the gateway socket (with `thread_ts` only for thread replies), at most once every 3 s, from a client he uses daily on the Hack Club Grid org. That is good evidence the frame works, but this project still has not sent it. See [`slock-client-2026-12.md`](slock-client-2026-12.md), which also has slock's direct gateway URL for Grid orgs where `rtm.connect` returns `enterprise_is_restricted`.
+
 Send it at most every few seconds per channel; the real client throttles it.
 
 ## Verified vs not
@@ -51,5 +53,5 @@ Send it at most every few seconds per channel; the real client throttles it.
 |---|---|
 | `getWebSocketURL` -> `primary_websocket_url`, token query param, `d` cookie header | read in slack.ts source |
 | ping ~44 s, `reconnect_url`, `hello`, `presence_sub`/`presence_query` | read in slack.ts source; `presence_sub` string also found in client bundle build 128106 |
-| `{"type":"typing"}` outgoing frame | classic RTM docs (memory); **not** found in the web client bundle |
+| `{"type":"typing"}` outgoing frame | classic RTM docs (memory); **not** found in the web client bundle; sent by slock with optional `thread_ts` (source-read, see `slock-client-2026-12.md`) |
 | Whether Slack still accepts it on the user gateway | not tested |
