@@ -160,3 +160,5 @@ and `agents.sessions.stop`. Error enums read from the client:
 - Which method the `AGENT_TASKS` search browser finally calls on the server.
 - Whether third-party agents can be given tasks outside the
   `wfb_3p_agent_tasks_*` experiments.
+
+The lists behind this page (handler ids, frames, methods and errors) are regenerated from every new client build in [`mined-canvas-gateway-tasks.md`](mined-canvas-gateway-tasks.md).

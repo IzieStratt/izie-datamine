@@ -120,6 +120,10 @@ field or the published `llms.txt` for the same note in agent-facing form.
 - `methods/agent-tasks-tab-2026-12.md` — the Agents "Tasks" tab (Slackbot,
   third-party agent and channel tasks): how tasks are listed, created, run,
   paused and deleted, read from the web client build (not live-called).
+- `methods/mined-canvas-gateway-tasks.md` — generated every day by
+  slack-datamine-plus: canvas endpoints and handler ids with their request
+  fields, `quip.*` methods, outgoing socket frames, socket URL params, and the
+  Agents Tasks tab's methods, errors and experiments.
 
 ## Methodology
 

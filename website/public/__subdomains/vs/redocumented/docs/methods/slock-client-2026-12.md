@@ -219,3 +219,5 @@ at most once every 3 s per composer, only when the user changes non-empty text.
 This is the outgoing frame [`realtime-websocket.md`](realtime-websocket.md)
 could not find in the web client bundle; slock sends it, with `thread_ts` for
 thread replies, from a client Felix uses daily.
+
+The lists behind this page (handler ids, frames, methods and errors) are regenerated from every new client build in [`mined-canvas-gateway-tasks.md`](mined-canvas-gateway-tasks.md).

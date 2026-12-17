@@ -91,6 +91,7 @@ and each per-method JSON carries `safety_note_for_agents`. In short:
   (source-read from itsfelix5/slock, not live-called)
 - The Agents Tasks tab (Slackbot, third-party agent and channel tasks: listing, creating, running, pausing): /redocumented/docs/methods/agent-tasks-tab-2026-12.md
   (read from the web client build, not live-called)
+- Canvas handler ids and request fields, outgoing socket frames, socket URL params and Agents Tasks tab methods, regenerated daily from the client: /redocumented/docs/methods/mined-canvas-gateway-tasks.md
 - Community-reported web client experiment query parameters (not API methods, not live-tested): /redocumented/docs/guides/client-experiments-2026-10.md
 - Provenance of every source used: /redocumented/docs/README.md
 

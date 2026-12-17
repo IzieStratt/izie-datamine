@@ -48,6 +48,7 @@ const NAV = [
       { label: "App buttons + modals as a user", path: "docs/methods/block-actions-and-modals-2026-09.md" },
       { label: "slock: canvases (Quip), Grid gateway, typing", path: "docs/methods/slock-client-2026-12.md" },
       { label: "Agents Tasks tab", path: "docs/methods/agent-tasks-tab-2026-12.md" },
+      { label: "Mined daily: canvas, socket, tasks", path: "docs/methods/mined-canvas-gateway-tasks.md" },
     ],
   },
   {
