@@ -217,6 +217,7 @@
  ],
  "admin.codeChannels.github.installations": [
   "admin.codeChannels.github.installations.add",
+  "admin.codeChannels.github.installations.createInstallLink",
   "admin.codeChannels.github.installations.list",
   "admin.codeChannels.github.installations.setApproval"
  ],
@@ -2045,6 +2046,7 @@
   "features.rich_previews.entity_types"
  ],
  "feedback": [
+  "feedback.saveSentimentSurveyAnswer",
   "feedback.submitAgenticIaFeedback",
   "feedback.submitEnterpriseSearchFeedback",
   "feedback.submitFeedback",
@@ -2208,6 +2210,7 @@
   "functions.workflows.update"
  ],
  "functions.workflows.channelTasks": [
+  "functions.workflows.channelTasks.list",
   "functions.workflows.channelTasks.register"
  ],
  "functions.workflows.collaborators": [
@@ -2837,6 +2840,7 @@
   "search.ua"
  ],
  "search.autocomplete": [
+  "search.autocomplete.decide",
   "search.autocomplete.files",
   "search.autocomplete.intentModel",
   "search.autocomplete.model",
@@ -3019,6 +3023,7 @@
   "sfdc.fields.delete",
   "sfdc.fields.edit",
   "sfdc.fields.listEligible",
+  "sfdc.fields.relabel",
   "sfdc.fields.updateVisibility"
  ],
  "sfdc.files": [
@@ -3753,6 +3758,9 @@
  "workflows.errorVisibility.alertSettings": [
   "workflows.errorVisibility.alertSettings.get",
   "workflows.errorVisibility.alertSettings.set"
+ ],
+ "workflows.errorVisibility.channelPostingSettings": [
+  "workflows.errorVisibility.channelPostingSettings.set"
  ],
  "workflows.errorVisibility.digest": [
   "workflows.errorVisibility.digest.send"

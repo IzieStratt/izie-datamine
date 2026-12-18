@@ -26,13 +26,13 @@ undocumented methods. Modest, honest yield: 437 of its methods were already
 known by this point, **31 were genuinely new**, plus one new auth-model fact
 (a `d` cookie alone can enumerate every workspace/team + token you're logged
 into, no prior token needed — see `auth-and-tokens.md`). **Catalog now: 345
-documented + 2,096 undocumented/cross-referenced = 2,441 total (462 not found in Slack's current web client) method names**
+documented + 2,102 undocumented/cross-referenced = 2,447 total (462 not found in Slack's current web client) method names**
 (up from 372 before any of this update's mining). **All `slack-datamine` and
 Canvas candidate names are existence-oracle-tested (safe, garbage-token,
 zero-real-credential), not just sampled** — names that failed were removed,
 not merely flagged; the 31 `slack-undoc-client` additions carry real typed
 params but were not independently oracle- or live-tested this pass. See the
-coverage caveats below before treating "2,096 undocumented" as "2,096
+coverage caveats below before treating "2,102 undocumented" as "2,102
 confirmed hidden APIs": existence-tested is not the same as behavior-tested —
 only 115 undocumented methods are `live-verified` with real credentials (real
 params/response shapes independently confirmed); the rest are confirmed to
@@ -40,8 +40,8 @@ params/response shapes independently confirmed); the rest are confirmed to
 
 **Fourth pass (same day, structuring pass):** went back through every prior
 source and extracted real, structured params/response shapes wherever they
-existed, instead of leaving them as bare method names. **916/2,441 methods
-(37.5%) now have real, sourced, structured `params`; 712/2,441 (29.2%) have a
+existed, instead of leaving them as bare method names. **916/2,447 methods
+(37.4%) now have real, sourced, structured `params`; 712/2,447 (29.1%) have a
 known response shape or example** — up from ~1.6% params-structured before
 this pass. Sources: `slack-ruby/slack-api-ref`'s mirror of official
 `docs.slack.dev` args (330 methods, both official and the handful of
