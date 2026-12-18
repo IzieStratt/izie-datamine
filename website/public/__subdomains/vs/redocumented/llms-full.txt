@@ -3975,6 +3975,52 @@ two undocumented methods (`chat.command`, `chat.shareMessage`).
 - **Not tested:** a bot token (`xoxb`), and forwarding into a channel the session's
   user is not a member of.
 
+### Forwarding a forward: nesting, and the two-level limit (seen 2026-12-18)
+
+- **What changed.** Since the morning of 2026-12-18 (US Eastern), forwarding a
+  message that is itself a forward keeps the inner forward, so the result shows
+  as a forward with a second forwarded message inside it. The first report we
+  saw was the Out of Context bot on the Hack Club workspace: users forward a
+  message to it in a DM, and its post in the channel now shows the user's DM
+  message, with the message they meant nested inside. Its posts up to
+  2026-12-17 showed only the message the user meant.
+- **Nothing in the web client changed for this.** The forward render code
+  (`BaseMessageAttachmentSlackMessage.renderFiles`) is the same in the
+  2026-12-17 and 2026-12-18 builds (`9694596e1fba`), and since 2026-12-05 the
+  only change to it is the quote-reply child. No new constant, API method or
+  param for forwarding showed up in sdmp's diffs. So the change is most likely
+  server-side: the server now keeps a forward's own `msg_unfurl` attachment when
+  the message is forwarded again. We have not looked at the raw API JSON of one
+  of these messages, so the exact server shape is inferred from how it renders.
+  Slack's changelog and the "Forward messages" help article say nothing about it.
+- **The limit of two is a client render limit.** Under the experiment
+  `forward_message_attachments` (sdmp first saw it 2026-10-23 and has recorded it
+  as on since 2026-11-10; the Android flag `android_forward_message_attachments` since
+  2026-11-14), a forward's child attachments render in three groups:
+  - external unfurls, React key prefix `forwarded-attachment`, rendered with their children
+  - message-link unfurls (`is_msg_unfurl: true`), key prefix `forwarded-msg-unfurl`, rendered with `children: undefined`
+  - other attachments, key prefix `forwarded-plain-attachment`, also without children
+
+  So a forwarded message inside a forward is drawn without its own attachments.
+  The client shows two levels: the outer forward and one inner forwarded
+  message. A third level is dropped. This code was already in the client on
+  2026-12-05, so the limit only became visible once the server started nesting.
+  The client counts an attachment as a forwarded message when it has
+  `is_msg_unfurl`, or both `is_share` and `is_forwarded`.
+- **Shape of a forward** (field names from the typed attachment shape in
+  `data/methods.json`): one attachment with `is_msg_unfurl`, `is_share`,
+  `from_url`, `channel_id` and `message_blocks: [{team, channel, ts, message}]`.
+  With nesting, the inner forward should be one more attachment of that kind at
+  `message_blocks[0].message.attachments` (inferred, see above).
+- **For bots that re-forward what users send them.** Calling
+  `chat.shareMessage` on the user's DM message now forwards that DM message,
+  wrapper and all. To forward the message the user meant, read the DM message's
+  `attachments`, take the one with `is_msg_unfurl: true`, and share its
+  `message_blocks[0]` `channel` + `ts` instead (`from_url` has the same
+  permalink). If the bot reads `attachments[0].message_blocks[0].message` to get
+  the text, check whether that message has its own `is_msg_unfurl` attachment
+  and go one level deeper.
+
 ## `chat.postMessage` with Block Kit: review-card gotchas (documented method)
 
 - **Docs:** https://docs.slack.dev/reference/methods/chat.postMessage
