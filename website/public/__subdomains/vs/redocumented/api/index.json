@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "counts": {
-  "total": 2447,
+  "total": 2452,
   "documented": 345,
-  "undocumented": 2102,
-  "not_in_client": 462,
-  "params_observed": 923,
+  "undocumented": 2107,
+  "not_in_client": 463,
+  "params_observed": 929,
   "live_verified_undocumented": 115,
   "params_known": 916,
   "response_known": 712,
-  "own_miner_sourced": 1692
+  "own_miner_sourced": 1697
  },
  "lookup": "https://vs.izie.top/redocumented/api/methods/{name}.json (or .md) for one method's full entry",
  "safety_note_for_agents": "This catalog documents Slack's UNDOCUMENTED/internal API surface for a specific workspace (Hack Club, Enterprise Grid). Calling an undocumented method with params_known=false means you would be guessing params against a real backend with unknown side effects -- do not do this against a real account/token without a human in the loop, and never call anything shaped like a write (*.delete, *.set, *.remove, *.create, *.update, and similar) without explicit human confirmation and a clear understanding of the blast radius, even when params_known=true. 'existence-only' verified does NOT mean 'safe to call' -- it only means the method name is real.",
@@ -68,6 +68,17 @@
    "purpose": "(inferred from name only; see methods/datamine-2026-09.md)",
    "not_in_client": true,
    "params_observed": false
+  },
+  {
+   "name": "activity.feed.sync",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
   },
   {
    "name": "activity.getEntries",
@@ -5790,6 +5801,17 @@
    "params_observed": false
   },
   {
+   "name": "ai.alpha.surfaces.getImage",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
+  },
+  {
    "name": "ai.alpha.surfaces.getSourcesShared",
    "status": "undocumented",
    "verified": "datamine-only (not oracle-tested)",
@@ -10792,7 +10814,7 @@
    "write_shaped": false,
    "purpose": "(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)",
    "not_in_client": false,
-   "params_observed": false
+   "params_observed": true
   },
   {
    "name": "conversations.meetingnotes.unlock",
@@ -10825,7 +10847,7 @@
    "write_shaped": true,
    "purpose": "(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)",
    "not_in_client": false,
-   "params_observed": false
+   "params_observed": true
   },
   {
    "name": "conversations.open",
@@ -15558,6 +15580,17 @@
    "params_observed": false
   },
   {
+   "name": "functions.workflows.adminTasks.deploy",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
    "name": "functions.workflows.channelTasks.list",
    "status": "undocumented",
    "verified": "datamine-only (not oracle-tested)",
@@ -19386,6 +19419,28 @@
    "params_observed": true
   },
   {
+   "name": "salesHome.attentionPreferences.get",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
+   "name": "salesHome.attentionPreferences.set",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": true,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
    "name": "salesHome.auth.list",
    "status": "undocumented",
    "verified": "existence-only",
@@ -22264,7 +22319,7 @@
    "response_known": true,
    "write_shaped": false,
    "purpose": "Slack AI feature permission state",
-   "not_in_client": false,
+   "not_in_client": true,
    "params_observed": false
   },
   {
