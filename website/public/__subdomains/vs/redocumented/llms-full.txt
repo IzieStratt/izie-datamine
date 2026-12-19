@@ -4552,6 +4552,21 @@ The web client's own convert, outside `admin.*`. Arg: `channel`.
 - Bots can only DM people if the app's App Home messages tab is on (`features.app_home.messages_tab_enabled: true` in the manifest). Otherwise `conversations.open` works but `chat.postMessage` fails with `messages_tab_disabled`.
 - Source: mothball repo, github.com/IzieStratt/mothball (`lifecycle.mjs`; it ended up ignoring restrictions, since the bot posts either way).
 
+### `conversations.createChild` — adding people to a DM
+
+[Clack's AddToConversation](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/core/chdetails.go#L204-L227) sends the original
+DM ID as `channel`, comma-separated additional user IDs as `user_ids`, and
+`reason=add-to-mpdm`. It reads the new group DM's ID from `channel.id`.
+
+The [history picker](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/ui/views/details_history.go#L74-L90) controls
+`migrate_history_start_ts`. Clack omits it to share no history, sends
+[the beginning-of-history value](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/core/history_preview.go)
+`0000000000.000001` to share everything, or uses local midnight for today
+or a selected date.
+
+Source only. This describes one client's behavior. Parameter requirements,
+token support and the full response remain unverified. No live call was made.
+
 
 ==============================================================================
 # FILE: https://vs.izie.top/redocumented/docs/methods/datamine-2026-09.md

@@ -10302,11 +10302,11 @@
   {
    "name": "conversations.createChild",
    "status": "undocumented",
-   "verified": "existence-only",
+   "verified": "not-live-tested (source-only, typed but unverified)",
    "params_known": true,
    "response_known": false,
    "write_shaped": true,
-   "purpose": "(inferred from name only; see methods/datamine-2026-09.md)",
+   "purpose": "Create a group DM from an existing DM and additional users, optionally including earlier messages. Clack expects the new conversation in channel. See methods/conversations.md.",
    "not_in_client": false,
    "params_observed": false
   },

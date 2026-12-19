@@ -34145,14 +34145,15 @@
    "name": "conversations.createChild",
    "status": "undocumented",
    "tokens": "unknown - not live-tested",
-   "verified": "existence-only",
-   "purpose": "(inferred from name only; see methods/datamine-2026-09.md)",
+   "verified": "not-live-tested (source-only, typed but unverified)",
+   "purpose": "Create a group DM from an existing DM and additional users, optionally including earlier messages. Clack expects the new conversation in channel. See methods/conversations.md.",
    "source": "3kh0/slack-datamine, build 132396 (committed webpack mining) + IzieStratt/sdmp (own miner)",
    "params_known": true,
    "params": {
     "channel": {
      "required": false,
-     "type": "unknown"
+     "type": "string",
+     "desc": "Original DM ID."
     },
     "migrate_history_end_ts": {
      "required": false,
@@ -34160,14 +34161,21 @@
     },
     "migrate_history_start_ts": {
      "required": false,
-     "type": "unknown"
+     "type": "string",
+     "desc": "Clack omits this for no history and sends 0000000000.000001 for all history."
     },
     "user_ids": {
      "required": false,
-     "type": "unknown"
+     "type": "string",
+     "desc": "Comma-separated IDs of the people to add."
+    },
+    "reason": {
+     "required": false,
+     "type": "string",
+     "desc": "Clack sends add-to-mpdm."
     }
    },
-   "params_source": "3kh0/slack-datamine, build 132697 (captured 2026-09-24 -- newer than the build 132396 this catalog was originally built from; re-mined this session, arg NAMES only, not live-verified, no required/type info available)",
+   "params_source": "3kh0/slack-datamine, build 132697 (captured 2026-09-24 -- newer than the build 132396 this catalog was originally built from; re-mined this session, arg NAMES only, not live-verified, no required/type info available) Clack request and response handling: https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/core/chdetails.go#L204-L227 (source only, requiredness unknown).",
    "response_known": false,
    "response": null,
    "response_source": null,
