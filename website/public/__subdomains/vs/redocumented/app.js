@@ -133,6 +133,7 @@ async function loadDoc(path) {
     }
     marked.setOptions({ gfm: true, breaks: false });
     docEl.innerHTML = marked.parse(text);
+    fixRelativeLinks(path);
     for (const table of docEl.querySelectorAll("table")) {
       const wrap = document.createElement("div");
       wrap.className = "table-scroll";
@@ -152,6 +153,41 @@ async function loadDoc(path) {
     error.className = "error";
     error.textContent = `Couldn't load ${path}: ${err.message}`;
     docEl.appendChild(error);
+  }
+}
+
+// The docs link to each other with paths relative to their own file (`chat.md`,
+// `../methods/drafts.md`). Left as they are, the browser resolves them against the page,
+// not the doc, and they 404. Point .md links at the viewer's own route and other
+// relative links at the file next to the doc.
+function fixRelativeLinks(docPath) {
+  const base = new URL(docPath, "https://doc.invalid/");
+  for (const a of docEl.querySelectorAll("a[href]")) {
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || /^([a-z][a-z0-9+.-]*:|\/)/i.test(href)) continue;
+    const url = new URL(href, base);
+    const file = url.pathname.slice(1);
+    a.setAttribute("href", file.endsWith(".md") ? `#${file}` : file + url.search + url.hash);
+  }
+
+  // In-page links (`#the-fallback-convention`) would replace the route in the address
+  // bar and load a doc of that name. Give headings GitHub-style ids and scroll to them.
+  const seen = new Map();
+  for (const h of docEl.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
+    if (h.id) continue;
+    const slug = h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
+    const n = seen.get(slug) || 0;
+    seen.set(slug, n + 1);
+    h.id = n ? `${slug}-${n}` : slug;
+  }
+  for (const a of docEl.querySelectorAll('a[href^="#"]')) {
+    const id = decodeURIComponent(a.getAttribute("href").slice(1));
+    if (id.includes("/") || id.endsWith(".md")) continue;
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const target = document.getElementById(id);
+      if (target && docEl.contains(target)) target.scrollIntoView();
+    });
   }
 }
 
