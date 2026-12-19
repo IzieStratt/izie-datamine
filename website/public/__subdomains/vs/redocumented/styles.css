@@ -490,7 +490,7 @@ input:focus-visible {
   display: inline-block;
   padding: 6px;
   margin: calc(0.8rem - 6px) -6px -6px;
-  color: #222;
+  color: var(--fg);
   text-decoration: none;
 }
 
@@ -499,15 +499,15 @@ input:focus-visible {
   align-items: center;
   gap: 0.65rem;
   padding: 0.55rem 0.85rem 0.55rem 0.65rem;
-  border: 2px solid #222;
+  border: 2px solid var(--fg);
   border-radius: 0.75rem;
   transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
 .github-link:hover .github-face,
 .github-link:focus-visible .github-face {
-  background: #222;
-  color: #fffdf7;
+  background: var(--fg);
+  color: var(--bg);
   transform: translateY(-2px) rotate(-1deg);
 }
 
@@ -555,3 +555,77 @@ input:focus-visible {
 /* front page */
 .doc .lede { font-size: 1.25rem; }
 .doc .agent-note { margin-top: 2rem; font-size: 0.9rem; color: var(--fg-dim); }
+
+/* The light/dark toggle that /cdn/theme.js prepends to <body>, styled like izie.top's.
+   Unstyled, it sat in the page flow above .shell; body hides overflow, so the bottom of the
+   sidebar and of every page was cut off by the button's height. Fixed in the top-right
+   corner it takes no room in the layout. */
+.theme-toggle {
+  position: fixed;
+  top: 0.4rem;
+  right: 1.25rem;
+  z-index: 25;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.theme-face {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.7rem 0.2rem 0.5rem;
+  border: 2px solid var(--fg);
+  border-radius: 0.75rem;
+  background: var(--bg);
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.theme-toggle:focus-visible .theme-face {
+  background: var(--fg);
+  color: var(--bg);
+  transform: translateY(-2px) rotate(-1deg);
+}
+/* hover only where there is a real pointer, so a tap doesn't leave the face inverted */
+@media (hover: hover) {
+  .theme-toggle:hover .theme-face {
+    background: var(--fg);
+    color: var(--bg);
+    transform: translateY(-2px) rotate(-1deg);
+  }
+}
+.theme-icon {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-face { transition: none; }
+  .theme-toggle:hover .theme-face,
+  .theme-toggle:focus-visible .theme-face { transform: none; }
+}
+/* keep the top of each page clear of the toggle (phones already leave room for the nav button) */
+@media (min-width: 901px) {
+  .doc, .explorer:not([hidden]) { padding-top: 3.5rem; }
+  .doc-search-bar { padding-right: 9rem; }
+  /* the search bar already clears the toggle, so the doc under it keeps its old gap */
+  .doc-search-bar:not([hidden]) ~ .doc { padding-top: 2rem; }
+  /* scrolled to the end, the table's sticky header stays below the toggle */
+  #explorer-table-wrap { max-height: calc(100dvh - 5.5rem); }
+}
+@media (max-width: 900px) {
+  .theme-toggle { top: 0.65rem; right: 0.75rem; }
+  /* icon only on phones; the label stays as the button's accessible name */
+  .theme-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
+  .theme-face { padding: 0.35rem; }
+  /* the open drawer sits above the nav button, which otherwise covers the brand link */
+  .sidebar { z-index: 21; }
+}
