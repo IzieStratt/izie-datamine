@@ -148,8 +148,10 @@ async function loadDoc(path) {
       wrap.appendChild(table);
     }
     // large tables (the master index, the internal-canvas namespace list) get a filter box
-    const rowCount = docEl.querySelectorAll("table tbody tr").length;
-    if (rowCount > 40) {
+    // (only a single table over 40 rows counts, the same test setupTableFilter uses;
+    // several small tables used to show a filter box that matched "0 rows")
+    const bigTable = Array.from(docEl.querySelectorAll("table")).some((t) => t.tBodies[0] && t.tBodies[0].rows.length > 40);
+    if (bigTable) {
       searchBar.hidden = false;
       setupTableFilter();
     }
