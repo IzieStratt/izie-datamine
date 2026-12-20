@@ -34153,7 +34153,7 @@
     "channel": {
      "required": false,
      "type": "string",
-     "desc": "Original DM ID."
+     "desc": "Original DM ID in the Clack request."
     },
     "migrate_history_end_ts": {
      "required": false,
@@ -34167,15 +34167,10 @@
     "user_ids": {
      "required": false,
      "type": "string",
-     "desc": "Comma-separated IDs of the people to add."
-    },
-    "reason": {
-     "required": false,
-     "type": "string",
-     "desc": "Clack sends add-to-mpdm."
+     "desc": "Clack sends comma-separated IDs of the people to add."
     }
    },
-   "params_source": "3kh0/slack-datamine, build 132697 (captured 2026-09-24 -- newer than the build 132396 this catalog was originally built from; re-mined this session, arg NAMES only, not live-verified, no required/type info available) Clack request and response handling: https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/core/chdetails.go#L204-L227 (source only, requiredness unknown).",
+   "params_source": "SDMP mined four argument names from Slack web client build 4b94572146d5 (2026-12-20): https://github.com/IzieStratt/sdmp/blob/6123cf26c17cdc08c8e669458194e4f170cdd0f1/build/api-args.txt. Clack source describes the three annotated request fields but does not establish Slack-side types, requiredness, or a complete schema",
    "response_known": false,
    "response": null,
    "response_source": null,
