@@ -31,6 +31,34 @@ Every outgoing frame is JSON. slack.ts's `send()` adds an incrementing integer `
 | `{"type":"presence_query","ids":["U..."]}` | One `presence_change` event with `presence: "active"|"away"` (batched in `users: [...]` or single `user`). |
 | `{"id":1,"type":"typing","channel":"C..."}` | **Typing indicator**, see below. |
 
+## When realtime updates stop
+
+**The socket closes about five seconds after subscribing.** Clack
+[reported an EOF](https://github.com/some-du6e/clack/commit/bc96431acfe084eef3409d1124766f9e39918dfe)
+after sending a `presence_sub` with roughly 1,000 or more user IDs.
+Reconnecting and replaying the same list can repeat the disconnect.
+Log the number of IDs and the time from subscription to close. Compare
+with a smaller set of distinct IDs, prioritizing people visible on screen.
+[Clack caps the outgoing list at 900](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/slack/rtm.go#L949-L954).
+People left out of that list may have stale presence. The threshold is an
+observation from one client, not a published Slack limit.
+
+**Updates stop after repeated laptop sleeps.** In [an older Clack retry
+loop](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/slack/rtm.go#L208-L216),
+the clock used to measure connection lifetime paused during Mac sleep.
+A socket open for an hour could look short-lived on wake. After eight
+such failures the client stopped reconnecting entirely.
+
+Check whether the client still attempts a dial. Track socket open, Slack's
+`hello`, and disconnect separately. Clack now [bounds the wait for
+`hello`](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/slack/rtm.go#L558-L569)
+and [keeps retrying with backoff](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/slack/rtm.go#L206-L295)
+while the session is active. It resets the failure count after 15 seconds
+of uptime following `hello`, so a slow handshake alone cannot reset it.
+
+These are Clack source and incident notes. Neither failure was reproduced
+against a live workspace for this write-up.
+
 ## Typing
 
 **Receiving:** event `{"type":"user_typing","channel":"C...","user":"U..."}` (typed as `UserTypingEvent` in slack.ts, `src/receivers/rtm.ts` around line 351; listed in its event-type list around line 418). It is emitted like any other RTM event.

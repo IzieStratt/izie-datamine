@@ -935,7 +935,7 @@ conversations.convertToPrivate	undocumented	existence-only	params	-	-	write	(inf
 conversations.convertToPublic	undocumented	live-verified	params	-	-	write	The web client's own private-to-public convert (the non-admin.* path); needs the enterprise-level token on Grid. See methods/conversations.md.
 conversations.coreProdAIPrototype	undocumented	existence-only	-	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 conversations.create	documented	docs-only	params	-	-	write	Initiates a public or private channel-based conversation
-conversations.createChild	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
+conversations.createChild	undocumented	not-live-tested (source-only, typed but unverified)	params	-	-	write	Create a group DM from an existing DM and additional users, optionally including earlier messages. Clack expects the new conversation in channel. See methods/conversations.md.
 conversations.createFromDmMpdm	undocumented	existence-only	-	observed	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 conversations.createFromMessage	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 conversations.declineSharedInvite	documented	docs-only	params	-	-	-	Declines a Slack Connect channel invite.
