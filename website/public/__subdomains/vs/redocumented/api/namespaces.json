@@ -3117,6 +3117,14 @@
  "sfdc.webToLeads": [
   "sfdc.webToLeads.updateSettings"
  ],
+ "share": [
+  "share.alt_card",
+  "share.alt_player",
+  "share.class",
+  "share.hall_of_fame",
+  "share.player_one_caps",
+  "share.replay"
+ ],
  "share.prompts": [
   "share.prompts.add",
   "share.prompts.checkAttachedSkills",

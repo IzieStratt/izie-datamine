@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "counts": {
-  "total": 2452,
+  "total": 2458,
   "documented": 345,
-  "undocumented": 2107,
+  "undocumented": 2113,
   "not_in_client": 463,
   "params_observed": 929,
   "live_verified_undocumented": 115,
   "params_known": 916,
   "response_known": 712,
-  "own_miner_sourced": 1697
+  "own_miner_sourced": 1703
  },
  "methods": [
   {
@@ -37445,6 +37445,14 @@
     "approvals": {
      "sites": 1,
      "type": "unknown"
+    },
+    "channelId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "isStackable": {
+     "sites": 1,
+     "type": "boolean"
     },
     "reason": {
      "sites": 1,
@@ -77623,6 +77631,96 @@
    "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
   },
   {
+   "name": "share.alt_card",
+   "status": "undocumented",
+   "tokens": "unknown - not live-tested",
+   "verified": "datamine-only (not oracle-tested)",
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "source": "IzieStratt/sdmp (own miner), first seen in client build 4b94572146d5",
+   "params_known": false,
+   "params": null,
+   "params_source": null,
+   "response_known": false,
+   "response": null,
+   "response_source": null,
+   "datamine": {
+    "first_build": "4b94572146d5",
+    "first_seen": "2026-12-20"
+   }
+  },
+  {
+   "name": "share.alt_player",
+   "status": "undocumented",
+   "tokens": "unknown - not live-tested",
+   "verified": "datamine-only (not oracle-tested)",
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "source": "IzieStratt/sdmp (own miner), first seen in client build 4b94572146d5",
+   "params_known": false,
+   "params": null,
+   "params_source": null,
+   "response_known": false,
+   "response": null,
+   "response_source": null,
+   "datamine": {
+    "first_build": "4b94572146d5",
+    "first_seen": "2026-12-20"
+   }
+  },
+  {
+   "name": "share.class",
+   "status": "undocumented",
+   "tokens": "unknown - not live-tested",
+   "verified": "datamine-only (not oracle-tested)",
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "source": "IzieStratt/sdmp (own miner), first seen in client build 4b94572146d5",
+   "params_known": false,
+   "params": null,
+   "params_source": null,
+   "response_known": false,
+   "response": null,
+   "response_source": null,
+   "datamine": {
+    "first_build": "4b94572146d5",
+    "first_seen": "2026-12-20"
+   }
+  },
+  {
+   "name": "share.hall_of_fame",
+   "status": "undocumented",
+   "tokens": "unknown - not live-tested",
+   "verified": "datamine-only (not oracle-tested)",
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "source": "IzieStratt/sdmp (own miner), first seen in client build 4b94572146d5",
+   "params_known": false,
+   "params": null,
+   "params_source": null,
+   "response_known": false,
+   "response": null,
+   "response_source": null,
+   "datamine": {
+    "first_build": "4b94572146d5",
+    "first_seen": "2026-12-20"
+   }
+  },
+  {
+   "name": "share.player_one_caps",
+   "status": "undocumented",
+   "tokens": "unknown - not live-tested",
+   "verified": "datamine-only (not oracle-tested)",
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "source": "IzieStratt/sdmp (own miner), first seen in client build 4b94572146d5",
+   "params_known": false,
+   "params": null,
+   "params_source": null,
+   "response_known": false,
+   "response": null,
+   "response_source": null,
+   "datamine": {
+    "first_build": "4b94572146d5",
+    "first_seen": "2026-12-20"
+   }
+  },
+  {
    "name": "share.prompts.add",
    "status": "undocumented",
    "tokens": "unknown",
@@ -77779,6 +77877,24 @@
     }
    },
    "params_observed_other_source": "Argument names seen at call sites in the locally installed Slack 4.53.304 web client (a.slack-edge.com gantry-v2 chunks carved from this Mac's Service Worker cache), mined 2026-12-15. They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, may include fetcher options that are not wire params, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key, counting duplicate cached builds. See methods/local-client-static-2026-12.md."
+  },
+  {
+   "name": "share.replay",
+   "status": "undocumented",
+   "tokens": "unknown - not live-tested",
+   "verified": "datamine-only (not oracle-tested)",
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "source": "IzieStratt/sdmp (own miner), first seen in client build 4b94572146d5",
+   "params_known": false,
+   "params": null,
+   "params_source": null,
+   "response_known": false,
+   "response": null,
+   "response_source": null,
+   "datamine": {
+    "first_build": "4b94572146d5",
+    "first_seen": "2026-12-20"
+   }
   },
   {
    "name": "sharedInvites.accept",
@@ -94624,8 +94740,8 @@
   }
  },
  "datamine_latest_build": {
-  "build": "5099b238df8e",
-  "captured": "2026-12-19",
+  "build": "b3f408be33ac",
+  "captured": "2026-12-20",
   "note": "3kh0/slack-datamine mines only the chunks Slack serves to one logged-in client; 12 gantry-v2 chunks fail to download, so the latest build lists far fewer methods than older ones. \"removed\" means absent from that build, not necessarily gone server-side."
  }
 }
