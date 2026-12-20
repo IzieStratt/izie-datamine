@@ -195,6 +195,12 @@ The web client's own convert, outside `admin.*`. Arg: `channel`.
 
 ### `conversations.createChild` — adding people to a DM
 
+[SDMP’s Slack web-client snapshot](https://github.com/IzieStratt/sdmp/blob/6123cf26c17cdc08c8e669458194e4f170cdd0f1/build/api-args.txt)
+(build `4b94572146d5`, 2026-12-20) independently found `channel`, `user_ids`,
+`migrate_history_start_ts`, and `migrate_history_end_ts`. That is evidence for the
+argument names only, not which are required. The snapshot does not list `reason`;
+that field and the history choices below are observations from Clack’s source.
+
 [Clack's AddToConversation](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/core/chdetails.go#L204-L227) sends the original
 DM ID as `channel`, comma-separated additional user IDs as `user_ids`, and
 `reason=add-to-mpdm`. It reads the new group DM's ID from `channel.id`.
@@ -205,5 +211,7 @@ The [history picker](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051
 `0000000000.000001` to share everything, or uses local midnight for today
 or a selected date.
 
-Source only. This describes one client's behavior. Parameter requirements,
-token support and the full response remain unverified. No live call was made.
+Source only. Neither source establishes what Slack accepts from other callers.
+Check the history-sharing choice before adding people: the new participants
+may receive earlier messages. No live call was made; parameter requirements,
+token support and the full response remain unverified.

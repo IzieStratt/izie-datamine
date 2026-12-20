@@ -33,15 +33,16 @@ Every outgoing frame is JSON. slack.ts's `send()` adds an incrementing integer `
 
 ## When realtime updates stop
 
-**The socket closes about five seconds after subscribing.** Clack
-[reported an EOF](https://github.com/some-du6e/clack/commit/bc96431acfe084eef3409d1124766f9e39918dfe)
-after sending a `presence_sub` with roughly 1,000 or more user IDs.
-Reconnecting and replaying the same list can repeat the disconnect.
-Log the number of IDs and the time from subscription to close. Compare
-with a smaller set of distinct IDs, prioritizing people visible on screen.
-[Clack caps the outgoing list at 900](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/slack/rtm.go#L949-L954).
-People left out of that list may have stale presence. The threshold is an
-observation from one client, not a published Slack limit.
+**The socket closes shortly after a large presence subscription.** SDMP’s
+[Slack web-client snapshot](https://github.com/IzieStratt/sdmp/blob/6123cf26c17cdc08c8e669458194e4f170cdd0f1/build/rtm-outgoing.txt)
+(build `4b94572146d5`, 2026-12-20) confirms the `presence_sub` frame carries an
+`ids` field. That does not establish a server limit or disconnect behavior.
+Clack observed disconnects with large lists. To diagnose your own client,
+log the count of subscribed IDs and the time from subscription to close.
+Subscribe to a smaller set of distinct IDs, prioritizing people visible on screen.
+[Clack caps the outgoing list at 900](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/slack/rtm.go#L949-L954)
+as a client workaround, not a Slack guarantee. People left out of that list
+may have stale presence.
 
 **Updates stop after repeated laptop sleeps.** In [an older Clack retry
 loop](https://github.com/some-du6e/clack/blob/8e016fd71586ad6b051d6a1390c511b25f39818c/internal/slack/rtm.go#L208-L216),
