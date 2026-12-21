@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "counts": {
   "total": 2458,
   "documented": 345,
@@ -32064,13 +32064,17 @@
     "first_seen": "2026-11-17"
    },
    "params_observed": {
+    "cursor": {
+     "sites": 1,
+     "type": "unknown"
+    },
     "expectedErrors": {
      "sites": 1,
      "type": "array"
     },
     "limit": {
      "sites": 1,
-     "type": "number"
+     "type": "unknown"
     },
     "name": {
      "sites": 1,
@@ -94740,8 +94744,8 @@
   }
  },
  "datamine_latest_build": {
-  "build": "b3f408be33ac",
-  "captured": "2026-12-20",
+  "build": "c37df92d4da9",
+  "captured": "2026-12-21",
   "note": "3kh0/slack-datamine mines only the chunks Slack serves to one logged-in client; 12 gantry-v2 chunks fail to download, so the latest build lists far fewer methods than older ones. \"removed\" means absent from that build, not necessarily gone server-side."
  }
 }
