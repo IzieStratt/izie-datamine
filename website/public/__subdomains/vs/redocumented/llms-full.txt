@@ -792,8 +792,8 @@ than adding a new mechanism.
 
 # Block Kit — every block type, including undocumented ones
 
-Slack's [Block Kit reference](https://docs.slack.dev/reference/block-kit/blocks) lists 20 block
-types. Slack's web client registers **108** renderers
+Slack's [Block Kit reference](https://docs.slack.dev/reference/block-kit/blocks) lists 24 block
+types (as of 2026-12-22). Slack's web client registers **108** renderers
 (blocks, elements and rich-text types) and its `prototype` block hides about 20 more unreleased blocks
 behind experiments. Several of the hidden ones are accepted by
 `chat.postMessage` and render normally, and Block Kit Builder will preview them (that is where
@@ -821,13 +821,13 @@ not at all) on mobile. Always send a `text` fallback with the message.
 |---|---|---|
 | `actions`, `alert`, `card`, `carousel`, `container`, `context`, `context_actions`, `data_table`, `divider`, `file`, `header`, `image`, `input`, `markdown`, `plan`, `rich_text`, `section`, `table`, `task_card`, `video` | documented | In the official reference. |
 | `question` | documented 2026-12-21 | [Official page](https://docs.slack.dev/reference/block-kit/blocks/question-block) published 2026-12-21; it was in the web client's block-type enum from 2026-11-24. What the client does beyond the docs: [below](#question-what-the-client-does-beyond-the-docs). |
+| `auth_provider`, `data_visualization`, `layout` | documented by 2026-12-22 | Now in the official reference: [`auth_provider`](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block), [`data_visualization`](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block), [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block). The schema, decoded fields and live tests further down are from before that; where they differ, go by Slack's page. |
 | `call` | semi-documented | Only mentioned in the [Calls API docs](https://docs.slack.dev/apis/web-api/using-the-calls-api). Schema below. |
 | `callout` | undocumented, schema known | Colored card wrapping other blocks. |
 | `canvas_table` | undocumented, schema known | Table whose cells are blocks. Broken on mobile. |
 | `channel_section` / `channel_set` | undocumented, schema known | Sidebar channel-section share card. |
 | `condition` | undocumented, schema known | Renders different blocks per client/team. Not on Android. |
 | `contact_card` | undocumented, schema known | User card. |
-| `data_visualization` | undocumented, schema known | Pie / bar / line / area charts. |
 | `event` | undocumented, schema known | Calendar event (Google/Outlook integration). |
 | `fallback_canary` | undocumented, schema known | Always fails, so always renders its `fallback`. |
 | `loading` | undocumented, schema known | Loading spinner, no fields. |
@@ -835,7 +835,7 @@ not at all) on mobile. Always send a `text` fallback with the message.
 | `share_prompt` | undocumented, schema known | AI-agent prompt share card. |
 | `share_shortcut` | undocumented, schema known | Workflow share card. |
 | `timeline` | undocumented, schema known | Slackbot "used N tools" timeline. |
-| `attachment_reference`, `auth_provider`, `layout`, `mcp_app`, `page`, `prototype`, `related_automation_decorator`, `salesforce_record_card`, `search_top_results`, `share_skill`, `share_workflow` | undocumented, fields decoded | Fields read from the client's components; see [decoded from the client](#decoded-from-the-client). |
+| `attachment_reference`, `mcp_app`, `page`, `prototype`, `related_automation_decorator`, `salesforce_record_card`, `search_top_results`, `share_skill`, `share_workflow` | undocumented, fields decoded | Fields read from the client's components; see [decoded from the client](#decoded-from-the-client). |
 | `message`, `canvas` | undocumented, name only | `message` renders a stored message; `canvas` is a rich-text element, not a top-level block. |
 | `error`, `expandable`, `group`, `sticker` | in the type enum, no renderer | Listed in the client's block-type enum but nothing registers a renderer in build `2bdd7e246c53` (`sticker` had one in an earlier cached build). |
 
