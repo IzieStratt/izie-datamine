@@ -1,7 +1,7 @@
 # Block Kit — every block type, including undocumented ones
 
-Slack's [Block Kit reference](https://docs.slack.dev/reference/block-kit/blocks) lists 20 block
-types. Slack's web client registers **108** renderers
+Slack's [Block Kit reference](https://docs.slack.dev/reference/block-kit/blocks) lists 24 block
+types (as of 2026-12-22). Slack's web client registers **108** renderers
 (blocks, elements and rich-text types) and its `prototype` block hides about 20 more unreleased blocks
 behind experiments. Several of the hidden ones are accepted by
 `chat.postMessage` and render normally, and Block Kit Builder will preview them (that is where
@@ -28,13 +28,14 @@ not at all) on mobile. Always send a `text` fallback with the message.
 | Block | Status | Notes |
 |---|---|---|
 | `actions`, `alert`, `card`, `carousel`, `container`, `context`, `context_actions`, `data_table`, `divider`, `file`, `header`, `image`, `input`, `markdown`, `plan`, `rich_text`, `section`, `table`, `task_card`, `video` | documented | In the official reference. |
+| `question` | documented 2026-12-21 | [Official page](https://docs.slack.dev/reference/block-kit/blocks/question-block) published 2026-12-21; it was in the web client's block-type enum from 2026-11-24. What the client does beyond the docs: [below](#question-what-the-client-does-beyond-the-docs). |
+| `auth_provider`, `data_visualization`, `layout` | documented by 2026-12-22 | Now in the official reference: [`auth_provider`](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block), [`data_visualization`](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block), [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block). The schema, decoded fields and live tests further down are from before that; where they differ, go by Slack's page. |
 | `call` | semi-documented | Only mentioned in the [Calls API docs](https://docs.slack.dev/apis/web-api/using-the-calls-api). Schema below. |
 | `callout` | undocumented, schema known | Colored card wrapping other blocks. |
 | `canvas_table` | undocumented, schema known | Table whose cells are blocks. Broken on mobile. |
 | `channel_section` / `channel_set` | undocumented, schema known | Sidebar channel-section share card. |
 | `condition` | undocumented, schema known | Renders different blocks per client/team. Not on Android. |
 | `contact_card` | undocumented, schema known | User card. |
-| `data_visualization` | undocumented, schema known | Pie / bar / line / area charts. |
 | `event` | undocumented, schema known | Calendar event (Google/Outlook integration). |
 | `fallback_canary` | undocumented, schema known | Always fails, so always renders its `fallback`. |
 | `loading` | undocumented, schema known | Loading spinner, no fields. |
@@ -42,7 +43,7 @@ not at all) on mobile. Always send a `text` fallback with the message.
 | `share_prompt` | undocumented, schema known | AI-agent prompt share card. |
 | `share_shortcut` | undocumented, schema known | Workflow share card. |
 | `timeline` | undocumented, schema known | Slackbot "used N tools" timeline. |
-| `attachment_reference`, `auth_provider`, `layout`, `mcp_app`, `page`, `prototype`, `related_automation_decorator`, `salesforce_record_card`, `search_top_results`, `share_skill`, `share_workflow` | undocumented, fields decoded | Fields read from the client's components; see [decoded from the client](#decoded-from-the-client). |
+| `attachment_reference`, `mcp_app`, `page`, `prototype`, `related_automation_decorator`, `salesforce_record_card`, `search_top_results`, `share_skill`, `share_workflow` | undocumented, fields decoded | Fields read from the client's components; see [decoded from the client](#decoded-from-the-client). |
 | `message`, `canvas` | undocumented, name only | `message` renders a stored message; `canvas` is a rich-text element, not a top-level block. |
 | `error`, `expandable`, `group`, `sticker` | in the type enum, no renderer | Listed in the client's block-type enum but nothing registers a renderer in build `2bdd7e246c53` (`sticker` had one in an earlier cached build). |
 
@@ -257,7 +258,7 @@ candidate only renders when its experiment is on for the viewer: `block_kit_reva
 | `mcp_app` | N | as the `mcp_app` block |
 | `widget` | N | `widget_id`, `title`, `status`, `created_by`, `cards`, `version`, `display_mode` (`inline` / `compact` / `full`) |
 | `agent_permissions_card` | – | `title`, `body`, `disclaimer`, `actions`, `icon`, `show_confirm_dialog`, `container_id` |
-| `ask_user_question` | N | `questions`, `submitted`, `answers`, `answered_by` |
+| `ask_user_question` | N | the [`question`](#question-what-the-client-does-beyond-the-docs) block's fields; same renderer |
 | `answer_comparison` | – | `answers`, `child_blocks`, `is_generating`, `is_read_only` |
 | `form_card` | – | `title`, `child_blocks`, `accessibility_label` |
 | `slide_template_picker` | – | `title`, `template_options`, `default_template_id`, `child_blocks` |
@@ -265,6 +266,82 @@ candidate only renders when its experiment is on for the viewer: `block_kit_reva
 | `checklist` | N | `title`, `element`, `group_completed_items`, `show_progress` |
 | `today_item` | – | `child_blocks` (rendered as-is; nothing if empty) |
 | `slackbot_onboarding_guided` | – | Slackbot's guided-onboarding flow |
+
+## `question`: what the client does beyond the docs
+
+Slack published the [question block page](https://docs.slack.dev/reference/block-kit/blocks/question-block)
+on 2026-12-21 (announced in the Hack Club Slack that day). The client had it weeks earlier. Read
+from the web client's `ask-user-question-block` chunk, unchanged between builds `2b33e0140189`
+(2026-12-21) and `24180ff42251` (2026-12-22); not live-posted.
+
+**When it showed up** (sdmp's `history.tsv`; rows marked *since* are the first day sdmp kept that
+list, so the thing may be older):
+
+| Date | What |
+|---|---|
+| since 2026-10-23 | `AskUserQuestionBlock` component (in sdmp's component list until 12-13; it now lives in a lazy chunk the list doesn't name) |
+| 2026-11-12 | experiment `ask_user_question_desktop_copy` (in sdmp's own list until 11-20, in the upstream list until 12-03) |
+| since 2026-11-14 | Android feature flag `android_ask_user_question_block` |
+| since 2026-11-20 | `prototype` candidate `ask_user_question`, gated by `bk_prototype_next` |
+| 2026-11-24 | `question` added to the client's block-type enum |
+| 2026-12-05 | a screenshot of it rendering was posted in the Hack Club Slack |
+| 2026-12-21 | official docs page |
+
+Android also ships the block's strings (`block_kit_ask_user_question_*`: "Other…", "Type your
+answer…", "No answer", "Question 1 of 3").
+
+**Two ways in, one renderer.** `{ "type": "question" }` is registered with no experiment gate.
+`{ "type": "prototype", "candidate_type": "ask_user_question" }` renders the same component, but
+only with `bk_prototype_next` on, and `chat.postMessage` rejects `prototype` (see the
+[live tests](#live-tested-with-chatpostmessage-2026-11-18)). sdmp missed the `question`
+registration until 2026-12-22, because it names its type through the enum
+(`{type:a.WP.question}`) rather than a string.
+
+**Fields the client reads.** `block_id`; per question `question`, `header`, `multi_select`
+(only `true` counts) and `options`; per option `label`, `description`, `preview`; then
+`submitted` (only `true`), `answers` and `answered_by` (only if it is a string). From `answers`
+the client reads just `question` and `answer`: the `header`, `selected_options` and `other_text`
+Slack stores are not used for display. The client checks none of the documented limits (10
+questions, 2 to 10 options, text lengths); those are the API's job.
+
+**Behaviour the docs don't mention:**
+
+- **Other** takes up to 2,000 characters. A longer paste is cut, and screen readers hear "Your
+  answer was shortened to 2000 characters". Next and Submit stay disabled while Other is picked
+  with blank text.
+- **Multi-select plus Other** sends both, Other last: `"Unit tests, Smoke tests, Other: lint"`.
+- **Going back.** With more than one question, a pager shows "2 of 3" with previous and next
+  arrows. Earlier answers can be changed; next only goes as far as the furthest question reached.
+  The left and right arrow keys page too, except while a single-select option has focus or you
+  are typing in Other or a preview.
+- **Keys.** Single-select: the letter after the last option is Other, and the arrow keys move
+  round the list (Other included) and select as they go. Enter on an option picks it and moves on,
+  or submits on the last question; Enter on Other opens its text box. Multi-select has no
+  letters; Enter moves on once something is ticked.
+- **Skip** on the last question submits.
+- **Drafts.** Unsent answers are kept in memory per channel, message, view and `block_id`, for
+  the 50 most recent blocks. They survive scrolling away or switching channels, not a reload, and
+  are cleared once the block comes back `submitted`.
+- **Read-only.** When the message is shown as a copy, or the client can't send actions from where
+  it is shown, the questions can be browsed but the last question's Skip and Submit do nothing.
+- **After Submit** the client shows the answered summary right away, before Slack updates the
+  message. Skipped answers show as a dash, and "Answered by {name}" only appears once the user's
+  name is known.
+- **Failed submits.** Only with the `agent_whispers` or `agent_whispers_pilot_rollout` experiment
+  on does a failed action bring the questions back with an error: "This question was already
+  answered." for `already_answered`, "This private message is no longer available." for
+  `whisper_not_available`, the raw error code for anything else, or "Your answers weren't sent.
+  Try again." with no code. With both off, the answered summary stays and the user isn't told.
+- **Slack's desktop assistant (Singer)** shows an open question block from Slackbot or another
+  agent as a card when it has up to 4 questions with up to 8 options each; otherwise it points
+  you to the message. The card cuts long text (question 360 characters, header 60, label 80,
+  description 160), leaves out `preview`, and sends the same `ask_user_question_submit` action
+  with `text` "Send" instead of "Submit". It then also posts your answers as a message in the
+  conversation, even if the action failed.
+
+**Not checked:** whether `chat.postMessage` accepts `question` from every token type, and whether
+it renders in modals or Home tabs. The docs only say messages, and the answer always arrives as
+`block_actions`.
 
 ## Live-tested with `chat.postMessage` (2026-11-18)
 
