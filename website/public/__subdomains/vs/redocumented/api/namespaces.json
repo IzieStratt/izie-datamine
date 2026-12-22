@@ -791,7 +791,9 @@
   "ai.alpha.slackbot.skills.files.update"
  ],
  "ai.alpha.slackbot.tasks": [
-  "ai.alpha.slackbot.tasks.getColleagueAdoption"
+  "ai.alpha.slackbot.tasks.getColleagueAdoption",
+  "ai.alpha.slackbot.tasks.getOutOfOfficeRecap",
+  "ai.alpha.slackbot.tasks.setOutOfOfficeRecap"
  ],
  "ai.alpha.slackbot.voices": [
   "ai.alpha.slackbot.voices.list"
@@ -2774,7 +2776,9 @@
   "salesHome.admin.validateEmails"
  ],
  "salesHome.attentionPreferences": [
+  "salesHome.attentionPreferences.addPrioritizedRecord",
   "salesHome.attentionPreferences.get",
+  "salesHome.attentionPreferences.removePrioritizedRecord",
   "salesHome.attentionPreferences.set"
  ],
  "salesHome.auth": [
@@ -3281,6 +3285,9 @@
  "slackbot.suggestions": [
   "slackbot.suggestions.list",
   "slackbot.suggestions.listForDesktop"
+ ],
+ "slackbot.yearbook": [
+  "slackbot.yearbook.setUpOffer"
  ],
  "slides": [
   "slides.addAttachment",
