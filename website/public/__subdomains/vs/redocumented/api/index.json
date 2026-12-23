@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "counts": {
-  "total": 2463,
+  "total": 2466,
   "documented": 345,
-  "undocumented": 2118,
-  "not_in_client": 463,
-  "params_observed": 935,
+  "undocumented": 2121,
+  "not_in_client": 460,
+  "params_observed": 938,
   "live_verified_undocumented": 115,
   "params_known": 916,
   "response_known": 712,
-  "own_miner_sourced": 1708
+  "own_miner_sourced": 1714
  },
  "lookup": "https://vs.izie.top/redocumented/api/methods/{name}.json (or .md) for one method's full entry",
  "safety_note_for_agents": "This catalog documents Slack's UNDOCUMENTED/internal API surface for a specific workspace (Hack Club, Enterprise Grid). Calling an undocumented method with params_known=false means you would be guessing params against a real backend with unknown side effects -- do not do this against a real account/token without a human in the loop, and never call anything shaped like a write (*.delete, *.set, *.remove, *.create, *.update, and similar) without explicit human confirmation and a clear understanding of the blast radius, even when params_known=true. 'existence-only' verified does NOT mean 'safe to call' -- it only means the method name is real.",
@@ -4510,6 +4510,17 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
+   "name": "ai.alpha.digest.optOut",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
    "not_in_client": false,
    "params_observed": true
   },
@@ -12705,7 +12716,7 @@
    "response_known": true,
    "write_shaped": false,
    "purpose": "(inferred from name only; see methods/datamine-2026-09.md)",
-   "not_in_client": true,
+   "not_in_client": false,
    "params_observed": false
   },
   {
@@ -12749,7 +12760,7 @@
    "response_known": true,
    "write_shaped": true,
    "purpose": "(inferred from name only; see methods/datamine-2026-09.md)",
-   "not_in_client": true,
+   "not_in_client": false,
    "params_observed": false
   },
   {
@@ -12771,7 +12782,7 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(inferred from name only; see methods/datamine-2026-09.md)",
-   "not_in_client": true,
+   "not_in_client": false,
    "params_observed": false
   },
   {
@@ -15985,6 +15996,28 @@
    "purpose": "(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)",
    "not_in_client": false,
    "params_observed": false
+  },
+  {
+   "name": "functions.workflows.versions.info",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
+   "name": "functions.workflows.versions.list",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": true
   },
   {
    "name": "gif.featured",
