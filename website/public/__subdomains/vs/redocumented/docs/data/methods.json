@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "counts": {
-  "total": 2466,
+  "total": 2467,
   "documented": 345,
-  "undocumented": 2121,
+  "undocumented": 2122,
   "not_in_client": 460,
   "params_observed": 938,
   "live_verified_undocumented": 115,
   "params_known": 916,
   "response_known": 712,
-  "own_miner_sourced": 1714
+  "own_miner_sourced": 1715
  },
  "methods": [
   {
@@ -14258,6 +14258,10 @@
     "first_seen": "2026-06-02"
    },
    "params_observed": {
+    "reason": {
+     "sites": 5,
+     "type": "unknown"
+    },
     "avatarTempId": {
      "sites": 2,
      "type": "unknown"
@@ -14274,6 +14278,10 @@
      "sites": 2,
      "type": "unknown"
     },
+    "messageTs": {
+     "sites": 2,
+     "type": "unknown"
+    },
     "model": {
      "sites": 2,
      "type": "unknown"
@@ -14286,23 +14294,39 @@
      "sites": 2,
      "type": "unknown"
     },
-    "reason": {
-     "sites": 2,
-     "type": "string"
-    },
     "tools": {
      "sites": 2,
+     "type": "unknown"
+    },
+    "actionId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "appId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "canvasId": {
+     "sites": 1,
      "type": "unknown"
     },
     "channelId": {
      "sites": 1,
      "type": "unknown"
     },
-    "scrollmark": {
+    "container": {
      "sites": 1,
      "type": "unknown"
     },
-    "threadKey": {
+    "dmChannelId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "invocationId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "suite": {
      "sites": 1,
      "type": "unknown"
     },
@@ -14360,19 +14384,63 @@
     "first_seen": "2026-11-24"
    },
    "params_observed": {
+    "reason": {
+     "sites": 4,
+     "type": "unknown"
+    },
     "agentType": {
-     "sites": 1,
+     "sites": 2,
      "type": "unknown"
     },
     "description": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "response": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "sessionId": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "tools": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "groupByValue": {
      "sites": 1,
      "type": "unknown"
     },
-    "reason": {
+    "includeAutomatedTriggers": {
      "sites": 1,
-     "type": "string"
+     "type": "unknown"
     },
-    "tools": {
+    "isFirst": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "itemId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "provider": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "query": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "recordKey": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "skipApi": {
+     "sites": 1,
+     "type": "boolean"
+    },
+    "strictExposureRules": {
      "sites": 1,
      "type": "unknown"
     }
@@ -14431,51 +14499,39 @@
     "first_seen": "2026-06-02"
    },
    "params_observed": {
-    "reason": {
-     "sites": 5,
+    "channelId": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "emails": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "googleFileContext": {
+     "sites": 2,
      "type": "unknown"
     },
     "instructions": {
      "sites": 2,
      "type": "unknown"
     },
-    "messageTs": {
+    "inviteSource": {
      "sites": 2,
      "type": "unknown"
     },
-    "actionId": {
-     "sites": 1,
+    "inviteType": {
+     "sites": 2,
      "type": "unknown"
     },
-    "appId": {
-     "sites": 1,
+    "reason": {
+     "sites": 2,
+     "type": "string"
+    },
+    "targetTeamId": {
+     "sites": 2,
      "type": "unknown"
     },
-    "canvasId": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "channelId": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "container": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "dmChannelId": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "invocationId": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "suite": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "windowId": {
+    "additionalChannelIds": {
      "sites": 1,
      "type": "unknown"
     }
@@ -14629,11 +14685,7 @@
     "first_seen": "2026-06-02"
    },
    "params_observed": {
-    "reason": {
-     "sites": 4,
-     "type": "unknown"
-    },
-    "context": {
+    "discardChannelId": {
      "sites": 2,
      "type": "unknown"
     },
@@ -14665,31 +14717,19 @@
      "sites": 2,
      "type": "unknown"
     },
-    "query": {
+    "reason": {
      "sites": 2,
-     "type": "unknown"
+     "type": "string"
     },
-    "querySessionId": {
-     "sites": 2,
-     "type": "unknown"
-    },
-    "searchSessionId": {
-     "sites": 2,
-     "type": "unknown"
-    },
-    "columnId": {
+    "canvasId": {
      "sites": 1,
      "type": "unknown"
     },
-    "listId": {
+    "dmChannelId": {
      "sites": 1,
      "type": "unknown"
     },
-    "page": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "preventQueryRewrite": {
+    "messageTs": {
      "sites": 1,
      "type": "unknown"
     }
@@ -14714,6 +14754,14 @@
     "first_seen": "2026-06-02"
    },
    "params_observed": {
+    "reason": {
+     "sites": 8,
+     "type": "string"
+    },
+    "suite": {
+     "sites": 6,
+     "type": "unknown"
+    },
     "app": {
      "sites": 2,
      "type": "unknown"
@@ -14722,31 +14770,11 @@
      "sites": 2,
      "type": "unknown"
     },
-    "channelId": {
-     "sites": 2,
-     "type": "unknown"
-    },
     "effort": {
      "sites": 2,
      "type": "unknown"
     },
-    "emails": {
-     "sites": 2,
-     "type": "unknown"
-    },
-    "googleFileContext": {
-     "sites": 2,
-     "type": "unknown"
-    },
     "instructions": {
-     "sites": 2,
-     "type": "unknown"
-    },
-    "inviteSource": {
-     "sites": 2,
-     "type": "unknown"
-    },
-    "inviteType": {
      "sites": 2,
      "type": "unknown"
     },
@@ -14766,20 +14794,8 @@
      "sites": 2,
      "type": "unknown"
     },
-    "reason": {
-     "sites": 2,
-     "type": "string"
-    },
-    "targetTeamId": {
-     "sites": 2,
-     "type": "unknown"
-    },
     "tools": {
      "sites": 2,
-     "type": "unknown"
-    },
-    "additionalChannelIds": {
-     "sites": 1,
      "type": "unknown"
     }
    },
@@ -15841,10 +15857,6 @@
     "teamId": {
      "sites": 1,
      "type": "unknown"
-    },
-    "view": {
-     "sites": 1,
-     "type": "unknown"
     }
    },
    "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
@@ -16315,10 +16327,6 @@
     "first_seen": "2026-06-02"
    },
    "params_observed": {
-    "reason": {
-     "sites": 4,
-     "type": "unknown"
-    },
     "hasError": {
      "sites": 3,
      "type": "unknown"
@@ -16327,16 +16335,8 @@
      "sites": 3,
      "type": "unknown"
     },
-    "agentResponseMode": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "botUserId": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "channelId": {
-     "sites": 1,
+    "reason": {
+     "sites": 3,
      "type": "unknown"
     },
     "href": {
@@ -16356,10 +16356,6 @@
      "type": "unknown"
     },
     "teamId": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "threadTs": {
      "sites": 1,
      "type": "unknown"
     },
@@ -16600,7 +16596,7 @@
    },
    "params_observed": {
     "reason": {
-     "sites": 15,
+     "sites": 14,
      "type": "unknown"
     },
     "channelId": {
@@ -16687,10 +16683,6 @@
      "sites": 1,
      "type": "unknown"
     },
-    "channelSectionId": {
-     "sites": 1,
-     "type": "unknown"
-    },
     "datasourceId": {
      "sites": 1,
      "type": "unknown"
@@ -16702,10 +16694,6 @@
     "deleted": {
      "sites": 1,
      "type": "unknown"
-    },
-    "doNotDeselectEditModeSelectedItems": {
-     "sites": 1,
-     "type": "boolean"
     },
     "hasMore": {
      "sites": 1,
@@ -18199,18 +18187,6 @@
     "first_seen": "2026-12-17"
    },
    "params_observed": {
-    "reason": {
-     "sites": 2,
-     "type": "string"
-    },
-    "appId": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "browserInstanceId": {
-     "sites": 1,
-     "type": "unknown"
-    },
     "expectedErrors": {
      "sites": 1,
      "type": "array"
@@ -18219,9 +18195,9 @@
      "sites": 1,
      "type": "unknown"
     },
-    "referenceId": {
+    "reason": {
      "sites": 1,
-     "type": "unknown"
+     "type": "string"
     },
     "threadTs": {
      "sites": 1,
@@ -18416,18 +18392,6 @@
     "first_seen": "2026-10-19"
    },
    "params_observed": {
-    "listId": {
-     "sites": 4,
-     "type": "unknown"
-    },
-    "pinned": {
-     "sites": 4,
-     "type": "unknown"
-    },
-    "viewId": {
-     "sites": 4,
-     "type": "unknown"
-    },
     "cardId": {
      "sites": 3,
      "type": "unknown"
@@ -18480,6 +18444,18 @@
     "reason": {
      "sites": 2,
      "type": "string"
+    },
+    "isEnabled": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "onSaved": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "salesforceOrgId": {
+     "sites": 1,
+     "type": "unknown"
     }
    },
    "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
@@ -18579,6 +18555,10 @@
     "first_seen": "2026-12-17"
    },
    "params_observed": {
+    "reason": {
+     "sites": 2,
+     "type": "string"
+    },
     "expectedErrors": {
      "sites": 1,
      "type": "array"
@@ -18587,35 +18567,27 @@
      "sites": 1,
      "type": "unknown"
     },
-    "focusThreadTs": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "forceOpenInChildWindow": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "forceOpenInSplitView": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "listFileId": {
-     "sites": 1,
-     "type": "unknown"
-    },
     "maxAttempts": {
      "sites": 1,
      "type": "number"
+    },
+    "openFormStep": {
+     "sites": 1,
+     "type": "unknown"
     },
     "pinId": {
      "sites": 1,
      "type": "unknown"
     },
-    "reason": {
-     "sites": 1,
-     "type": "string"
-    },
     "resolved": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "stepFunctionId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "workflowId": {
      "sites": 1,
      "type": "unknown"
     }
@@ -19088,15 +19060,15 @@
    },
    "params_observed": {
     "reason": {
-     "sites": 8,
+     "sites": 10,
+     "type": "unknown"
+    },
+    "channelId": {
+     "sites": 7,
      "type": "unknown"
     },
     "element": {
      "sites": 6,
-     "type": "unknown"
-    },
-    "channelId": {
-     "sites": 5,
      "type": "unknown"
     },
     "href": {
@@ -19105,6 +19077,18 @@
     },
     "teamId": {
      "sites": 3,
+     "type": "unknown"
+    },
+    "threadTs": {
+     "sites": 3,
+     "type": "unknown"
+    },
+    "agentResponseMode": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "botUserId": {
+     "sites": 2,
      "type": "unknown"
     },
     "channelIds": {
@@ -19216,10 +19200,6 @@
      "type": "unknown"
     },
     "targetTeam": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "threadTs": {
      "sites": 1,
      "type": "unknown"
     },
@@ -19830,15 +19810,19 @@
    },
    "params_observed": {
     "appId": {
-     "sites": 2,
+     "sites": 3,
      "type": "unknown"
     },
     "reason": {
-     "sites": 2,
+     "sites": 3,
      "type": "string"
     },
     "referenceId": {
-     "sites": 2,
+     "sites": 3,
+     "type": "unknown"
+    },
+    "browserInstanceId": {
+     "sites": 1,
      "type": "unknown"
     }
    },
@@ -21568,18 +21552,26 @@
    },
    "params_observed": {
     "botUserId": {
-     "sites": 1,
+     "sites": 2,
      "type": "unknown"
     },
     "channelId": {
-     "sites": 1,
+     "sites": 2,
      "type": "unknown"
     },
     "expectedErrors": {
-     "sites": 1,
+     "sites": 2,
      "type": "unknown"
     },
     "reason": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "clientMsgId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "fileId": {
      "sites": 1,
      "type": "unknown"
     }
@@ -31314,7 +31306,7 @@
    },
    "params_observed": {
     "channelId": {
-     "sites": 6,
+     "sites": 10,
      "type": "unknown"
     },
     "reason": {
@@ -46200,10 +46192,14 @@
    },
    "params_observed": {
     "reason": {
-     "sites": 5,
+     "sites": 6,
      "type": "unknown"
     },
     "appId": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "channelId": {
      "sites": 2,
      "type": "unknown"
     },
@@ -46211,15 +46207,19 @@
      "sites": 2,
      "type": "unknown"
     },
+    "botUserId": {
+     "sites": 1,
+     "type": "unknown"
+    },
     "channel": {
      "sites": 1,
      "type": "unknown"
     },
-    "channelId": {
+    "connectorAppId": {
      "sites": 1,
      "type": "unknown"
     },
-    "connectorAppId": {
+    "expectedErrors": {
      "sites": 1,
      "type": "unknown"
     },
@@ -49245,6 +49245,10 @@
     "targetTeam": {
      "sites": 1,
      "type": "unknown"
+    },
+    "view": {
+     "sites": 1,
+     "type": "unknown"
     }
    },
    "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
@@ -50489,62 +50493,6 @@
     "first_seen": "2026-06-02"
    },
    "params_observed": {
-    "channelId": {
-     "sites": 5,
-     "type": "unknown"
-    },
-    "broadcast": {
-     "sites": 3,
-     "type": "unknown"
-    },
-    "delta": {
-     "sites": 3,
-     "type": "unknown"
-    },
-    "fileIdsToSave": {
-     "sites": 3,
-     "type": "unknown"
-    },
-    "includeExternalMembersSpeedBump": {
-     "sites": 3,
-     "type": "boolean"
-    },
-    "initialFileIds": {
-     "sites": 3,
-     "type": "unknown"
-    },
-    "isDLPErrorRestoredEdit": {
-     "sites": 3,
-     "type": "unknown"
-    },
-    "pendingFileIds": {
-     "sites": 3,
-     "type": "unknown"
-    },
-    "ts": {
-     "sites": 3,
-     "type": "unknown"
-    },
-    "viewContext": {
-     "sites": 3,
-     "type": "unknown"
-    },
-    "windowId": {
-     "sites": 3,
-     "type": "unknown"
-    },
-    "includeMissingImageAttachmentsAltTextSpeedBump": {
-     "sites": 2,
-     "type": "boolean"
-    },
-    "threadTs": {
-     "sites": 2,
-     "type": "unknown"
-    },
-    "appId": {
-     "sites": 1,
-     "type": "unknown"
-    },
     "channel": {
      "sites": 1,
      "type": "unknown"
@@ -50552,10 +50500,6 @@
     "externalUrl": {
      "sites": 1,
      "type": "unknown"
-    },
-    "includePrivateFileReshareWarning": {
-     "sites": 1,
-     "type": "boolean"
     },
     "reason": {
      "sites": 1,
@@ -50566,7 +50510,7 @@
      "type": "unknown"
     }
    },
-   "params_observed_source": "Argument names seen at call sites in Slack's web client build 977b7faba23d (2026-12-09). Later builds no longer show call sites for this method, so these may be out of date. Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
+   "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
   },
   {
    "name": "files.info",
@@ -51651,18 +51595,10 @@
    },
    "params_observed": {
     "reason": {
-     "sites": 4,
-     "type": "unknown"
-    },
-    "emoji": {
-     "sites": 2,
+     "sites": 3,
      "type": "unknown"
     },
     "fileId": {
-     "sites": 2,
-     "type": "unknown"
-    },
-    "name": {
      "sites": 2,
      "type": "unknown"
     },
@@ -51674,7 +51610,11 @@
      "sites": 1,
      "type": "unknown"
     },
-    "nextChannelSectionId": {
+    "emoji": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "name": {
      "sites": 1,
      "type": "unknown"
     },
@@ -54772,10 +54712,6 @@
      "sites": 4,
      "type": "unknown"
     },
-    "channelId": {
-     "sites": 2,
-     "type": "unknown"
-    },
     "channels": {
      "sites": 2,
      "type": "unknown"
@@ -54797,10 +54733,6 @@
      "type": "unknown"
     },
     "resolved": {
-     "sites": 2,
-     "type": "unknown"
-    },
-    "threadTs": {
      "sites": 2,
      "type": "unknown"
     }
@@ -55416,13 +55348,21 @@
     "first_seen": "2026-06-02"
    },
    "params_observed": {
+    "reason": {
+     "sites": 3,
+     "type": "string"
+    },
     "channelId": {
      "sites": 2,
      "type": "unknown"
     },
-    "reason": {
-     "sites": 2,
-     "type": "string"
+    "channelSectionId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "doNotDeselectEditModeSelectedItems": {
+     "sites": 1,
+     "type": "boolean"
     },
     "fileId": {
      "sites": 1,
@@ -56834,10 +56774,6 @@
      "sites": 2,
      "type": "number"
     },
-    "imageUrl": {
-     "sites": 1,
-     "type": "unknown"
-    },
     "listId": {
      "sites": 1,
      "type": "unknown"
@@ -56846,19 +56782,7 @@
      "sites": 1,
      "type": "unknown"
     },
-    "onBack": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "onSave": {
-     "sites": 1,
-     "type": "unknown"
-    },
     "providerKey": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "sidekickName": {
      "sites": 1,
      "type": "unknown"
     },
@@ -60972,16 +60896,56 @@
     "first_seen": "2026-06-02"
    },
    "params_observed": {
+    "reason": {
+     "sites": 3,
+     "type": "string"
+    },
     "channelId": {
      "sites": 2,
      "type": "unknown"
     },
-    "reason": {
-     "sites": 2,
-     "type": "string"
-    },
     "threadTs": {
      "sites": 2,
+     "type": "unknown"
+    },
+    "agents": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "canvases": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "collaboratorIds": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "description": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "lists": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "name": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "prefix": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "status": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "updatedCollaboratorIds": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "workflows": {
+     "sites": 1,
      "type": "unknown"
     }
    },
@@ -72565,23 +72529,11 @@
      "sites": 2,
      "type": "boolean"
     },
-    "reason": {
-     "sites": 2,
-     "type": "unknown"
-    },
     "appId": {
      "sites": 1,
      "type": "unknown"
     },
-    "channel": {
-     "sites": 1,
-     "type": "unknown"
-    },
     "customStatusId": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "externalUrl": {
      "sites": 1,
      "type": "unknown"
     },
@@ -72593,7 +72545,7 @@
      "sites": 1,
      "type": "unknown"
     },
-    "serviceAppId": {
+    "reason": {
      "sites": 1,
      "type": "unknown"
     }
@@ -73181,6 +73133,18 @@
      "sites": 1,
      "type": "unknown"
     },
+    "channelId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "filesToUpload": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "parentId": {
+     "sites": 1,
+     "type": "unknown"
+    },
     "sectionId": {
      "sites": 1,
      "type": "unknown"
@@ -73470,7 +73434,7 @@
    },
    "params_observed": {
     "reason": {
-     "sites": 6,
+     "sites": 5,
      "type": "string"
     },
     "context": {
@@ -73499,18 +73463,6 @@
     },
     "workflow": {
      "sites": 2,
-     "type": "unknown"
-    },
-    "agentType": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "description": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "tools": {
-     "sites": 1,
      "type": "unknown"
     }
    },
@@ -74445,7 +74397,7 @@
      "type": "unknown"
     },
     "reason": {
-     "sites": 14,
+     "sites": 15,
      "type": "string"
     },
     "svgIconProps": {
@@ -74516,6 +74468,10 @@
      "sites": 2,
      "type": "unknown"
     },
+    "name": {
+     "sites": 2,
+     "type": "unknown"
+    },
     "names": {
      "sites": 2,
      "type": "unknown"
@@ -74561,6 +74517,10 @@
      "type": "number"
     },
     "cursor": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "emoji": {
      "sites": 1,
      "type": "unknown"
     },
@@ -74620,7 +74580,7 @@
      "sites": 1,
      "type": "unknown"
     },
-    "name": {
+    "nextChannelSectionId": {
      "sites": 1,
      "type": "unknown"
     },
@@ -75487,7 +75447,7 @@
    },
    "params_observed": {
     "reason": {
-     "sites": 11,
+     "sites": 12,
      "type": "unknown"
     },
     "teamId": {
@@ -75529,6 +75489,14 @@
     "channel": {
      "sites": 1,
      "type": "unknown"
+    },
+    "channelSectionId": {
+     "sites": 1,
+     "type": "unknown"
+    },
+    "doNotDeselectEditModeSelectedItems": {
+     "sites": 1,
+     "type": "boolean"
     },
     "error": {
      "sites": 1,
@@ -76848,11 +76816,11 @@
    },
    "params_observed": {
     "reason": {
-     "sites": 13,
+     "sites": 14,
      "type": "unknown"
     },
     "channelId": {
-     "sites": 9,
+     "sites": 10,
      "type": "unknown"
     },
     "fileId": {
@@ -76927,6 +76895,10 @@
      "sites": 2,
      "type": "unknown"
     },
+    "cursor": {
+     "sites": 2,
+     "type": "unknown"
+    },
     "endpoint": {
      "sites": 2,
      "type": "unknown"
@@ -76934,6 +76906,10 @@
     "entryPoint": {
      "sites": 2,
      "type": "string"
+    },
+    "expectedErrors": {
+     "sites": 2,
+     "type": "unknown"
     },
     "includeMessageContent": {
      "sites": 2,
@@ -77039,15 +77015,7 @@
      "sites": 1,
      "type": "unknown"
     },
-    "cursor": {
-     "sites": 1,
-     "type": "unknown"
-    },
     "error": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "expectedErrors": {
      "sites": 1,
      "type": "unknown"
     },
@@ -77232,14 +77200,6 @@
     "isApiRequestLoading": {
      "sites": 2,
      "type": "boolean"
-    },
-    "actionKey": {
-     "sites": 1,
-     "type": "unknown"
-    },
-    "channelId": {
-     "sites": 1,
-     "type": "unknown"
     },
     "currentChannelId": {
      "sites": 1,
@@ -78019,7 +77979,15 @@
      "sites": 3,
      "type": "unknown"
     },
+    "agentName": {
+     "sites": 2,
+     "type": "unknown"
+    },
     "dateDue": {
+     "sites": 2,
+     "type": "unknown"
+    },
+    "error": {
      "sites": 2,
      "type": "unknown"
     },
@@ -87413,6 +87381,24 @@
    "params_observed_source": "Argument names seen at call sites in the latest mined build of Slack's web client (see datamine_latest_build). Mined by IzieStratt/sdmp (own miner). They are real names as written in the client's JavaScript, but the set is partial (spread and computed arguments are invisible), says nothing about which are required, and camelCase client names may be snake_case on the wire. \"sites\" is how many call sites pass the key."
   },
   {
+   "name": "users.backupEmail.set",
+   "status": "undocumented",
+   "tokens": "unknown - not live-tested",
+   "verified": "datamine-only (not oracle-tested)",
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "source": "IzieStratt/sdmp (own miner), first seen in client build 4d9e37806206",
+   "params_known": false,
+   "params": null,
+   "params_source": null,
+   "response_known": false,
+   "response": null,
+   "response_source": null,
+   "datamine": {
+    "first_build": "4d9e37806206",
+    "first_seen": "2026-12-23"
+   }
+  },
+  {
    "name": "users.channelSections.channels.bulkUpdate",
    "status": "undocumented",
    "tokens": "unknown - not live-tested",
@@ -90124,14 +90110,6 @@
     },
     "users": {
      "sites": 3,
-     "type": "unknown"
-    },
-    "agentName": {
-     "sites": 2,
-     "type": "unknown"
-    },
-    "error": {
-     "sites": 2,
      "type": "unknown"
     },
     "externalProvidersTargetTeamId": {
@@ -94839,8 +94817,8 @@
   }
  },
  "datamine_latest_build": {
-  "build": "8aa60f81d2e2",
-  "captured": "2026-12-23",
+  "build": "60f3b3b05eda",
+  "captured": "2026-12-24",
   "note": "3kh0/slack-datamine mines only the chunks Slack serves to one logged-in client; 12 gantry-v2 chunks fail to download, so the latest build lists far fewer methods than older ones. \"removed\" means absent from that build, not necessarily gone server-side."
  }
 }

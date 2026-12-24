@@ -2259,6 +2259,7 @@ users.admin.setRegular	undocumented	existence-only	params	-	-	write	(from intern
 users.admin.setRestricted	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 users.admin.setUltraRestricted	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 users.admin.updateSharedInvite	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+users.backupEmail.set	undocumented	datamine-only (not oracle-tested)	-	-	-	write	(inferred from name only; webpack string, not oracle-tested)
 users.channelSections.channels.bulkUpdate	undocumented	existence-only	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 users.channelSections.channels.remove	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 users.channelSections.create	undocumented	existence-only	params	-	-	write	(inferred from name only; see methods/datamine-2026-09.md)

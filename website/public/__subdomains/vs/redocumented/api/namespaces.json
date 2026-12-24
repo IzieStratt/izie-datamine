@@ -3554,6 +3554,9 @@
   "users.admin.setUltraRestricted",
   "users.admin.updateSharedInvite"
  ],
+ "users.backupEmail": [
+  "users.backupEmail.set"
+ ],
  "users.channelSections": [
   "users.channelSections.create",
   "users.channelSections.createLink",
