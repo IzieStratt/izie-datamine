@@ -1159,6 +1159,10 @@ away. The error column is Slack's schema validator, quoted.
 So in messages, every block that has a client renderer *and* is accepted can be used by any token;
 the rest are client-only or set by Slack itself.
 
+For using `container` as a stand-in for a message card, including uploaded images and the
+extra `title` it reads back with, see
+[methods/chat.md](methods/chat.md#message-cards-forwards-link-unfurls-and-copies-live-2026-12-25).
+
 ## Elements and rich-text types
 
 The client's element and rich-text element names (including internal ones like `_variable`,
@@ -4253,6 +4257,42 @@ called for real unless marked otherwise.
 - **A pasted bare domain** (`blog.izie.top/feed.xml`) arrives with `text` as the
   bare text and a `rich_text` `link` element whose `url` is the full
   `https://…` and `truncated: true` (message event, pasted by the site owner).
+
+## Message cards: forwards, link unfurls and copies (live, 2026-12-25)
+
+What it takes to show one message inside another. "Bot" is an `xoxb` token, "session" is
+`xoxc` + the `d` cookie. The private source was the session account's own self-DM, which the bot
+can't see. Results are what `conversations.history` stored unless a screen is mentioned.
+
+| Call | Result |
+|---|---|
+| bot `chat.shareMessage`, source it can see | Works; posts a forward. |
+| bot `chat.shareMessage`, source it can't see | `channel_not_found`. |
+| session `chat.shareMessage`, private source | Native card (`is_msg_unfurl` and `is_share`); files are kept. Posted by the session account. |
+| session `chat.postMessage` with the private permalink, `unfurl_links: true` | Native card (`is_msg_unfurl`). |
+| bot `chat.postMessage` with the same permalink | Posts, with no card. |
+| `chat.postMessage` with the permalink of a public-channel message, bot | Native card. |
+| session `chat.postMessage` with `unfurl: [{ "url": …, "id": "x" }]` | `invalid_unfurl_format`. |
+| `chat.postMessage` with a hand-written attachment (`is_msg_unfurl`, `is_share`, `from_url`, `author_id`, `channel_id`), bot or session | Accepted, but those five fields are stripped. `author_name`, `author_link`, `author_icon`, `text`, `footer` and `ts` stay. |
+| session `chat.update` with new `blocks` and `metadata` on a shared message | Accepted; the card stays. |
+
+**Forwarding a forward.** The inner message is two cards deep. On iOS only the outer card was
+drawn, reading "From a private conversation" with no text. Share the original to avoid it.
+
+**`fallback`** on an attachment is a plain string, so it can't carry a block layout.
+
+### Copying a message the poster can't share
+
+A [`container`](https://docs.slack.dev/reference/block-kit/blocks/container-block/) block gets close
+to the native card: `icon` for the avatar, `rich_text_title` with a `link` (author) and a `date`
+element, and a `subtitle` such as `Posted in <#C…>`. The `icon` element has no link field.
+
+- A file uploaded by the bot with `files.completeUploadExternal` and no `channel_id` can be used as
+  `{ "type": "image", "slack_file": { "id": "F…" } }` inside `child_blocks`; posting the message
+  shared it into the channel.
+- A container read back from `conversations.history` also has a `title`. Sending that back with
+  `rich_text_title` was rejected (`/blocks/1/title/text` "must be less than 151 characters"), so
+  delete `title` before `chat.update`.
 
 
 ==============================================================================

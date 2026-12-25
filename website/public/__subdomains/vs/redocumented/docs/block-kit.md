@@ -367,6 +367,10 @@ away. The error column is Slack's schema validator, quoted.
 So in messages, every block that has a client renderer *and* is accepted can be used by any token;
 the rest are client-only or set by Slack itself.
 
+For using `container` as a stand-in for a message card, including uploaded images and the
+extra `title` it reads back with, see
+[methods/chat.md](methods/chat.md#message-cards-forwards-link-unfurls-and-copies-live-2026-12-25).
+
 ## Elements and rich-text types
 
 The client's element and rich-text element names (including internal ones like `_variable`,

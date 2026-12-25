@@ -28702,7 +28702,7 @@
   {
    "name": "chat.shareMessage",
    "status": "undocumented",
-   "tokens": "xoxc + xoxd session cookie (enterprise host, origin: https://app.slack.com) works; xoxp returns not_allowed_token_type; xoxb not tested",
+   "tokens": "xoxc + xoxd session cookie (enterprise host, origin: https://app.slack.com) works; xoxb works for messages the bot can see, otherwise channel_not_found (live 2026-12-25); xoxp returns not_allowed_token_type. See methods/chat.md.",
    "verified": "live-verified",
    "purpose": "The web client's native 'forward message' call. channel + timestamp identify the original message; share_channel is the destination. Live 2026-11-26 it posted a forward (a write), so it is not read-only.",
    "source": "internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner)",
