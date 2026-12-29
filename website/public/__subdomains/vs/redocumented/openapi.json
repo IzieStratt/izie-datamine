@@ -25886,6 +25886,75 @@
     }
    }
   },
+  "/conversations.archive.recommendations": {
+   "post": {
+    "operationId": "conversations.archive.recommendations",
+    "summary": "Lists channels Slack suggests archiving because they have been inactive for num_inactive_days. Read-only in testing. Every channel returned to the test account was one it had created. See methods/conv",
+    "description": "status: undocumented; verified: live-verified; params source: live-verified 2026-12-29; the client's camelCase numInactiveDays is num_inactive_days on the wire. Details: https://vs.izie.top/redocumented/api/methods/conversations.archive.recommendations.md",
+    "tags": [
+     "undocumented"
+    ],
+    "x-verified": "live-verified",
+    "x-write-shaped": false,
+    "requestBody": {
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "num_inactive_days": {
+          "type": "string",
+          "description": "enum Days without activity. 90, 180 and 365 are accepted. 1, 7, 14, 30, 45, 60, 120, 270 and 730 are rejected with invalid_arguments ('must be a valid enum value'). Other values untested."
+         }
+        },
+        "required": [
+         "num_inactive_days"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Slack envelope; check `ok`. Response fields: ok, results",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SlackResponse"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Rate limited; wait the number of seconds in Retry-After.",
+      "headers": {
+       "Retry-After": {
+        "schema": {
+         "type": "integer"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SlackError"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "Slack reports most failures as HTTP 200 with ok: false; other statuses carry the same envelope.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SlackError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/conversations.badgeCount": {
    "post": {
     "operationId": "conversations.badgeCount",

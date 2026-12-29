@@ -6,9 +6,9 @@
   "undocumented": 2125,
   "not_in_client": 460,
   "params_observed": 939,
-  "live_verified_undocumented": 115,
-  "params_known": 916,
-  "response_known": 712,
+  "live_verified_undocumented": 116,
+  "params_known": 917,
+  "response_known": 713,
   "own_miner_sourced": 1718
  },
  "lookup": "https://vs.izie.top/redocumented/api/methods/{name}.json (or .md) for one method's full entry",
@@ -10115,11 +10115,11 @@
   {
    "name": "conversations.archive.recommendations",
    "status": "undocumented",
-   "verified": "existence-only",
-   "params_known": false,
-   "response_known": false,
+   "verified": "live-verified",
+   "params_known": true,
+   "response_known": true,
    "write_shaped": false,
-   "purpose": "(inferred from name only; see methods/datamine-2026-09.md)",
+   "purpose": "Lists channels Slack suggests archiving because they have been inactive for num_inactive_days. Read-only in testing. Every channel returned to the test account was one it had created. See methods/conversations.md",
    "not_in_client": false,
    "params_observed": true
   },

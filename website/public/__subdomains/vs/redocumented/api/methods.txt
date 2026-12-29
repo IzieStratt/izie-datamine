@@ -918,7 +918,7 @@ conversations.acceptSharedInvite	documented	docs-only	params	-	-	-	Accepts an in
 conversations.addTab	undocumented	existence-only	params	-	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 conversations.approveSharedInvite	documented	docs-only	params	-	-	write	Approves an invitation to a Slack Connect channel
 conversations.archive	documented	docs-only	params	-	-	write	Archives a conversation.
-conversations.archive.recommendations	undocumented	existence-only	-	observed	-	-	(inferred from name only; see methods/datamine-2026-09.md)
+conversations.archive.recommendations	undocumented	live-verified	params	-	-	-	Lists channels Slack suggests archiving because they have been inactive for num_inactive_days. Read-only in testing. Every channel returned to the test account was one it had created. See methods/conversations.md
 conversations.badgeCount	undocumented	existence-only	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 conversations.bulkArchive	undocumented	existence-only	-	observed	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 conversations.bulkFetchMetadata	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)

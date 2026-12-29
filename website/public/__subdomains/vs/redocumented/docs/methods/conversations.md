@@ -215,3 +215,43 @@ Source only. Neither source establishes what Slack accepts from other callers.
 Check the history-sharing choice before adding people: the new participants
 may receive earlier messages. No live call was made; parameter requirements,
 token support and the full response remain unverified.
+
+### `conversations.archive.recommendations` — Slack's "archive this?" list
+
+Lists the channels Slack suggests archiving. It is not in Slack's public docs.
+Live-tested 2026-12-29 on an Enterprise Grid account; read-only calls only.
+
+```
+POST https://slack.com/api/conversations.archive.recommendations
+token=xoxc-...            (plus the d cookie)
+num_inactive_days=90
+```
+
+```json
+{"ok": true, "results": [{"id": "C0123456789", "last_active_ts": "1772577667.001000"}]}
+```
+
+(The channel id above is a placeholder.)
+
+**`num_inactive_days`** is required and is an enum.
+
+| value | result |
+| --- | --- |
+| `90` | accepted, 5 channels for the test account |
+| `180` | accepted, 1 channel |
+| `365` | accepted, empty |
+| `1`, `7`, `14`, `30`, `45`, `60`, `120`, `270`, `730` | `invalid_arguments`, "must be a valid enum value" |
+
+**Tokens.** Only a browser session worked. A bot token (`xoxb`) and a user token
+(`xoxp`) both get `not_allowed_token_type`, so an installed app can't call it.
+An app that wants the same list has to scan channel history itself.
+
+**Whose channels.** All the channels returned were created by the calling account,
+including a private one. That matches Slack's help article on
+[channel suggestions](https://slack.com/help/articles/360002062027-Manage-your-channel-suggestions),
+which says "You will only see prompts to archive channels you created." The
+article is about the prompts; that the API follows the same rule is inferred
+from this one account.
+
+**Not established:** which call drives the client's "Time to tidy up?" banner,
+and whether a bot in a channel receives Slack's own quiet-channel nudge.

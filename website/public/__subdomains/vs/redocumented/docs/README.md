@@ -34,14 +34,14 @@ not merely flagged; the 31 `slack-undoc-client` additions carry real typed
 params but were not independently oracle- or live-tested this pass. See the
 coverage caveats below before treating "2,125 undocumented" as "2,125
 confirmed hidden APIs": existence-tested is not the same as behavior-tested —
-only 115 undocumented methods are `live-verified` with real credentials (real
+only 116 undocumented methods are `live-verified` with real credentials (real
 params/response shapes independently confirmed); the rest are confirmed to
 *dispatch* (or, for the newest 31, typed by a third party) and nothing more.
 
 **Fourth pass (same day, structuring pass):** went back through every prior
 source and extracted real, structured params/response shapes wherever they
-existed, instead of leaving them as bare method names. **916/2,470 methods
-(37.1%) now have real, sourced, structured `params`; 712/2,470 (28.8%) have a
+existed, instead of leaving them as bare method names. **917/2,470 methods
+(37.1%) now have real, sourced, structured `params`; 713/2,470 (28.9%) have a
 known response shape or example** — up from ~1.6% params-structured before
 this pass. Sources: `slack-ruby/slack-api-ref`'s mirror of official
 `docs.slack.dev` args (330 methods, both official and the handful of

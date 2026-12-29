@@ -30,7 +30,7 @@ Don't know the name? Search first:
 Need more:
 
 - https://vs.izie.top/redocumented/openapi.json   OpenAPI 3.1 for every method whose params are
-  known (916, including ones known to take none). Usable as tool definitions. Each operation
+  known (917, including ones known to take none). Usable as tool definitions. Each operation
   has `x-verified` and `x-write-shaped`.
 - https://vs.izie.top/redocumented/llms-full.txt   this file plus every markdown write-up (~650 KB)
 - https://vs.izie.top/redocumented/docs/data/methods.json   the full catalog (~1.9 MB), only if
@@ -59,7 +59,7 @@ and each per-method JSON carries `safety_note_for_agents`. In short:
   wrong entry), contribute it back: open a PR or email ReDocumented@izie.top.
   Details in "Found something new?" below.
 - Every method entry has `params_known` (bool) and `response_known` (bool).
-  Only trust `params`/`response` as real when those are `true` — 916/2,470
+  Only trust `params`/`response` as real when those are `true` — 917/2,470
   methods (37.8%) have real sourced params; the rest are `params_known: false`
   and genuinely unknown, never guessed or inferred from the method name.
 - `verified` tells you how confident this project is that the method EXISTS
