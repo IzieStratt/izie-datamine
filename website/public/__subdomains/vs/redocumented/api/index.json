@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-29",
  "counts": {
-  "total": 2467,
+  "total": 2470,
   "documented": 345,
-  "undocumented": 2122,
+  "undocumented": 2125,
   "not_in_client": 460,
-  "params_observed": 938,
+  "params_observed": 939,
   "live_verified_undocumented": 115,
   "params_known": 916,
   "response_known": 712,
-  "own_miner_sourced": 1715
+  "own_miner_sourced": 1718
  },
  "lookup": "https://vs.izie.top/redocumented/api/methods/{name}.json (or .md) for one method's full entry",
  "safety_note_for_agents": "This catalog documents Slack's UNDOCUMENTED/internal API surface for a specific workspace (Hack Club, Enterprise Grid). Calling an undocumented method with params_known=false means you would be guessing params against a real backend with unknown side effects -- do not do this against a real account/token without a human in the loop, and never call anything shaped like a write (*.delete, *.set, *.remove, *.create, *.update, and similar) without explicit human confirmation and a clear understanding of the blast radius, even when params_known=true. 'existence-only' verified does NOT mean 'safe to call' -- it only means the method name is real.",
@@ -4609,6 +4609,17 @@
    "response_known": false,
    "write_shaped": true,
    "purpose": "(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)",
+   "not_in_client": false,
+   "params_observed": true
+  },
+  {
+   "name": "ai.alpha.sidekicks.createFromPurpose",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": true,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
    "not_in_client": false,
    "params_observed": true
   },
@@ -24864,12 +24875,34 @@
    "params_observed": true
   },
   {
+   "name": "users.backupEmail.sendCode",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": true,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
+  },
+  {
    "name": "users.backupEmail.set",
    "status": "undocumented",
    "verified": "datamine-only (not oracle-tested)",
    "params_known": false,
    "response_known": false,
    "write_shaped": true,
+   "purpose": "(inferred from name only; webpack string, not oracle-tested)",
+   "not_in_client": false,
+   "params_observed": false
+  },
+  {
+   "name": "users.backupEmail.verify",
+   "status": "undocumented",
+   "verified": "datamine-only (not oracle-tested)",
+   "params_known": false,
+   "response_known": false,
+   "write_shaped": false,
    "purpose": "(inferred from name only; webpack string, not oracle-tested)",
    "not_in_client": false,
    "params_observed": false

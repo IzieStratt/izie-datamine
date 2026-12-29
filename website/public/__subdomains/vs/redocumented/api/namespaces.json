@@ -680,6 +680,7 @@
  ],
  "ai.alpha.sidekicks": [
   "ai.alpha.sidekicks.create",
+  "ai.alpha.sidekicks.createFromPurpose",
   "ai.alpha.sidekicks.delete",
   "ai.alpha.sidekicks.draft",
   "ai.alpha.sidekicks.getOrCreateMemoryCanvas",
@@ -3555,7 +3556,9 @@
   "users.admin.updateSharedInvite"
  ],
  "users.backupEmail": [
-  "users.backupEmail.set"
+  "users.backupEmail.sendCode",
+  "users.backupEmail.set",
+  "users.backupEmail.verify"
  ],
  "users.channelSections": [
   "users.channelSections.create",
