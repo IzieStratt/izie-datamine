@@ -30,7 +30,7 @@ Don't know the name? Search first:
 Need more:
 
 - https://vs.izie.top/redocumented/openapi.json   OpenAPI 3.1 for every method whose params are
-  known (916, including ones known to take none). Usable as tool definitions. Each operation
+  known (917, including ones known to take none). Usable as tool definitions. Each operation
   has `x-verified` and `x-write-shaped`.
 - https://vs.izie.top/redocumented/llms-full.txt   this file plus every markdown write-up (~650 KB)
 - https://vs.izie.top/redocumented/docs/data/methods.json   the full catalog (~1.9 MB), only if
@@ -59,7 +59,7 @@ and each per-method JSON carries `safety_note_for_agents`. In short:
   wrong entry), contribute it back: open a PR or email ReDocumented@izie.top.
   Details in "Found something new?" below.
 - Every method entry has `params_known` (bool) and `response_known` (bool).
-  Only trust `params`/`response` as real when those are `true` — 916/2,470
+  Only trust `params`/`response` as real when those are `true` — 917/2,470
   methods (37.8%) have real sourced params; the rest are `params_known: false`
   and genuinely unknown, never guessed or inferred from the method name.
 - `verified` tells you how confident this project is that the method EXISTS
@@ -160,14 +160,14 @@ not merely flagged; the 31 `slack-undoc-client` additions carry real typed
 params but were not independently oracle- or live-tested this pass. See the
 coverage caveats below before treating "2,125 undocumented" as "2,125
 confirmed hidden APIs": existence-tested is not the same as behavior-tested —
-only 115 undocumented methods are `live-verified` with real credentials (real
+only 116 undocumented methods are `live-verified` with real credentials (real
 params/response shapes independently confirmed); the rest are confirmed to
 *dispatch* (or, for the newest 31, typed by a third party) and nothing more.
 
 **Fourth pass (same day, structuring pass):** went back through every prior
 source and extracted real, structured params/response shapes wherever they
-existed, instead of leaving them as bare method names. **916/2,470 methods
-(37.1%) now have real, sourced, structured `params`; 712/2,470 (28.8%) have a
+existed, instead of leaving them as bare method names. **917/2,470 methods
+(37.1%) now have real, sourced, structured `params`; 713/2,470 (28.9%) have a
 known response shape or example** — up from ~1.6% params-structured before
 this pass. Sources: `slack-ruby/slack-api-ref`'s mirror of official
 `docs.slack.dev` args (330 methods, both official and the handful of
@@ -1428,7 +1428,7 @@ def delete_draft(draft_id):
 
 # Master method index (alphabetical)
 
-345 documented methods + 2,125 undocumented methods = 2,470 total. 460 are not found in Slack's current web client (hidden by default in the explorer, see `datamine-2026-10.md`) and 939 undocumented methods have observed, partial parameter names (see the same page). **916/2,470 (37.1%) have real, sourced, structured params** (not guessed) -- 712/2,470 (28.8%) also have a known response shape/example. Every row's params/response status is explicit (`known` vs `unknown`) so an agent can check before calling rather than assume. Full structured data (JSON Schema-ish param/response field maps) is in `../data/methods.json` -- this table is the human-scannable summary of the same data.
+345 documented methods + 2,125 undocumented methods = 2,470 total. 460 are not found in Slack's current web client (hidden by default in the explorer, see `datamine-2026-10.md`) and 939 undocumented methods have observed, partial parameter names (see the same page). **917/2,470 (37.1%) have real, sourced, structured params** (not guessed) -- 713/2,470 (28.9%) also have a known response shape/example. Every row's params/response status is explicit (`known` vs `unknown`) so an agent can check before calling rather than assume. Full structured data (JSON Schema-ish param/response field maps) is in `../data/methods.json` -- this table is the human-scannable summary of the same data.
 
 **Where the structured params/responses come from:** official methods -- `slack-ruby/slack-api-ref`, a mirror of `docs.slack.dev`'s own args (330 methods). Undocumented methods -- `ImShyMike/slack-undoc-client`'s generated TypeScript types, generated from real observed API responses per that repo's own README (468 methods, cross-referenced, not independently re-verified by us). A handful of first-pass methods have hand-written params from this project's own live testing. **Everything else (1,197 methods, mostly from the webpack-mining and internal-Canvas passes) has no known params or response shape anywhere in this project -- marked `unknown`, never guessed.**
 
@@ -2160,7 +2160,7 @@ Verified legend (undocumented only): `live-verified` (called for real, read-only
 | `conversations.addTab` | undocumented | existence-only | 3 optional | known | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
 | `conversations.approveSharedInvite` | documented | docs | 1 required (invite_id); 1 optional | unknown | docs.slack.dev / slack-ruby/slack-api-ref mirror | Approves an invitation to a Slack Connect channel |
 | `conversations.archive` | documented | docs | 1 required (channel) | known | docs.slack.dev / slack-ruby/slack-api-ref mirror | Archives a conversation. |
-| `conversations.archive.recommendations` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134380, 2026-10-14) |
+| `conversations.archive.recommendations` | undocumented | live-verified | 1 required (num_inactive_days) | known | 3kh0/slack-datamine, build 132396 (committed webpack mining) | Channels Slack suggests archiving; browser-session token only; see methods/conversations.md |
 | `conversations.badgeCount` | undocumented | existence-only | 1 optional | known | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134791, 2026-10-19) |
 | `conversations.bulkArchive` | undocumented | existence-only | unknown | unknown | 3kh0/slack-datamine, build 132396 (committed webpack mining) | (inferred from name only; see methods/datamine-2026-09.md) _not in current client_ (last seen build 134380, 2026-10-14) |
 | `conversations.bulkFetchMetadata` | undocumented | existence-only | unknown | unknown | internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner) | (from internal-canvas cross-reference; see methods/internal-canvas-2026.md) |
@@ -4691,6 +4691,46 @@ Source only. Neither source establishes what Slack accepts from other callers.
 Check the history-sharing choice before adding people: the new participants
 may receive earlier messages. No live call was made; parameter requirements,
 token support and the full response remain unverified.
+
+### `conversations.archive.recommendations` — Slack's "archive this?" list
+
+Lists the channels Slack suggests archiving. It is not in Slack's public docs.
+Live-tested 2026-12-29 on an Enterprise Grid account; read-only calls only.
+
+```
+POST https://slack.com/api/conversations.archive.recommendations
+token=xoxc-...            (plus the d cookie)
+num_inactive_days=90
+```
+
+```json
+{"ok": true, "results": [{"id": "C0123456789", "last_active_ts": "1772577667.001000"}]}
+```
+
+(The channel id above is a placeholder.)
+
+**`num_inactive_days`** is required and is an enum.
+
+| value | result |
+| --- | --- |
+| `90` | accepted, 5 channels for the test account |
+| `180` | accepted, 1 channel |
+| `365` | accepted, empty |
+| `1`, `7`, `14`, `30`, `45`, `60`, `120`, `270`, `730` | `invalid_arguments`, "must be a valid enum value" |
+
+**Tokens.** Only a browser session worked. A bot token (`xoxb`) and a user token
+(`xoxp`) both get `not_allowed_token_type`, so an installed app can't call it.
+An app that wants the same list has to scan channel history itself.
+
+**Whose channels.** All the channels returned were created by the calling account,
+including a private one. That matches Slack's help article on
+[channel suggestions](https://slack.com/help/articles/360002062027-Manage-your-channel-suggestions),
+which says "You will only see prompts to archive channels you created." The
+article is about the prompts; that the API follows the same rule is inferred
+from this one account.
+
+**Not established:** which call drives the client's "Time to tidy up?" banner,
+and whether a bot in a channel receives Slack's own quiet-channel nudge.
 
 
 ==============================================================================

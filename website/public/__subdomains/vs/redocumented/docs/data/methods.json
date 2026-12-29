@@ -6,9 +6,9 @@
   "undocumented": 2125,
   "not_in_client": 460,
   "params_observed": 939,
-  "live_verified_undocumented": 115,
-  "params_known": 916,
-  "response_known": 712,
+  "live_verified_undocumented": 116,
+  "params_known": 917,
+  "response_known": 713,
   "own_miner_sourced": 1718
  },
  "methods": [
@@ -33684,16 +33684,25 @@
   {
    "name": "conversations.archive.recommendations",
    "status": "undocumented",
-   "tokens": "unknown - not live-tested",
-   "verified": "existence-only",
-   "purpose": "(inferred from name only; see methods/datamine-2026-09.md)",
+   "tokens": "Browser-session token only (enterprise xoxc + d cookie). Both a bot xoxb and a user xoxp token get not_allowed_token_type. Team xoxc not tested. Live-tested 2026-12-29; see methods/conversations.md",
+   "verified": "live-verified",
+   "purpose": "Lists channels Slack suggests archiving because they have been inactive for num_inactive_days. Read-only in testing. Every channel returned to the test account was one it had created. See methods/conversations.md",
    "source": "3kh0/slack-datamine, build 132396 (committed webpack mining) + IzieStratt/sdmp (own miner)",
-   "params_known": false,
-   "params": null,
-   "params_source": null,
-   "response_known": false,
-   "response": null,
-   "response_source": null,
+   "params_known": true,
+   "params": {
+    "num_inactive_days": {
+     "required": true,
+     "type": "enum",
+     "desc": "Days without activity. 90, 180 and 365 are accepted. 1, 7, 14, 30, 45, 60, 120, 270 and 730 are rejected with invalid_arguments ('must be a valid enum value'). Other values untested."
+    }
+   },
+   "params_source": "live-verified 2026-12-29; the client's camelCase numInactiveDays is num_inactive_days on the wire",
+   "response_known": true,
+   "response": {
+    "ok": "true",
+    "results": "Array<{id: string (channel id), last_active_ts: string (message ts)}>"
+   },
+   "response_source": "live-verified 2026-12-29",
    "datamine": {
     "first_build": "127532",
     "first_seen": "2026-07-14"
