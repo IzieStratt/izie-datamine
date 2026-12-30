@@ -615,6 +615,9 @@
  "ai.alpha": [
   "ai.alpha.getChannelJoinReason"
  ],
+ "ai.alpha.agent.memories": [
+  "ai.alpha.agent.memories.list"
+ ],
  "ai.alpha.agents": [
   "ai.alpha.agents.diveDeeper",
   "ai.alpha.agents.stop"
@@ -1043,6 +1046,9 @@
  ],
  "apps.index.filters": [
   "apps.index.filters.list"
+ ],
+ "apps.managed.customAgents": [
+  "apps.managed.customAgents.list"
  ],
  "apps.managed.permissions": [
   "apps.managed.permissions.set"
