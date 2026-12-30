@@ -6,7 +6,7 @@
   "undocumented": 2127,
   "not_in_client": 460,
   "params_observed": 940,
-  "live_verified_undocumented": 116,
+  "live_verified_undocumented": 117,
   "params_known": 917,
   "response_known": 713,
   "own_miner_sourced": 1720
@@ -8537,18 +8537,22 @@
   {
    "name": "admin.roles.entity.listAssignments",
    "status": "undocumented",
-   "tokens": "unknown",
-   "verified": "existence-only",
+   "tokens": "xoxc session works; xoxp user token gets not_allowed_token_type",
+   "verified": "live-verified",
    "purpose": "Role holders for an entity. With entity_id=<channel> and role_id=Rl0A (the built-in Channel Manager role), returns that channel's managers in role_assignments[].users. role_id is not in the sourced params; it comes from IzieStratt/publicize, see methods/conversations.md.",
    "source": "internal Canvas (private, hackclub workspace; bonus 4th source, user-linked mid-task) + IzieStratt/sdmp (own miner)",
    "params": {
     "entity_id": {
      "required": false,
      "type": "string"
+    },
+    "role_id": {
+     "required": false,
+     "type": "string"
     }
    },
    "params_known": true,
-   "params_source": "ImShyMike/slack-undoc-client (generated TS types, cross-referenced not independently verified)",
+   "params_source": "ImShyMike/slack-undoc-client (generated TS types, cross-referenced not independently verified); role_id from IzieStratt/publicize and a live call 2026-12-30",
    "response": {
     "ok": "true",
     "role_assignments": "Array<{",
@@ -8556,7 +8560,7 @@
     "users": "string[]"
    },
    "response_known": true,
-   "response_source": "ImShyMike/slack-undoc-client (generated TS types, cross-referenced not independently verified)",
+   "response_source": "ImShyMike/slack-undoc-client (generated TS types, cross-referenced not independently verified); role_assignments[].role_id/users confirmed by a live call 2026-12-30",
    "datamine": {
     "first_build": "125207",
     "first_seen": "2026-06-02"

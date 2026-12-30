@@ -7624,11 +7624,11 @@
    "post": {
     "operationId": "admin.roles.entity.listAssignments",
     "summary": "Role holders for an entity. With entity_id=<channel> and role_id=Rl0A (the built-in Channel Manager role), returns that channel's managers in role_assignments[].users. role_id is not in the sourced pa",
-    "description": "status: undocumented; verified: existence-only; params source: ImShyMike/slack-undoc-client (generated TS types, cross-referenced not independently verified). Details: https://vs.izie.top/redocumented/api/methods/admin.roles.entity.listAssignments.md",
+    "description": "status: undocumented; verified: live-verified; params source: ImShyMike/slack-undoc-client (generated TS types, cross-referenced not independently verified); role_id from IzieStratt/publicize and a live call 2026-12-30. Details: https://vs.izie.top/redocumented/api/methods/admin.roles.entity.listAssignments.md",
     "tags": [
      "undocumented"
     ],
-    "x-verified": "existence-only",
+    "x-verified": "live-verified",
     "x-write-shaped": false,
     "requestBody": {
      "content": {
@@ -7637,6 +7637,10 @@
         "type": "object",
         "properties": {
          "entity_id": {
+          "type": "string",
+          "description": "string"
+         },
+         "role_id": {
           "type": "string",
           "description": "string"
          }

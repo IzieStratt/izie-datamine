@@ -146,6 +146,10 @@ The web client's own convert, outside `admin.*`. Arg: `channel`.
   `role_id=Rl0A` (the built-in Channel Manager role, not in Slack's public
   docs) returns the managers in `role_assignments[].users`. `role_id` isn't in
   the sourced params; this comes from publicize.
+  Live-checked 2026-12-30: a browser session (xoxc + `d` cookie) gets
+  `{"ok": true, "role_assignments": [{"role_id": "Rl0A", "users": [...]}]}`,
+  including for an account that isn't an org admin; an xoxp user token gets
+  `not_allowed_token_type`.
 - **`admin.conversations.search`** with `query=<channel id>` finds private
   channels the admin isn't in, and the result carries `creator_id`. Useful when
   `conversations.info` can't see the channel. Also from publicize.

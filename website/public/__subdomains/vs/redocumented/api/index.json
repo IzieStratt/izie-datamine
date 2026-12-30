@@ -6,7 +6,7 @@
   "undocumented": 2127,
   "not_in_client": 460,
   "params_observed": 940,
-  "live_verified_undocumented": 116,
+  "live_verified_undocumented": 117,
   "params_known": 917,
   "response_known": 713,
   "own_miner_sourced": 1720
@@ -2767,7 +2767,7 @@
   {
    "name": "admin.roles.entity.listAssignments",
    "status": "undocumented",
-   "verified": "existence-only",
+   "verified": "live-verified",
    "params_known": true,
    "response_known": true,
    "write_shaped": false,
