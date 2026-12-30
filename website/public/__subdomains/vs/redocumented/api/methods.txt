@@ -250,7 +250,7 @@ admin.roles.create	undocumented	existence-only	-	observed	-	write	(from internal
 admin.roles.delete	undocumented	existence-only	-	observed	-	write	(inferred from name only; see methods/datamine-2026-09.md)
 admin.roles.edit	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 admin.roles.editUsergroup	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-admin.roles.entity.listAssignments	undocumented	existence-only	params	-	-	-	Role holders for an entity. With entity_id=<channel> and role_id=Rl0A (the built-in Channel Manager role), returns that channel's managers in role_assignments[].users. role_id is not in the sourced params; it comes from IzieStratt/publicize, see methods/conversations.md.
+admin.roles.entity.listAssignments	undocumented	live-verified	params	-	-	-	Role holders for an entity. With entity_id=<channel> and role_id=Rl0A (the built-in Channel Manager role), returns that channel's managers in role_assignments[].users. role_id is not in the sourced params; it comes from IzieStratt/publicize, see methods/conversations.md.
 admin.roles.getMemberAssignments	undocumented	existence-only	params	-	-	-	(inferred from name only; see methods/datamine-2026-09.md)
 admin.roles.getMembershipInfo	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 admin.roles.list	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
