@@ -423,6 +423,7 @@ ai.alpha.sidekicks.createFromPurpose	undocumented	datamine-only (not oracle-test
 ai.alpha.sidekicks.delete	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.sidekicks.draft	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.sidekicks.getOrCreateMemoryCanvas	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+ai.alpha.sidekicks.prepareVoiceCall	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.sidekicks.rewritePrompt	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 ai.alpha.sidekicks.setChannelRestriction	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 ai.alpha.sidekicks.testPrompt	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
@@ -645,7 +646,7 @@ apps.index.filters.list	undocumented	live-verified	params	-	-	-	(inferred from n
 apps.index.list	undocumented	live-verified	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 apps.index.search	undocumented	existence-only	params	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 apps.limit	undocumented	existence-only	-	observed	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-apps.managed.customAgents.list	undocumented	datamine-only (not oracle-tested)	-	-	-	-	(inferred from name only; webpack string, not oracle-tested)
+apps.managed.customAgents.list	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
 apps.managed.permissions.set	documented	docs-only	params	-	-	write	Set who can interact with a managed app. Lets the builder who created a managed app on a partner platform configure the app's permissions as themselves, using a user token from the manager app. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.
 apps.manifest.create	documented	docs-only	params	-	-	write	Create an app from an app manifest.
 apps.manifest.delete	documented	docs-only	params	-	-	write	Permanently deletes an app created through app manifests. When called with a manager app token, this method can only delete apps that were created by that manager app.
@@ -1869,7 +1870,7 @@ sfdc.admin.slackbotRules.reset	undocumented	datamine-only (not oracle-tested)	-	
 sfdc.admin.slackbotRules.set	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 sfdc.agentforce.add	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 sfdc.agentforce.admin.deleteMcpServers	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
-sfdc.agentforce.admin.enableMcpServer	undocumented	existence-only	-	observed	-	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
+sfdc.agentforce.admin.enableMcpServer	undocumented	existence-only	-	observed	not-in-client	write	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 sfdc.agentforce.admin.enableMcpServers	undocumented	datamine-only (not oracle-tested)	-	observed	-	write	(inferred from name only; webpack string, not oracle-tested)
 sfdc.agentforce.admin.getMcpServerDetails	undocumented	existence-only	-	-	-	-	(from internal-canvas cross-reference; see methods/internal-canvas-2026.md)
 sfdc.agentforce.admin.getMcpServersDetails	undocumented	datamine-only (not oracle-tested)	-	observed	-	-	(inferred from name only; webpack string, not oracle-tested)
