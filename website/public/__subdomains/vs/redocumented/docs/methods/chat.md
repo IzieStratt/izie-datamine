@@ -313,3 +313,11 @@ element, and a `subtitle` such as `Posted in <#C…>`. The `icon` element has no
 - A container read back from `conversations.history` also has a `title`. Sending that back with
   `rich_text_title` was rejected (`/blocks/1/title/text` "must be less than 151 characters"), so
   delete `title` before `chat.update`.
+
+## `<#D…>`: a DM ID written as a channel mention (seen 2027-01-01)
+
+A DM's ID (`D…`) put in channel-mention syntax, `<#D…>`, renders as a clickable channel mention even though a DM is not a channel. The label is a person's name, the other side of the DM.
+
+Hovering it opens the channel card: that name with a presence dot, "2 people in this channel", "Last message today" and a **View channel** button.
+
+Source: one screenshot of the client. Not reproduced with an API call, and what someone outside the DM sees is untested.
