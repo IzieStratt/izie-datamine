@@ -343,6 +343,25 @@ questions, 2 to 10 options, text lengths); those are the API's job.
 it renders in modals or Home tabs. The docs only say messages, and the answer always arrives as
 `block_actions`.
 
+## Rendering differs by surface (`tag`, `checklist`)
+
+Community report from the Hack Club Slack, 2026-12-31. We haven't reproduced it.
+
+| Element | Client | Reported behaviour |
+|---|---|---|
+| `tag` | Android | Renders only in some views, such as threads. Not in the normal message view. |
+| `checklist` | Desktop | Renders in the normal view, but not in some special views. |
+
+So a block that looks right in one place can be missing in another. Check each surface you care
+about (channel, thread, and any other view you use) and always send a `text` fallback.
+
+Related, but not shown to be the cause: Android has the feature flags `android_bk_compose_in_app_views`
+and `android_bk_compose_in_legacy_stack` in sdmp's `platforms/android/feature-flags.txt`, which
+suggests it has more than one Block Kit render path.
+
+The report doesn't say how the blocks were sent, or whether "checklist" means a checklist block or
+a `rich_text` checklist.
+
 ## Live-tested with `chat.postMessage` (2026-11-18)
 
 Each block was posted with a user session token to the account's own self-DM and deleted straight
